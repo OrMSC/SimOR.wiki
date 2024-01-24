@@ -1,4 +1,4 @@
 # **SimOR: Oregon's Activity-based Travel Demand Model**
 
-![](wiki_images/intro.JPG)
+![](wiki_images/SimOR.png)
 
