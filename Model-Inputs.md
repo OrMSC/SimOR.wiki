@@ -4,9 +4,9 @@ Level-of-service matrices for auto and transit are created for each of five time
 
 ### Passenger Auto skims
 
-Each auto skim table in the auto_skims.omx file is stratified by occupancy, value-of-time bin, and period. The naming convention is OCC_VOT_TABLE__PER where OCC is one of {DA,S2,S3}, VOT is one of {LOW, MED, HIGH}, TABLE is one of the auto skim tables shown in Table 21, and PERIOD is one of {EA, AM, MD, PM, EV}. Note that there are two underscores (“__”) before PERIOD; this is an ActivitySim requirement used to correctly index into skims in preprocessor and utility expressions.
+Each auto skim table in the auto_skims.omx file is stratified by occupancy, value-of-time bin, and period. The naming convention is OCC_VOT_TABLE__PER where OCC is one of {DA,S2,S3}, VOT is one of {LOW, MED, HIGH}, TABLE is one of the auto skim tables shown in (Model-Inputs#Auto Skim Tables), and PERIOD is one of {EA, AM, MD, PM, EV}. Note that there are two underscores (“__”) before PERIOD; this is an ActivitySim requirement used to correctly index into skims in preprocessor and utility expressions.
 
-Table 21: Auto Skim Tables
+### Auto Skim Tables
 
 | Table Name | Description                                |
 |------------|--------------------------------------------|
@@ -19,7 +19,7 @@ Table 21: Auto Skim Tables
 
 To fully support truck submodels such as the agent-based version in use by Portland Metro, a truck_skims.omx file should contain distance, travel time, and tolls skims for each of the assigned truck classes. The typical truck submodel classes are LT—light trucks also known as light commercial vehicles; MD—medium trucks defined to be single-unit goods-bearing trucks; and HV—heavy trucks defined as multi-unit goods-bearing trucks. The LT or LCV category contains service vehicles, e.g. plumbers and gardeners, plus deliveries made by passenger cars or other light-duty vehicles, e.g. meal delivery firms. However, the LT class generally uses the passenger auto skims since such vehicles are not differentially affected by restrictions or toll policies. Skimming for the MD and HV separately is advantageous for truck submodels that can make use of the difference, e.g. by supporting scenario analysis with input network differences for those classes in route restrictions, weight limits, and tolls. However, many truck submodels only have one skim for MD and HV trucks combined. While not all truck submodels treat all individual model time periods (Portland Metro’s approach is to have a peak skim and an off-peak skim), to support those that do, another dimension of the truck skim OMX file could include breaking out the skims by time of day as in Passenger Auto skimming. A useful table naming convention would be CLASS_TABLE_PER where CLASS is one of {MD, HV}, TABLE is one of the skim types in the table below, and PER has the same options as in the Passenger skims or a reduced version of PK for peak and OP for off-peak. A reliability (REL) data element could be added to this structure if needed (or contemplated) by any of the Oregon MPO truck submodels.
 
-Table 22: Truck Skim Tables
+###: Truck Skim Tables
 
 | Table Name | Description                                |
 |------------|--------------------------------------------|
@@ -29,9 +29,9 @@ Table 22: Truck Skim Tables
 
 ### Transit skims
 
-Each auto skim table in the auto_skims.omx file is stratified by access mode, egress mode, and period. The naming convention is ACC_TABLE_EGR__PER where ACC and EGR is one of {WLK, PNR, KNR, BIKE}, TABLE is one of the transit skim tables shown in Table 22, and PERIOD is one of {EA, AM, MD, PM, EV}. Note that there are two underscores (“__”) before PERIOD; this is an ActivitySim requirement used to correctly index into skims in preprocessor and utility expressions.
+Each auto skim table in the auto_skims.omx file is stratified by access mode, egress mode, and period. The naming convention is ACC_TABLE_EGR__PER where ACC and EGR is one of {WLK, PNR, KNR, BIKE}, TABLE is one of the transit skim tables shown in (Model-Inputs#Transit Skim Tables), and PERIOD is one of {EA, AM, MD, PM, EV}. Note that there are two underscores (“__”) before PERIOD; this is an ActivitySim requirement used to correctly index into skims in preprocessor and utility expressions.
 
-Table 23: Transit Skim Tables
+### Transit Skim Tables
 
 | Table Name | Description                                    |
 |------------|------------------------------------------------|
@@ -50,9 +50,9 @@ Table 23: Transit Skim Tables
 
 ### Non-motorized skims
 
-There are two non-motorized skim files, one for walk mode (maz_maz_walk.csv) and one for bike mode (maz_maz_bike.csv). Because these files contain non-motorized level of service, only MAZ-pairs within the maximum walk and bike distance are listed in the file. The maximum distances should be gleaned from survey data; typical maximum walk distance is 3-4 miles and maximum bike distance is 10-12 miles. Fields for each file are shown in Table 23 and Table 24 respectively.
+There are two non-motorized skim files, one for walk mode (maz_maz_walk.csv) and one for bike mode (maz_maz_bike.csv). Because these files contain non-motorized level of service, only MAZ-pairs within the maximum walk and bike distance are listed in the file. The maximum distances should be gleaned from survey data; typical maximum walk distance is 3-4 miles and maximum bike distance is 10-12 miles. Fields for each file are shown in the tables below.
 
-Table 24: MAZ_MAZ_WALK.CSV fields
+### MAZ_MAZ_WALK.CSV fields
 
 | Field Name | Description     |
 |------------|-----------------|
@@ -61,7 +61,7 @@ Table 24: MAZ_MAZ_WALK.CSV fields
 | TIME       | Time            |
 | DISTANCE   | Distance        |
 
-Table 25: MAZ_MAZ_BIKE.CSV fields
+### MAZ_MAZ_BIKE.CSV fields
 
 | Field Name       | Description                                                                |
 |------------------|----------------------------------------------------------------------------|
@@ -73,11 +73,11 @@ Table 25: MAZ_MAZ_BIKE.CSV fields
 
 ## Land-Use Data Inputs
 
-Land-use data is specified in an MAZ data file, with one record per MAZ. Fields are shown in Table 25. The fields which can be calculated based on maintained MAZ or other data such as network information are identified as “(Calculated)”. Procedures to calculate these fields are described below.
+Land-use data is specified in an MAZ data file, with one record per MAZ. Fields are shown in (Model-Inputs#MAZ-Land-use-Data-File). The fields which can be calculated based on maintained MAZ or other data such as network information are identified as “(Calculated)”. Procedures to calculate these fields are described below.
 
 Note that external MAZs should be created for external stations. Any facility crossing the area boundary (including freeways coded as two one way links) should be connected to one external TAZ and one external MAZ to represent all traffic into and out of the region at that crossing point. These MAZs are coded as EXTERNAL=1.
 
-Table 26: MAZ Land-use Data File
+### MAZ Land-use Data File
 
 | Field Name                      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |---------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -146,29 +146,27 @@ Table 26: MAZ Land-use Data File
 
 **Transit walk-time fields:** These can be calculated from the all-streets network which has MAZ centroids and transit stop nodes in the network. The transit stop nodes should be updated at the start of a model run since the transit network coding could change between runs. The walk times are calculated by finding the distance to either the closest transit stop by type from the MAZ, or to the average of multiple stops. We suggest a 2.8 mile per hour walking speed to calculate time. These times are used as an override on the skimmed TAZ times.
 
-**Expected parking costs and park area**: Parking costs (PRKCST_HR, PRKCST_DAY, PRKCST_MNTH) and parking spaces (PRKSPACES) are the actual cost of parking in the MAZ and the actual number of spaces in the MAZ. Expected parking cost fields (EXPPRK_HR, EXPPRK_DAY, EXPPRK_MNTH) are the average parking costs that a traveler might expect to pay when they park either in the MAZ or somewhere close to the MAZ and walk to the MAZ from their parking location. The parking cost equation is shown below, and graphically in Figure 17.
+**Expected parking costs and park area**: Parking costs (PRKCST_HR, PRKCST_DAY, PRKCST_MNTH) and parking spaces (PRKSPACES) are the actual cost of parking in the MAZ and the actual number of spaces in the MAZ. Expected parking cost fields (EXPPRK_HR, EXPPRK_DAY, EXPPRK_MNTH) are the average parking costs that a traveler might expect to pay when they park either in the MAZ or somewhere close to the MAZ and walk to the MAZ from their parking location. The parking cost equation is shown below, and graphically in the figure.
 
-Figure 17: Parking Cost Graphic
+### Parking Cost Graphic
 
-![A map with red dots and green lines Description automatically generated](media/979e855b17962e3557342c6da42fbd70.png)
+![](wiki_images/ParkingCostGraphic.png)
 
 Expected parking cost calculations should take into account the potential for parking for free to the extent that travelers seek out free on-street parking and walk to their destination which has an expected cost. This requires defining a ‘parking constrained area’ where MAZs in this area have a parking cost calculated for them, a ‘buffer area’ around the parking constrained area where MAZs have free on-street parking, and a ‘completely free’ area which includes all other MAZs. These parking areas are defined in the PARKAREA field as 1, 2, and 3. They can be manually coded in the MAZ file or calculated via automated geometric algorithm available in Python, as was recently done for SANDAG. The buffer area free parking calculation requires an estimate of on-street parking capacity per mile which is applied to links in the all-streets network.
 
 ## Synthetic Population Inputs
 
-Inputs to PopulationSim include seed household and person data files, geographic equivalency files, total households by MAZ, a set of control files for each geography for which controls are specified, a file that maps household and person attributes in the seed data to each control, and a yaml file with properties that control the PopulationSim run. The seed household file and person file for initial model implementation are generated directly from ACS 5-year (2018-2022) Public Use Microdata files. The seed data can be updated to the most recent 5-year average for model calibration. Data for the PUMAS containing the region to be modeled are retained from the Oregon data files and the entire household and person file in CSV format is read into PopulationSim. This provides the user the option to merge any household and person attributes from the original PUMS data to the ActivitySim input or output household and person files if desired. PUMS household and person data file formats are available on the internet[^1].
-
-[^1]: https://www2.census.gov/programs-surveys/acs/tech_docs/pums/2017_2021ACS_PUMS_User_Guide.pdf
+Inputs to PopulationSim include seed household and person data files, geographic equivalency files, total households by MAZ, a set of control files for each geography for which controls are specified, a file that maps household and person attributes in the seed data to each control, and a yaml file with properties that control the PopulationSim run. The seed household file and person file for initial model implementation are generated directly from ACS 5-year (2018-2022) Public Use Microdata files. The seed data can be updated to the most recent 5-year average for model calibration. Data for the PUMAS containing the region to be modeled are retained from the Oregon data files and the entire household and person file in CSV format is read into PopulationSim. This provides the user the option to merge any household and person attributes from the original PUMS data to the ActivitySim input or output household and person files if desired. PUMS household and person data file formats are available on the [US Census website](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/2017_2021ACS_PUMS_User_Guide.pdf)
 
 The MAZ data file will be used for the input total households by MAZ and the geographic equivalencies for PopulationSim. A script will pre-process each set of controls such that the total households matches the household estimates by MAZ and that total population is consistent with distributions of households by household size at appropriate geographic levels.
 
-There is one control file for each geographic level for which controls are specified. The controls are described in Section 3.7 and are not repeated here.
+There is one control file for each geographic level for which controls are specified. The controls are described [here](Population-Synthesis#introduction).
 
 ## Synthetic Population Outputs
 
-Table 26 and Table 27 show ActivitySim household and person input files respectively. These files are created from PopulationSim and post-processing and contain the attributes of synthesized households and persons derived from the seed data, plus any additional fields coded by the user used in ActivitySim. For example, the user may wish to represent over-rides for certain choice models. These can be specified by adding fields noted as model outcomes at the household or person levels (specified in Table 33 and Table 34 respectively) and setting those fields to a user-specified value, then changing the ActivitySim configuration to use those fields from the input files rather than run the choice models that create those fields. We have also added two fields that allow the user to apply person-level factors to toll costs and transit fares. Their default value should be 1.0.
+The tables below show ActivitySim household and person input files respectively. These files are created from PopulationSim and post-processing and contain the attributes of synthesized households and persons derived from the seed data, plus any additional fields coded by the user used in ActivitySim. For example, the user may wish to represent over-rides for certain choice models. These can be specified by adding fields noted as model outcomes at the household or person levels (specified in Table 33 and Table 34 respectively) and setting those fields to a user-specified value, then changing the ActivitySim configuration to use those fields from the input files rather than run the choice models that create those fields. We have also added two fields that allow the user to apply person-level factors to toll costs and transit fares. Their default value should be 1.0.
 
-Table 27: Synthetic households (synthetic_HHS.CSV) file Fields
+### Synthetic households (synthetic_HHS.CSV) file Fields
 
 | Name         | Type    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |--------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -184,7 +182,7 @@ Table 27: Synthetic households (synthetic_HHS.CSV) file Fields
 | WORKERS      | Integer | The number of workers in the household                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 |              |         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
-Table 28: Synthetic persons (SYNTHETIC_PERSONS.CSV) file Fields
+### Synthetic persons (SYNTHETIC_PERSONS.CSV) file Fields
 
 | Name         | Type    | Description                                                                                                                                                                                                                           |
 |--------------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
