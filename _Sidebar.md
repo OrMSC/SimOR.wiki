@@ -6,4 +6,4 @@
   * [Model Outputs](Model-Outputs)
 
 ## Appendix
-  *[ActivitySim Inputs](Initial-ActivitySim-Instructions)
+  * [ActivitySim Inputs](Initial-ActivitySim-Instructions)
