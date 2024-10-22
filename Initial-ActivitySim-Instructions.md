@@ -10,13 +10,13 @@ The following lays out the input develop into tables:
 
 ## Household Inputs
 
-|     Column Name     (SANDAG)    |     Description     (SANDAG)     |     Oregon Notes (BRM)   |
+|     Column Name     (SANDAG)    |     Description     (SANDAG)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Running-the-Population-Synthesizer#household-file-format)   |
 |-|-|-|
 |     hhid                        |     Unique   Household ID  |     unique household id from PopSim  |
 |     household_serial_no         |     Household   serial number |     Not sure if needed, if needed - develop a unique number |
 |     taz                         |     TAZ   of household  |     TAZ that the household falls in |
 |     mgra                        |     MGRA   of household     “SANDAG   Master-Geographic Reference Area (MGRA). The SANDAG current   MGRA system consists of 32,000 zones, which are roughly equivalent to Census   block groups (see Figure T.2). To avoid computational burden, SANDAG relies   on a 4,600 Transportation Analysis Zone (TAZ) system for highway skims and   assignment, but performs transit calculations at the more detailed “     Ref: appendix-t-SANDAG-travel-demand-model-documentation.pdf        -mgra   is more granular    |    MAZ that the household falls in |
-|     hinccat1                    |    <ul><li>Household   income category:</li><li>1 = <$30k</li><li>2 = $30-60k</li><li>3 = $60-100k</li><li>4 = $100-150k</li><li>5 = $150k+</li></ul>                                                                                                                                                                                                                                                                                                                                                                                                            |        Categorize “hinc” which is originally from “hhincadj” of synthetic households.csv (binning a continuous variable from PUMS / PopSim         |
+|     hinccat1                    |    Household   income category:<ul><li>1 = <$30k</li><li>2 = $30-60k</li><li>3 = $60-100k</li><li>4 = $100-150k</li><li>5 = $150k+</li></ul>                                                                                                                                                                                                                                                                                                                                                                                                            |        Categorize “hinc” which is originally from “hhincadj” of synthetic households.csv (binning a continuous variable from PUMS / PopSim         |
 |     hinc                        |     Household   income   |     “hhincadj” from PopSim        |
 |     hworkers                    |     Number   of workers in household   |     “nwrkrs_esr” from PopSim            |
 |     veh                         |     Number   of vehicles in household  |     “veh” from PopSim  |
@@ -29,7 +29,7 @@ The following lays out the input develop into tables:
 
 ## Person Inputs
 
-|     Column Name     (SANDAG)    |     Description     (SANDAG)     |     Oregon Notes (BRM)   |
+|     Column Name     (SANDAG)    |     Description     (SANDAG)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Running-the-Population-Synthesizer#person-file-format)   |
 |-|-|-|
 | hhid | Household ID | unique household id from PopSim |
 | perid | Person ID | unique person id within each household from PopSim obtained from PUMS seed |
@@ -37,5 +37,7 @@ The following lays out the input develop into tables:
 | pnum | Person Number | “sporder” from PopSim obtained from PUMS seed | 
 | age | Age of Person | "agep" of from PopSim obtained from PUMS seed |
 | sex | Gender of person; 1) Male, 2) Female | "sex" from PopSim obtained from PUMS seed |
+| pemploy | Employment status of person: <ul><li>1 = Employed Full-Time</li><li>2 = Employed Part-Time</li><li>3 = Unemployed or Not in Labor Force</li><li>4 = Less than 16 Years Old</li></ul> |  Using fields; agep, esr, wkhp, wkw. <ul><li>Full time = 16+ or coded as a worker under esr (1,2,4,5) and 35 more hours per week.</li><li>Part-time = coded as a worker under esr (1,2,4,5) or weeks worked in a year (wkw) 26 or less (5,6).</li><li>Unemployed = coded as a not in the workforce under esr (3,6).</li><li>Under 16 = remainder</li></ul> 
 
-
+IF(AND(J2>=16,OR(M2=1,M2=2,M2=4,M2=5),L2>=35,OR(O2=1,O2=2,O2=3,O2=4)),1, 
+IF(OR(OR(M2=1,M2=2,M2=4,M2=5),OR(O2=5,O2=6)),2,IF(OR(M2=3,M2=6),3,4)))
