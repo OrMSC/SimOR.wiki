@@ -58,66 +58,51 @@ The following lays out the input develop into tables:
 
 |     Column Name     (SANDAG)    |     [Description (SANDAG)](https://github.com/SANDAG/ABM/wiki/input-files#master-geographic-reference-areas-inputs)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#mainzone-maz-attributes)   |
 |-|-|-|
-| mgra | MGRANumber | | 
-| taz | TAZ Number | | 
-| hs | housing structures | | 
-| hs_sf | single family structures | | 
-| hs_mf | multi family structures | | 
-| hs_mh | mobile homes | | 
-| hh | total number of households | | 
-| hh_sf | number of households - single family | | 
-| hh_mf | number of households - multi family | | 
-| hh_mh | number of mobile homes | | 
-| gq_civ | GQ civilian | | 
-| gq_mil | GQ military | | 
-| i1 | Number of households with income less than $15,000 ($2010) | | 
-| i2 | Number of households with income $15,000-$29,999 ($2010) | | 
-| i3 | Number of households with income $30,000-$44,999 ($2010) | | 
-| i4 | Number of households with income $45,000-$59,999 ($2010) | | 
-| i5 | Number of households with income $60,000-$74,999 ($2010) | | 
-| i6 | Number of households with income $75,000-$99,999 ($2010) | | 
-| i7 | Number of households with income $100,000-$124,999 ($2010) | | 
-| i8 | Number of households with income $125,000-$149,999 ($2010) | | 
-| i9 | Number of households with income $150,000-$199,999 ($2010) | | 
-| i10 | Number of households with income $200,000 or more ($2010) | | 
-| hhs | household size | | 
-| pop | total population | | 
-| hhp | total household population (exclude gq pop) | | 
-| emp_ag | Agriculture | | 
-| emp_const_non_bldg_prod | Construction Non-Building production (including mining) | | 
-| emp_const_non_bldg_office | Construction Non-Building office support (including mining) | | 
-| emp_utilities_prod | Utilities production | | 
-| emp_utilities_office | Utilities office support | | 
-| emp_const_bldg_prod | Construction of Buildings production | | 
-| emp_const_bldg_office | Construction of Buildings office support | | 
-| emp_mfg_prod | Manufacturing production | | 
-| emp_mfg_office | Manufacturing office support | | 
-| emp_whsle_whs | Wholesale and Warehousing | | 
-| emp_trans | Transportation Activity | | 
-| emp_retail | Retail Activity | | 
-| emp_prof_bus_svcs | Professional and Business Services | | 
-| emp_prof_bus_svcs_bldg_maint | Professional and Business Services (Building Maintenance) | | 
-| emp_pvt_ed_k12 | Private Education K-12 | | 
-| emp_pvt_ed_post_k12_oth | Private Education Post-Secondary (Post K-12) and Other | | 
-| emp_health | Health Services | | 
-| emp_personal_svcs_office | Personal Services Office Based | | 
-| emp_amusement | Amusement Services | | 
-| emp_hotel | Hotels and Motels | | 
-| emp_restaurant_bar | Restaurants and Bars | | 
-| emp_personal_svcs_retail | Personal Services Retail Based | | 
-| emp_religious | Religious Activity
-| emp_pvt_hh | Private Households | | 
-| emp_state_local_gov_ent | State and Local Government Enterprises Activity | | 
-| emp_fed_non_mil | Federal Non-Military Activity | | 
-| emp_fed_mil | Federal Military Activity | | 
-| emp_state_local_gov_blue | State and Local Government Non-Education Activity production | | 
-| emp_state_local_gov_white | State and Local Government Non-Education Activity office support | | 
-| emp_public_ed | Public Education K-12 and other | | 
-| emp_own_occ_dwell_mgmt | Owner-Occupied Dwellings Management and Maintenance Activity | | 
-| emp_fed_gov_accts | Federal Government Accounts | | 
-| emp_st_lcl_gov_accts | State and Local Government Accounts | | 
-| emp_cap_accts | Capital Accounts | | 
-| emp_total | Total employment | | 
+| mgra | MGRANumber | MAZ number | 
+| taz | TAZ Number | TAZ number | 
+| hs | housing structures | This may include all structures (including vacant). All modeling inventory so far is just occupied households.  At this time ODOT has only populated with total occupied households. | 
+| hs_sf | single family structures | tabulated from household table bld == 2 | 
+| hs_mf | multi family structures | tabulated from household table bld > 2  | 
+| hs_mh | mobile homes | tabulated from household table bld == 1 | 
+| hh | total number of households | currently same as hs above | 
+| hh_sf | number of households - single family | currently same as hs_sf | 
+| hh_mf | number of households - multi family | currently same as hs_mf | 
+| hh_mh | number of mobile homes | currently same as hs_mh | 
+| gq_civ | GQ civilian | Total MAZ tabulated population minus household (non-GQ) population | 
+| gq_mil | GQ military | currently coded as zero as we haven't been populating military populations for Oregon models | 
+| i1 | Number of households with income less than $15,000 ($2010) | tabulated from the hhincadj field in households.csv | 
+| i2 | Number of households with income $15,000-$29,999 ($2010) | tabulated from the hhincadj field in households.csv | 
+| i3 | Number of households with income $30,000-$44,999 ($2010) | tabulated from the hhincadj field in households.csv | 
+| i4 | Number of households with income $45,000-$59,999 ($2010) | tabulated from the hhincadj field in households.csv | 
+| i5 | Number of households with income $60,000-$74,999 ($2010) | tabulated from the hhincadj field in households.csv | 
+| i6 | Number of households with income $75,000-$99,999 ($2010) | tabulated from the hhincadj field in households.csv | 
+| i7 | Number of households with income $100,000-$124,999 ($2010) | tabulated from the hhincadj field in households.csv | 
+| i8 | Number of households with income $125,000-$149,999 ($2010) | tabulated from the hhincadj field in households.csv | 
+| i9 | Number of households with income $150,000-$199,999 ($2010) | tabulated from the hhincadj field in households.csv | 
+| i10 | Number of households with income $200,000 or more ($2010) | tabulated from the hhincadj field in households.csv | 
+| hhs | household size | hhs=total population/ total number of households (hh) | 
+| pop | total population | tabulated from household/person inputs | 
+| hhp | total household population (exclude gq pop) | tabulated from household/person inputs | 
+| emp_gov | Government? | EMP_PUBADM  Public Administration employment (NAICS 92)|
+| emp_mil | Miltary? | populate with zero |
+| emp_ag_min | Agriculture and Mining | EMP_AGR - Agriculture, Forestry, Fishing and Hunting employment (NAICS 11) & EMP_MIN - Mining, Quarrying, and Oil and Gas Extraction employment (NAICS 21) |
+| emp_bus_svcs | ? | EMP_PROF - Professional, Scientific, and Technical Services employment (NAICS 54) |
+| emp_fin_res_mgm | Finance, Real Estate, and Management  |EMP_FINANC - Finance and Insurance employment (NAICS 52) & EMP_REALES - Real Estate and Rental and Leasing employment (NAICS 53) & EMP_MGMT - Management of Companies and Enterprises employment (NAICS 55) |
+| emp_educ | Education | EMP_EDUC - Educational Services employment (NAICS 61)  | 
+| emp_hlth | Health | EMP_HEALTH - Health Care and Social Assistance employment (NAICS 62) |
+| emp_ret | Retail | EMP_RETAIL - Retail Trade employment (NAICS 44)  |
+| emp_trn_wrh | Transport & Warehouse? | EMP_TRANS - Transportation employment (NAICS 48)  |
+| emp_con | Construction | EMP_CONSTR - Construction employment (NAICS 23) |
+| emp_utl | Utilities | EMP_UTIL - Utilities employment (NAICS 22) |
+| emp_mnf | Manufacturing |  EMP_WOOD - Wood Product Manufacturing employment (NAICS 32) & EMP_METAL - Primary Metal Manufacturing employment (NAICS 33) | 
+| emp_whl | Wholesale | EMP_WHOLE - Wholesale Trade employment (NAICS 42) |
+| emp_ent | | |
+| emp_accm | | |
+| emp_food | Food Manufacturing? | EMP_FOOD - Food Manufacturing employment (NAICS 31) |
+| emp_oth | | |
+| emp_non_ws_wfh | | |
+| emp_non_ws_oth | | |
+| emp_total | Total employment | Total of all Employment | 
 | enrollgradekto8 | Grade School K-8 enrollment | | 
 | enrollgrade9to12 | Grade School 9-12 enrollment | | 
 | collegeenroll | Major College enrollment | | 
