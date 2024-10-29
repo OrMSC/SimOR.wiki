@@ -58,3 +58,112 @@ The following lays out the input develop into tables:
 
 |     Column Name     (SANDAG)    |     [Description (SANDAG)](https://github.com/SANDAG/ABM/wiki/input-files#master-geographic-reference-areas-inputs)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#mainzone-maz-attributes)   |
 |-|-|-|
+| mgra | MGRANumber | | 
+| taz | TAZ Number | | 
+| hs | housing structures | | 
+| hs_sf | single family structures | | 
+| hs_mf | multi family structures | | 
+| hs_mh | mobile homes | | 
+| hh | total number of households | | 
+| hh_sf | number of households - single family | | 
+| hh_mf | number of households - multi family | | 
+| hh_mh | number of mobile homes | | 
+| gq_civ | GQ civilian | | 
+| gq_mil | GQ military | | 
+| i1 | Number of households with income less than $15,000 ($2010) | | 
+| i2 | Number of households with income $15,000-$29,999 ($2010) | | 
+| i3 | Number of households with income $30,000-$44,999 ($2010) | | 
+| i4 | Number of households with income $45,000-$59,999 ($2010) | | 
+| i5 | Number of households with income $60,000-$74,999 ($2010) | | 
+| i6 | Number of households with income $75,000-$99,999 ($2010) | | 
+| i7 | Number of households with income $100,000-$124,999 ($2010) | | 
+| i8 | Number of households with income $125,000-$149,999 ($2010) | | 
+| i9 | Number of households with income $150,000-$199,999 ($2010) | | 
+| i10 | Number of households with income $200,000 or more ($2010) | | 
+| hhs | household size | | 
+| pop | total population | | 
+| hhp | total household population (exclude gq pop) | | 
+| emp_ag | Agriculture | | 
+| emp_const_non_bldg_prod | Construction Non-Building production (including mining) | | 
+| emp_const_non_bldg_office | Construction Non-Building office support (including mining) | | 
+| emp_utilities_prod | Utilities production | | 
+| emp_utilities_office | Utilities office support | | 
+| emp_const_bldg_prod | Construction of Buildings production | | 
+| emp_const_bldg_office | Construction of Buildings office support | | 
+| emp_mfg_prod | Manufacturing production | | 
+| emp_mfg_office | Manufacturing office support | | 
+| emp_whsle_whs | Wholesale and Warehousing | | 
+| emp_trans | Transportation Activity | | 
+| emp_retail | Retail Activity | | 
+| emp_prof_bus_svcs | Professional and Business Services | | 
+| emp_prof_bus_svcs_bldg_maint | Professional and Business Services (Building Maintenance) | | 
+| emp_pvt_ed_k12 | Private Education K-12 | | 
+| emp_pvt_ed_post_k12_oth | Private Education Post-Secondary (Post K-12) and Other | | 
+| emp_health | Health Services | | 
+| emp_personal_svcs_office | Personal Services Office Based | | 
+| emp_amusement | Amusement Services | | 
+| emp_hotel | Hotels and Motels | | 
+| emp_restaurant_bar | Restaurants and Bars | | 
+| emp_personal_svcs_retail | Personal Services Retail Based | | 
+| emp_religious | Religious Activity
+| emp_pvt_hh | Private Households | | 
+| emp_state_local_gov_ent | State and Local Government Enterprises Activity | | 
+| emp_fed_non_mil | Federal Non-Military Activity | | 
+| emp_fed_mil | Federal Military Activity | | 
+| emp_state_local_gov_blue | State and Local Government Non-Education Activity production | | 
+| emp_state_local_gov_white | State and Local Government Non-Education Activity office support | | 
+| emp_public_ed | Public Education K-12 and other | | 
+| emp_own_occ_dwell_mgmt | Owner-Occupied Dwellings Management and Maintenance Activity | | 
+| emp_fed_gov_accts | Federal Government Accounts | | 
+| emp_st_lcl_gov_accts | State and Local Government Accounts | | 
+| emp_cap_accts | Capital Accounts | | 
+| emp_total | Total employment | | 
+| enrollgradekto8 | Grade School K-8 enrollment | | 
+| enrollgrade9to12 | Grade School 9-12 enrollment | | 
+| collegeenroll | Major College enrollment | | 
+| othercollegeenroll | Other College enrollment | | 
+| adultschenrl | Adult School enrollment | | 
+| ech_dist | Elementary school district | | 
+| hch_dist | High school district | | 
+| pseudomsa | Pseudo MSA -1: Downtown2: Central3: North City4: South Suburban5: East Suburban6: North County West7: North County East8: East County
+| parkarea | Category determining functionality of parking models –parkarea field codes1: Trips with destinations in this MGRA may choose to park in a different MGRA, parking charges apply (downtown)2: Trips with destinations in parkarea 1 may choose to park in this MGRA, parking charges might apply (quarter mile buffer around downtown)3: Only trips with destinations in this MGRA may park here, parking charges apply (outside downtown paid parking, only show cost no capacity issue)4: Only trips with destinations in this MGRA may park here, parking charges do not apply (outside downtown, free parking) |  | 
+| hstallsoth | Number of stalls allowing hourly parking for trips with destinations in other MGRAs | | 
+| hstallssam | Number of stalls allowing hourly parking for trips with destinations in the same MGRA | | 
+| hparkcost | Average cost of parking for one hour in hourly stalls in this MGRA, dollars | | 
+| numfreehrs | Number of hours of free parking allowed before parking charges begin in hourly stalls | | 
+| dstallsoth | Stalls allowing daily parking for trips with destinations in other MGRAs | | 
+| dstallssam | Stalls allowing daily parking for trips with destinations in the same MGRA | | 
+| dparkcost | Average cost of parking for one day in daily stalls, dollars | | 
+| mstallsoth | Stalls allowing monthly parking for trips with destinations in other MGRAs | | 
+| mstallssam | Stalls allowing monthly parking for trips with destinations in the same MGRA | | 
+| mparkcost | Average cost of parking for one day in monthly stalls, amortized over 22 workdays, dollars | | 
+| zip09 | 2009 Zip Code | | 
+| parkactive | Acres of Active Park | | 
+| openspaceparkpreserve | Acres of Open Park or Preserve | | 
+| beachactive | Acres of Active Beach | | 
+| budgetroom | Number of budget hotel rooms | | 
+| economyroom | Number of economy hotel rooms | | 
+| luxuryroom | Number of luxury hotel rooms | | 
+| midpriceroom | Number of midprice rooms | | 
+| upscaleroom | Number of upscale rooms | | 
+| hotelroomtotal | Total number of hotel rooms  | | 
+| luzid |   | | 
+| truckregiontype |   | | 
+| district27 |   | | 
+| milestocoast | Distance (miles) to the nearest coast | | 
+| acres | Total acres in the mgra (used in CTM) | | 
+| effective_acres | Effective acres in the mgra (used in CTM) | | 
+| land_acres | Acres of land in the mgra (used in CTM) | | 
+| MicroAccessTime | Micro-mobility access time (mins) | | 
+| remoteAVParking | Remote AV parking available at MGRA:0 = Not available1 = Available | | 
+| refueling_stations | Number of refueling stations at MGRA | | 
+| totInt | Total intersections | | 
+| duden | Dwelling unit density | | 
+| empden | Employment density | | 
+| popden | Population density | | 
+| retempden | Retail employment density | | 
+| totintbin | Total intersection bin | | 
+| empdenbin | Employment density bin | | 
+| dudenbin | Dwelling unit density bin | | 
+| PopEmpDenPerMi | Population and employment density per mile | | 
+
