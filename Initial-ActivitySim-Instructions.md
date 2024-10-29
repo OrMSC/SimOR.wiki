@@ -10,7 +10,7 @@ The following lays out the input develop into tables:
 
 ## Household Inputs
 
-|     Column Name     (SANDAG)    |     Description     (SANDAG)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Running-the-Population-Synthesizer#household-file-format)   |
+|     Column Name     (SANDAG)    |     [Description (SANDAG)](https://github.com/SANDAG/ABM/wiki/input-files#population-synthesizer-household-data)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Running-the-Population-Synthesizer#household-file-format)   |
 |-|-|-|
 |     hhid                        |     Unique   Household ID  |     unique household id from PopSim  |
 |     household_serial_no         |     Household   serial number |     Not sure if needed, if needed - develop a unique number |
@@ -29,7 +29,7 @@ The following lays out the input develop into tables:
 
 ## Person Inputs
 
-|     Column Name     (SANDAG)    |     Description     (SANDAG)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Running-the-Population-Synthesizer#person-file-format)   |
+|     Column Name     (SANDAG)    |     [Description (SANDAG)](https://github.com/SANDAG/ABM/wiki/input-files#population-synthesizer-person-data)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Running-the-Population-Synthesizer#person-file-format)   |
 |-|-|-|
 | hhid | Household ID | unique household id from PopSim |
 | perid | Person ID | unique person id within each household from PopSim obtained from PUMS seed |
@@ -54,3 +54,7 @@ The following lays out the input develop into tables:
 | naics2_original_code | TBD | TBD |
 | soc2 | TBD | TBD |
 
+## MAZ (Zone) Inputs
+
+|     Column Name     (SANDAG)    |     [Description (SANDAG)](https://github.com/SANDAG/ABM/wiki/input-files#master-geographic-reference-areas-inputs)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#mainzone-maz-attributes)   |
+|-|-|-|
