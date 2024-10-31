@@ -83,14 +83,14 @@ The following lays out the input develop into tables:
 | hhs | household size | hhs=total population/ total number of households (hh) | 
 | pop | total population | tabulated from household/person inputs | 
 | hhp | total household population (exclude gq pop) | tabulated from household/person inputs | 
-| emp_gov | Government? | EMP_PUBADM  Public Administration employment (NAICS 92)|
+| emp_gov | Government? | EMP_PUBADM - Public Administration employment (NAICS 92) & EMP_POSTAL - Postal Service employment (NAICS 49) |
 | emp_mil | Miltary? | populate with zero |
 | emp_ag_min | Agriculture and Mining | EMP_AGR - Agriculture, Forestry, Fishing and Hunting employment (NAICS 11) & EMP_MIN - Mining, Quarrying, and Oil and Gas Extraction employment (NAICS 21) |
 | emp_bus_svcs | ? | EMP_PROF - Professional, Scientific, and Technical Services employment (NAICS 54) |
 | emp_fin_res_mgm | Finance, Real Estate, and Management  |EMP_FINANC - Finance and Insurance employment (NAICS 52) & EMP_REALES - Real Estate and Rental and Leasing employment (NAICS 53) & EMP_MGMT - Management of Companies and Enterprises employment (NAICS 55) |
 | emp_educ | Education | EMP_EDUC - Educational Services employment (NAICS 61)  | 
 | emp_hlth | Health | EMP_HEALTH - Health Care and Social Assistance employment (NAICS 62) |
-| emp_ret | Retail | EMP_RETAIL - Retail Trade employment (NAICS 44)  |
+| emp_ret | Retail | EMP_RETAIL - Retail Trade employment (NAICS 44) & EMP_SPORT - Sporting Goods, Hobby, Musical Instruments and Book stores employment (NAICS 45) |
 | emp_trn_wrh | Transport & Warehouse? | EMP_TRANS - Transportation employment (NAICS 48)  |
 | emp_con | Construction | EMP_CONSTR - Construction employment (NAICS 23) |
 | emp_utl | Utilities | EMP_UTIL - Utilities employment (NAICS 22) |
@@ -99,9 +99,9 @@ The following lays out the input develop into tables:
 | emp_ent | Entertainment? | EMP_ARTS - Arts, Entertainment, and Recreation employment (NAICS 71) |
 | emp_accm | Accommodation | EMP_ACCFD - Accommodation and Food Services employment (NAICS 72) |
 | emp_food | Food Manufacturing? | EMP_FOOD - Food Manufacturing employment (NAICS 31) |
-| emp_oth | Other? | EMP_OTHER - Other Services (except Public Administration) Religious employment (NAICS 81) |
-| emp_non_ws_wfh | | |
-| emp_non_ws_oth | | |
+| emp_oth | Other? | EMP_OTHER - Other Services (except Public Administration) Religious employment (NAICS 81) & EMP_ADMIN - Administrative and Support and Waste Management employment (NAICS 56) |
+| emp_non_ws_wfh | guessing these are not captured within insured employment - work from home | populate with zero |
+| emp_non_ws_oth | guessing these are not captured within insured employment - other | populate with zero |
 | emp_total | Total employment | Total of all Employment | 
 | enrollgradekto8 | Grade School K-8 enrollment | | 
 | enrollgrade9to12 | Grade School 9-12 enrollment | | 
