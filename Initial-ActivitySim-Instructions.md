@@ -96,10 +96,10 @@ The following lays out the input develop into tables:
 | emp_utl | Utilities | EMP_UTIL - Utilities employment (NAICS 22) |
 | emp_mnf | Manufacturing |  EMP_WOOD - Wood Product Manufacturing employment (NAICS 32) & EMP_METAL - Primary Metal Manufacturing employment (NAICS 33) | 
 | emp_whl | Wholesale | EMP_WHOLE - Wholesale Trade employment (NAICS 42) |
-| emp_ent | | |
-| emp_accm | | |
+| emp_ent | Entertainment? | EMP_ARTS - Arts, Entertainment, and Recreation employment (NAICS 71) |
+| emp_accm | Accommodation | EMP_ACCFD - Accommodation and Food Services employment (NAICS 72) |
 | emp_food | Food Manufacturing? | EMP_FOOD - Food Manufacturing employment (NAICS 31) |
-| emp_oth | | |
+| emp_oth | Other? | EMP_OTHER - Other Services (except Public Administration) Religious employment (NAICS 81) |
 | emp_non_ws_wfh | | |
 | emp_non_ws_oth | | |
 | emp_total | Total employment | Total of all Employment | 
