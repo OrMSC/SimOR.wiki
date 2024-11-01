@@ -165,6 +165,7 @@ The BAYDAG model has ~1800 skims currently which are summarized as follows.  All
   * 78 Transportation Network Company (TNC) Skims = 3 vehicle types (Bus, Mix, Premium ~Light Rail) x 2 directions of travel (inbound / outbound) x 14 skim types (Fare, Access, Egress, First Wait Time, Dwell Time, Number of Transfers, Bus In-Vehicle Travel Time (IVTT), Total IVTT, Transfer Wait Time, Transfer Walk Time, Total Walk Time ), where (3 skim types don't apply to Bus, LR IVTT, Exp IVTT, CMR IVTT)) (( 3x14 ) - 3)
 
 352 = 30+36+9+4+39+78+78+78
+
 1760 = 352 x 5 times of day (EA, AM, MD, PM, EV)
 
 ## Network Inputs
