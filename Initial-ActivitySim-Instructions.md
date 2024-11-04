@@ -126,8 +126,8 @@ The following lays out the input develop into tables:
 | mparkcost | Average cost of parking for one day in monthly stalls, amortized over 22 workdays, dollars | | 
 | zip09 | 2009 Zip Code | zip code that the MAZ centroid falls in | 
 | parkactive | Acres of Active Park | PARKACRES from CT-RAMP MAZ inputs, Park acres (active acres of park). | 
-| openspaceparkpreserve | Acres of Open Park or Preserve | | 
-| beachactive | Acres of Active Beach | | 
+| openspaceparkpreserve | Acres of Open Park or Preserve | ideally this would be split out from PARKACRES above. Currently, Park Acres includes all rec space. But the BAYDAG example seems to break out park space, versus open space which would be good to capture if possible.  A quick way to test, might be to assume 40/60 or 30/70 or some percentage to move some of the PARKACRES into open space, or maybe known open space zones are shifted over by hand. | 
+| beachactive | Acres of Active Beach | the example dataset has zero - Oregon models should default with 0 | 
 | budgetroom | Number of budget hotel rooms | | 
 | economyroom | Number of economy hotel rooms | | 
 | luxuryroom | Number of luxury hotel rooms | | 
