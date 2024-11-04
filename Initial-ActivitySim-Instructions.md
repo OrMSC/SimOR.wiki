@@ -103,15 +103,17 @@ The following lays out the input develop into tables:
 | emp_non_ws_wfh | guessing these are not captured within insured employment - work from home | populate with zero |
 | emp_non_ws_oth | guessing these are not captured within insured employment - other | populate with zero |
 | emp_total | Total employment | Total of all Employment | 
-| enrollgradekto8 | Grade School K-8 enrollment | | 
-| enrollgrade9to12 | Grade School 9-12 enrollment | | 
-| collegeenroll | Major College enrollment | | 
-| othercollegeenroll | Other College enrollment | | 
-| adultschenrl | Adult School enrollment | | 
-| ech_dist | Elementary school district | | 
-| hch_dist | High school district | | 
-| pseudomsa | Pseudo MSA -1: Downtown2: Central3: North City4: South Suburban5: East Suburban6: North County West7: North County East8: East County
-| parkarea | Category determining functionality of parking models –parkarea field codes1: Trips with destinations in this MGRA may choose to park in a different MGRA, parking charges apply (downtown)2: Trips with destinations in parkarea 1 may choose to park in this MGRA, parking charges might apply (quarter mile buffer around downtown)3: Only trips with destinations in this MGRA may park here, parking charges apply (outside downtown paid parking, only show cost no capacity issue)4: Only trips with destinations in this MGRA may park here, parking charges do not apply (outside downtown, free parking) |  | 
+| enrollgradekto8 | Grade School K-8 enrollment | “ENROLLK_8” from CT-RAMP MAZ inputs | 
+| enrollgrade9to12 | Grade School 9-12 enrollment | “ENROLL9_12” from CT-RAMP MAZ inputs | 
+| collegeenroll | Major College enrollment | “ENROLLCOLL” from CT-RAMP MAZ inputs, Major College enrollment (example SOU, attracts younger students) |
+| majorcollege_pt_Undergrad, majorcollege_ft_Undergrad, majorcollege_All_Undergrad, major_All_Graduate | not well documented, nor clear that these are needed | All undergrad and all graduate should sum to college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
+| othercollegeenroll | Other College enrollment | "ENROLLCOOT" from CT-RAMP MAZ inputs, Other College enrollment (Community College, attracts older students) | 
+| othercollege_pt_Undergrad, othercollege_ft_Undergrad, othercollege_All_Undergrad, other_All_Graduate | not well documented, nor clear that these are needed | All undergrad and all graduate should sum to other college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
+| adultschenrl | Adult School enrollment | "ENROLLADSC" from CT-RAMP MAZ inputs, Adult School enrollment (Trade School, attracts older students) | 
+| ech_dist | Elementary school district | "ECH_DIST" from CT-RAMP inputs, Elementary school district. Used to constrain school location choice for K-8 students. Must have at least 1 MAZ with K-8 enrollment in each district. Numbers do not need to be sequential. | 
+| hch_dist | High school district | "HCH_DIST" from CT-RAMP MAZ inputs, High school district. Used to constrain school location choice for 9-12 students. Must have at least 1 MAZ with 9-12 enrollment in each district. Numbers do not need to be sequential. | 
+| pseudomsa | Pseudo MSA -1: Downtown2: Central3: North City4: South Suburban5: East Suburban6: North County West7: North County East8: East County | DISTID (District ID) from CT-RAMP MAZ inputs |
+| parkarea | Category determining functionality of parking models –parkarea field codes1: Trips with destinations in this MGRA may choose to park in a different MGRA, parking charges apply (downtown)2: Trips with destinations in parkarea 1 may choose to park in this MGRA, parking charges might apply (quarter mile buffer around downtown) 3: Only trips with destinations in this MGRA may park here, parking charges apply (outside downtown paid parking, only show cost no capacity issue) 4: Only trips with destinations in this MGRA may park here, parking charges do not apply (outside downtown, free parking) | PARKAREA from CT-RAMP MAZ inputs, which follows the same definition  | 
 | hstallsoth | Number of stalls allowing hourly parking for trips with destinations in other MGRAs | | 
 | hstallssam | Number of stalls allowing hourly parking for trips with destinations in the same MGRA | | 
 | hparkcost | Average cost of parking for one hour in hourly stalls in this MGRA, dollars | | 
@@ -122,8 +124,8 @@ The following lays out the input develop into tables:
 | mstallsoth | Stalls allowing monthly parking for trips with destinations in other MGRAs | | 
 | mstallssam | Stalls allowing monthly parking for trips with destinations in the same MGRA | | 
 | mparkcost | Average cost of parking for one day in monthly stalls, amortized over 22 workdays, dollars | | 
-| zip09 | 2009 Zip Code | | 
-| parkactive | Acres of Active Park | | 
+| zip09 | 2009 Zip Code | zip code that the MAZ centroid falls in | 
+| parkactive | Acres of Active Park | PARKACRES from CT-RAMP MAZ inputs, Park acres (active acres of park). | 
 | openspaceparkpreserve | Acres of Open Park or Preserve | | 
 | beachactive | Acres of Active Beach | | 
 | budgetroom | Number of budget hotel rooms | | 
@@ -131,7 +133,7 @@ The following lays out the input develop into tables:
 | luxuryroom | Number of luxury hotel rooms | | 
 | midpriceroom | Number of midprice rooms | | 
 | upscaleroom | Number of upscale rooms | | 
-| hotelroomtotal | Total number of hotel rooms  | | 
+| hotelroomtotal | Total number of hotel rooms  | HOTELRMTOT from CT-RAMP MAZ inputs, but note that we haven't been populating this very well in CT-RAMP models | 
 | luzid |   | | 
 | truckregiontype |   | | 
 | district27 |   | | 
