@@ -2,7 +2,7 @@
 These are working instructions that ODOT has developed to start to communicate that ActivitySim inputs that exist for the "BAYDAG" version of ActivitySim.  It's important to remember that Oregon's final ABM setup, won't have this exact set of inputs or instructions.  Oregon's ABM estimation will start with BAYDAG but will be revised.  The instructions will allow the OMSC members to discuss what they do and do not like about the BAYDAG setup and make changes specific to how the OMSC would like Oregon's ABM platform implemented.
 
 The following lays out the input develop into tables:
-  * [household inputs](Initial-ActivitySim-Instructions#Household_Inputs)
+  * [household inputs](Initial-ActivitySim-Instructions#Household-Inputs)
   * person inputs
   * zonal inputs
   * skims
