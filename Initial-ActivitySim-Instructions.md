@@ -114,45 +114,47 @@ The following lays out the input develop into tables:
 | hch_dist | High school district | "HCH_DIST" from CT-RAMP MAZ inputs, High school district. Used to constrain school location choice for 9-12 students. Must have at least 1 MAZ with 9-12 enrollment in each district. Numbers do not need to be sequential. | 
 | pseudomsa | Pseudo MSA -1: Downtown2: Central3: North City4: South Suburban5: East Suburban6: North County West7: North County East8: East County | DISTID (District ID) from CT-RAMP MAZ inputs |
 | parkarea | Category determining functionality of parking models –parkarea field codes1: Trips with destinations in this MGRA may choose to park in a different MGRA, parking charges apply (downtown)2: Trips with destinations in parkarea 1 may choose to park in this MGRA, parking charges might apply (quarter mile buffer around downtown) 3: Only trips with destinations in this MGRA may park here, parking charges apply (outside downtown paid parking, only show cost no capacity issue) 4: Only trips with destinations in this MGRA may park here, parking charges do not apply (outside downtown, free parking) | PARKAREA from CT-RAMP MAZ inputs, which follows the same definition  | 
-| hstallsoth | Number of stalls allowing hourly parking for trips with destinations in other MGRAs | | 
-| hstallssam | Number of stalls allowing hourly parking for trips with destinations in the same MGRA | | 
-| hparkcost | Average cost of parking for one hour in hourly stalls in this MGRA, dollars | | 
-| numfreehrs | Number of hours of free parking allowed before parking charges begin in hourly stalls | | 
-| dstallsoth | Stalls allowing daily parking for trips with destinations in other MGRAs | | 
-| dstallssam | Stalls allowing daily parking for trips with destinations in the same MGRA | | 
-| dparkcost | Average cost of parking for one day in daily stalls, dollars | | 
-| mstallsoth | Stalls allowing monthly parking for trips with destinations in other MGRAs | | 
-| mstallssam | Stalls allowing monthly parking for trips with destinations in the same MGRA | | 
-| mparkcost | Average cost of parking for one day in monthly stalls, amortized over 22 workdays, dollars | | 
+| hstallsoth | Number of stalls allowing hourly parking for trips with destinations in other MGRAs | from CT-RAMP - Number of stalls allowing hourly parking for trips with destinations in other MAZs. Note that number of stalls is used to calculate an average distance-weighted parking cost for each MAZ in mode choice, since the actual parking location is unknown when the choice of mode is made. Lots with more spaces will affect the weighted parking cost more than a lot with few spaces. | 
+| hstallssam | Number of stalls allowing hourly parking for trips with destinations in the same MGRA | from CT-RAMP - 
+Number of stalls allowing hourly parking for trips with destinations in the same MAZ | 
+| hparkcost | Average cost of parking for one hour in hourly stalls in this MGRA, dollars | from CT-RAMP - Average cost of parking for one hour in hourly stalls in this MAZ, $2010 dollars | 
+| numfreehrs | Number of hours of free parking allowed before parking charges begin in hourly stalls | from CT-RAMP - Number of hours of free parking allowed before parking charges begin in hourly stalls. A 0 indicates that parking charges begin immediately (most common). | 
+| dstallsoth | Stalls allowing daily parking for trips with destinations in other MGRAs | from CT-RAMP - Stalls allowing daily parking for trips with destinations in other MAZs. | 
+| dstallssam | Stalls allowing daily parking for trips with destinations in the same MGRA | from CT-RAMP - Stalls allowing daily parking for trips with destinations in the same MAZ | 
+| dparkcost | Average cost of parking for one day in daily stalls, dollars | from CT-RAMP - Average cost of parking for one day in daily stalls, $2010 dollars | 
+| mstallsoth | Stalls allowing monthly parking for trips with destinations in other MGRAs | from CT-RAMP - Stalls allowing monthly parking for trips with destinations in other MAZs | 
+| mstallssam | Stalls allowing monthly parking for trips with destinations in the same MGRA | from CT-RAMP - Stalls allowing monthly parking for trips with destinations in the same MAZ | 
+| mparkcost | Average cost of parking for one day in monthly stalls, amortized over 22 workdays, dollars | from CT-RAMP - Average cost of parking for one day in monthly stalls, amortized over 22 workdays, $2010 dollars.| 
 | zip09 | 2009 Zip Code | zip code that the MAZ centroid falls in | 
 | parkactive | Acres of Active Park | PARKACRES from CT-RAMP MAZ inputs, Park acres (active acres of park). | 
 | openspaceparkpreserve | Acres of Open Park or Preserve | ideally this would be split out from PARKACRES above. Currently, Park Acres includes all rec space. But the BAYDAG example seems to break out park space, versus open space which would be good to capture if possible.  A quick way to test, might be to assume 40/60 or 30/70 or some percentage to move some of the PARKACRES into open space, or maybe known open space zones are shifted over by hand. | 
 | beachactive | Acres of Active Beach | the example dataset has zero - Oregon models should default with 0 | 
-| budgetroom | Number of budget hotel rooms | | 
-| economyroom | Number of economy hotel rooms | | 
-| luxuryroom | Number of luxury hotel rooms | | 
-| midpriceroom | Number of midprice rooms | | 
-| upscaleroom | Number of upscale rooms | | 
+| budgetroom | Number of budget hotel rooms | doesn't seem to be required for testing - populating with zero seems to be an option | 
+| economyroom | Number of economy hotel rooms | doesn't seem to be required for testing - populating with zero seems to be an option  | 
+| luxuryroom | Number of luxury hotel rooms | doesn't seem to be required for testing - populating with zero seems to be an option  | 
+| midpriceroom | Number of midprice rooms | doesn't seem to be required for testing - populating with zero seems to be an option  | 
+| upscaleroom | Number of upscale rooms | doesn't seem to be required for testing - populating with zero seems to be an option  | 
 | hotelroomtotal | Total number of hotel rooms  | HOTELRMTOT from CT-RAMP MAZ inputs, but note that we haven't been populating this very well in CT-RAMP models | 
-| luzid |   | | 
-| truckregiontype |   | | 
-| district27 |   | | 
-| milestocoast | Distance (miles) to the nearest coast | | 
-| acres | Total acres in the mgra (used in CTM) | | 
-| effective_acres | Effective acres in the mgra (used in CTM) | | 
-| land_acres | Acres of land in the mgra (used in CTM) | | 
-| MicroAccessTime | Micro-mobility access time (mins) | | 
-| remoteAVParking | Remote AV parking available at MGRA:0 = Not available1 = Available | | 
-| refueling_stations | Number of refueling stations at MGRA | | 
-| totInt | Total intersections | | 
-| duden | Dwelling unit density | | 
-| empden | Employment density | | 
-| popden | Population density | | 
-| retempden | Retail employment density | | 
-| totintbin | Total intersection bin | | 
-| empdenbin | Employment density bin | | 
-| dudenbin | Dwelling unit density bin | | 
-| PopEmpDenPerMi | Population and employment density per mile | | 
+| luzid | looks to be a larger land use zone ID  | I would consider this as a census tract or similar numeric code (keep the numbers integers - not names (long)  | 
+| truckregiontype | no good documentation  | example data is either 1 or 0.  Just set as all 1. | 
+| district27 | no good documentation  | Values seem to max out at 27.  Values seem to be largely 8, 15, 27.  Maybe try and get the model running by setting all values to 27.  | 
+| milestocoast | Distance (miles) to the nearest coast | Mile to coast: how zone is close to the beach. We are uniformly far away from beach. We just put 20 mile form coast. If we put too much like 100, it may blow up the utility. | 
+| acres | Total acres in the mgra (used in CTM) | Total Acres in the zone. | 
+| effective_acres | Effective acres in the mgra (used in CTM) | Total Acres minus any acres that can't be used for development. | 
+| land_acres | Acres of land in the mgra (used in CTM) | Total Acres minus water or anything that wouldn't count as land. | 
+| MicroAccessTime | Micro-mobility access time (mins) | typlically 5 or 10.  Recommend setting all to 10.  If fully not available, set at 1200.| 
+| remoteAVParking | Remote AV parking available at MGRA:0 = Not available1 = Available | choose a zone which is close to PARK and Ride set as 1, everything else set to zero. | 
+| refueling_stations | Number of refueling stations at MGRA | approximate some gas station zones (count of gas stations in each MAZ | 
+| totInt | Total intersections | taken from pre-processor output from CT-RAMP ABM runs | 
+| duden | Dwelling unit density | taken from pre-processor output from CT-RAMP ABM runs | 
+| empden | Employment density | taken from pre-processor output from CT-RAMP ABM runs | 
+| popden | Population density | taken from pre-processor output from CT-RAMP ABM runs | 
+| retempden | Retail employment density | taken from pre-processor output from CT-RAMP ABM runs | 
+| totintbin | Total intersection bin | Total intersection 0 = 0; 1-79 = 1; 80-129 = 2; >130 = 3 | 
+| empdenbin | Employment density bin | empden 0 = 0; 0.1-10 = 1; 10-30 = 2; >30 = 3 | 
+| dudenbin | Dwelling unit density bin | duden 0 = 0; 0.1-5 = 1; 5-10 = 2; >10 = 3| 
+| PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640).  
+  (Empden+ popden)*640= PopEmpDenPerMi | 
 
 ## Skims
 
