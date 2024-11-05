@@ -4,7 +4,7 @@ These are working instructions that ODOT has developed to start to communicate t
 The following lays out the input develop into tables:
   * [household inputs](Initial-ActivitySim-Instructions#Household-Inputs)
   * [person inputs](Initial-ActivitySim-Instructions#Person-Inputs)
-  * [zonal inputs](Initial-ActivitySim-Instructions#MAZ-(Zone)-Inputs)
+  * [zonal inputs](Initial-ActivitySim-Instructions#MAZ-or-Zone-Inputs)
   * [skims](Initial-ActivitySim-Instructions#Skims)
   * [Network inputs](Initial-ActivitySim-Instructions#Network-Inputs) (needed to build the skims)
 
@@ -54,7 +54,7 @@ The following lays out the input develop into tables:
 | naics2_original_code | TBD | TBD |
 | soc2 | TBD | TBD |
 
-## MAZ (Zone) Inputs
+## MAZ or Zone Inputs
 
 |     Column Name     (SANDAG)    |     [Description (SANDAG)](https://github.com/SANDAG/ABM/wiki/input-files#master-geographic-reference-areas-inputs)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#mainzone-maz-attributes)   |
 |-|-|-|
