@@ -152,8 +152,7 @@ The following lays out the input develop into tables:
 | totintbin | Total intersection bin | Total intersection 0 = 0; 1-79 = 1; 80-129 = 2; >130 = 3 | 
 | empdenbin | Employment density bin | empden 0 = 0; 0.1-10 = 1; 10-30 = 2; >30 = 3 | 
 | dudenbin | Dwelling unit density bin | duden 0 = 0; 0.1-5 = 1; 5-10 = 2; >10 = 3| 
-| PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. 
- (Empden+ popden)*640= PopEmpDenPerMi | 
+| PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. (Empden+ popden)*640= PopEmpDenPerMi | 
 
 ## Skims
 
