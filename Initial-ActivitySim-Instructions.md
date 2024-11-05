@@ -3,10 +3,10 @@ These are working instructions that ODOT has developed to start to communicate t
 
 The following lays out the input develop into tables:
   * [household inputs](Initial-ActivitySim-Instructions#Household-Inputs)
-  * person inputs
-  * zonal inputs
-  * skims
-  * Network inputs (needed to build the skims)
+  * [person inputs](Initial-ActivitySim-Instructions#Person-Inputs)
+  * [zonal inputs](Initial-ActivitySim-Instructions#MAZ-(Zone)-Inputs)
+  * [skims](Initial-ActivitySim-Instructions#Skims)
+  * [Network inputs](Initial-ActivitySim-Instructions#Network-Inputs) (needed to build the skims)
 
 ## Household Inputs
 
