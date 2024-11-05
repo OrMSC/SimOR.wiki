@@ -115,8 +115,7 @@ The following lays out the input develop into tables:
 | pseudomsa | Pseudo MSA -1: Downtown2: Central3: North City4: South Suburban5: East Suburban6: North County West7: North County East8: East County | DISTID (District ID) from CT-RAMP MAZ inputs |
 | parkarea | Category determining functionality of parking models –parkarea field codes1: Trips with destinations in this MGRA may choose to park in a different MGRA, parking charges apply (downtown)2: Trips with destinations in parkarea 1 may choose to park in this MGRA, parking charges might apply (quarter mile buffer around downtown) 3: Only trips with destinations in this MGRA may park here, parking charges apply (outside downtown paid parking, only show cost no capacity issue) 4: Only trips with destinations in this MGRA may park here, parking charges do not apply (outside downtown, free parking) | PARKAREA from CT-RAMP MAZ inputs, which follows the same definition  | 
 | hstallsoth | Number of stalls allowing hourly parking for trips with destinations in other MGRAs | from CT-RAMP - Number of stalls allowing hourly parking for trips with destinations in other MAZs. Note that number of stalls is used to calculate an average distance-weighted parking cost for each MAZ in mode choice, since the actual parking location is unknown when the choice of mode is made. Lots with more spaces will affect the weighted parking cost more than a lot with few spaces. | 
-| hstallssam | Number of stalls allowing hourly parking for trips with destinations in the same MGRA | from CT-RAMP - 
-Number of stalls allowing hourly parking for trips with destinations in the same MAZ | 
+| hstallssam | Number of stalls allowing hourly parking for trips with destinations in the same MGRA | from CT-RAMP - Number of stalls allowing hourly parking for trips with destinations in the same MAZ | 
 | hparkcost | Average cost of parking for one hour in hourly stalls in this MGRA, dollars | from CT-RAMP - Average cost of parking for one hour in hourly stalls in this MAZ, $2010 dollars | 
 | numfreehrs | Number of hours of free parking allowed before parking charges begin in hourly stalls | from CT-RAMP - Number of hours of free parking allowed before parking charges begin in hourly stalls. A 0 indicates that parking charges begin immediately (most common). | 
 | dstallsoth | Stalls allowing daily parking for trips with destinations in other MGRAs | from CT-RAMP - Stalls allowing daily parking for trips with destinations in other MAZs. | 
@@ -153,8 +152,8 @@ Number of stalls allowing hourly parking for trips with destinations in the same
 | totintbin | Total intersection bin | Total intersection 0 = 0; 1-79 = 1; 80-129 = 2; >130 = 3 | 
 | empdenbin | Employment density bin | empden 0 = 0; 0.1-10 = 1; 10-30 = 2; >30 = 3 | 
 | dudenbin | Dwelling unit density bin | duden 0 = 0; 0.1-5 = 1; 5-10 = 2; >10 = 3| 
-| PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640).  
-  (Empden+ popden)*640= PopEmpDenPerMi | 
+| PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. 
+ (Empden+ popden)*640= PopEmpDenPerMi | 
 
 ## Skims
 
