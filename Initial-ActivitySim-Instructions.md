@@ -113,7 +113,8 @@ The following lays out the input develop into tables:
 | ech_dist | Elementary school district | "ECH_DIST" from CT-RAMP inputs, Elementary school district. Used to constrain school location choice for K-8 students. Must have at least 1 MAZ with K-8 enrollment in each district. Numbers do not need to be sequential. | 
 | hch_dist | High school district | "HCH_DIST" from CT-RAMP MAZ inputs, High school district. Used to constrain school location choice for 9-12 students. Must have at least 1 MAZ with 9-12 enrollment in each district. Numbers do not need to be sequential. | 
 | pseudomsa | Pseudo MSA -1: Downtown2: Central3: North City4: South Suburban5: East Suburban6: North County West7: North County East8: East County | DISTID (District ID) from CT-RAMP MAZ inputs |
-| parkarea | Category determining functionality of parking models –parkarea field codes1: Trips with destinations in this MGRA may choose to park in a different MGRA, parking charges apply (downtown)2: Trips with destinations in parkarea 1 may choose to park in this MGRA, parking charges might apply (quarter mile buffer around downtown) 3: Only trips with destinations in this MGRA may park here, parking charges apply (outside downtown paid parking, only show cost no capacity issue) 4: Only trips with destinations in this MGRA may park here, parking charges do not apply (outside downtown, free parking) | PARKAREA from CT-RAMP MAZ inputs, which follows the same definition  | 
+| parking_type | Category determining functionality of parking models –parkarea field codes1: Trips with destinations in this MGRA may choose to park in a different MGRA, parking charges apply (downtown)2: Trips with destinations in parkarea 1 may choose to park in this MGRA, parking charges might apply (quarter mile buffer around downtown) 3: Only trips with destinations in this MGRA may park here, parking charges apply (outside downtown paid parking, only show cost no capacity issue) 4: Only trips with destinations in this MGRA may park here, parking charges do not apply (outside downtown, free parking) | PARKAREA from CT-RAMP MAZ inputs, which follows the same definition  | 
+| parking_spaces | not documented | number of parking spaces - can approximate - suggest using the sum of the stalls fields below |
 | hstallsoth | Number of stalls allowing hourly parking for trips with destinations in other MGRAs | from CT-RAMP - Number of stalls allowing hourly parking for trips with destinations in other MAZs. Note that number of stalls is used to calculate an average distance-weighted parking cost for each MAZ in mode choice, since the actual parking location is unknown when the choice of mode is made. Lots with more spaces will affect the weighted parking cost more than a lot with few spaces. | 
 | hstallssam | Number of stalls allowing hourly parking for trips with destinations in the same MGRA | from CT-RAMP - Number of stalls allowing hourly parking for trips with destinations in the same MAZ | 
 | hparkcost | Average cost of parking for one hour in hourly stalls in this MGRA, dollars | from CT-RAMP - Average cost of parking for one hour in hourly stalls in this MAZ, $2010 dollars | 
@@ -153,6 +154,19 @@ The following lays out the input develop into tables:
 | empdenbin | Employment density bin | empden 0 = 0; 0.1-10 = 1; 10-30 = 2; >30 = 3 | 
 | dudenbin | Dwelling unit density bin | duden 0 = 0; 0.1-5 = 1; 5-10 = 2; >10 = 3| 
 | PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. (Empden+ popden)*640= PopEmpDenPerMi | 
+| poe_id | not documented | An external station flag; all internal zones left blank, all external = -1 
+| external_work; external_nonwork | not documented | Can be approximated by the number of trips entering at each external station.  User can approximate the percentage of trips that are work related or non. Suggest having the two values sum to the total daily vehicle demand at the external station.  Internal zones get a 0 value |
+| external_TAZ; external_MAZ; not documented | All internals are blank, external zones have a value of 1. |
+|  | not documented |  |
+|  | not documented |  |
+|  | not documented |  |
+|  | not documented |  |
+|  | not documented |  |
+|  | not documented |  |
+|  | not documented |  |
+|  | not documented |  |
+|  | not documented |  |
+|  | not documented |  |
 
 ## Skims
 
