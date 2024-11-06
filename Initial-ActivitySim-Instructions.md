@@ -156,17 +156,17 @@ The following lays out the input develop into tables:
 | PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. (Empden+ popden)*640= PopEmpDenPerMi | 
 | poe_id | not documented | An external station flag; all internal zones left blank, all external = -1 
 | external_work; external_nonwork | not documented | Can be approximated by the number of trips entering at each external station.  User can approximate the percentage of trips that are work related or non. Suggest having the two values sum to the total daily vehicle demand at the external station.  Internal zones get a 0 value |
-| external_TAZ; external_MAZ; not documented | All internals are blank, external zones have a value of 1. |
-|  | not documented |  |
-|  | not documented |  |
-|  | not documented |  |
-|  | not documented |  |
-|  | not documented |  |
-|  | not documented |  |
-|  | not documented |  |
-|  | not documented |  |
-|  | not documented |  |
-|  | not documented |  |
+| external_TAZ; external_MAZ | not documented | All internals are blank, external zones have a value of 1. |
+| walk_dist_local_bus | not documented |  |
+| walk_dist_premium_transit | not documented |  |
+| ML_DIST | not documented |  |
+| AVGTTS | not documented |  |
+| PCTDETOUR | not documented |  |
+| terminal_time | not documented |  |
+| mgra | not documented |  |
+| exp_hourly | not documented |  |
+| exp_daily | not documented |  |
+| exp_monthly | not documented |  |
 
 ## Skims
 
