@@ -157,10 +157,10 @@ The following lays out the input develop into tables:
 | poe_id | not documented | An external station flag; all internal zones left blank, all external = -1 
 | external_work; external_nonwork | not documented | Can be approximated by the number of trips entering at each external station.  User can approximate the percentage of trips that are work related or non. Suggest having the two values sum to the total daily vehicle demand at the external station.  Internal zones get a 0 value |
 | external_TAZ; external_MAZ | not documented | All internals are blank, external zones have a value of 1. |
-| walk_dist_local_bus | not documented |  |
-| walk_dist_premium_transit | not documented |  |
-| ML_DIST | not documented |  |
-| AVGTTS | not documented |  |
+| walk_dist_local_bus | not documented | suggest using MAZ centriods and GTFS stop points to find the distance |
+| walk_dist_premium_transit | not documented | suggest using MAZ centriods and GTFS stop points to find the distance |
+| ML_DIST | not documented | ML_DIST is the distance on managed lanes from the MAZ to the nearest of several key MAZs in San Diego. It was used in the initial transponder ownership model but it is not used in the current one and can be dropped from the Oregon implementations. For Oregon populate this zone input with zeros. |
+| AVGTTS | not documented | one of the input of Temporary Static Transponder Model Input |
 | PCTDETOUR | not documented |  |
 | terminal_time | not documented |  |
 | mgra | not documented |  |
