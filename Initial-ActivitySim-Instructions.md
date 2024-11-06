@@ -58,7 +58,7 @@ The following lays out the input develop into tables:
 
 |     Column Name     (SANDAG)    |     [Description (SANDAG)](https://github.com/SANDAG/ABM/wiki/input-files#master-geographic-reference-areas-inputs)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#mainzone-maz-attributes)   |
 |-|-|-|
-| mgra | MGRANumber | MAZ number | 
+| MAZ | MAZ Number | MAZ number | 
 | taz | TAZ Number | TAZ number | 
 | hs | housing structures | This may include all structures (including vacant). All modeling inventory so far is just occupied households.  At this time ODOT has only populated with total occupied households. | 
 | hs_sf | single family structures | tabulated from household table bld == 2 | 
@@ -161,12 +161,10 @@ The following lays out the input develop into tables:
 | walk_dist_premium_transit | not documented | suggest using MAZ centriods and GTFS stop points to find the distance |
 | ML_DIST | not documented | ML_DIST is the distance on managed lanes from the MAZ to the nearest of several key MAZs in San Diego. It was used in the initial transponder ownership model but it is not used in the current one and can be dropped from the Oregon implementations. For Oregon populate this zone input with zeros. |
 | AVGTTS | not documented | one of the input of Temporary Static Transponder Model Input |
-| PCTDETOUR | not documented |  |
-| terminal_time | not documented |  |
-| mgra | not documented |  |
-| exp_hourly | not documented |  |
-| exp_daily | not documented |  |
-| exp_monthly | not documented |  |
+| PCTDETOUR | not documented | This appears to be the percentage of travel at the external station that's coming from a detour.  Assume zero for all zones. |
+| terminal_time | not documented | Recommended to assume a value of 1 for all zones. |
+| mgra | not documented | same as the MAZ - not sure if this needs to be sequential - doesn't seem to need to be sequential. |
+| exp_hourly; exp_daily; exp_monthly | not documented | "exp" stands for "expected parking costs".  These are distance and quantity averaged-parking for each zone.  In the case of Oregon, these values should match the cost parking cost; hparkcost; dparkcost; mparkcost.  |
 
 ## Skims
 
