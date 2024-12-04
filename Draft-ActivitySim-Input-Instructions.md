@@ -37,7 +37,7 @@ The following lays out the input develop into tables:
 | educ | Educational attainment:<ul><li>1 = No schooling completed</li><li>9 = High school graduate</li><li>13 = Bacehlor's degree</li></ul> Built using field schl where schl 1-8 is "No schooling completed", 9-12 is "High school graduate", and higher values are "Bachelor's degree". |
 | schg | School Grade Attending - -8=under 3 years or not enrolled, 1=Nursery school or preschool, 2=Kindergarten, 3=Grade 1 to grade 4, 4=Grade 5 to grade 8, 5=Grade 9 to grade 12, 6=College undergraduate, 7=Graduate or professional school |
 | occp | Person Occupation:  1=Management, Business, Science, and Arts, 2=White Collar, 3=Blue Collar, 4=Sales and Office Support, 5=Natural Resources, Construction, and Maintenance 6=Production, Transportation, and Material Moving 999=not a worker.  Built from detailed occupation codes defined by the [Standard Occupational Classification (SOC)](https://www.bls.gov/soc/) system built on the SOCP from PUMS and PopSim - documentation on specific conversion coming |
-
+| majoruni | Student of major university; 1=major university student (0 = not a major university student) |
 
 
 ## MAZ or Zone Inputs
