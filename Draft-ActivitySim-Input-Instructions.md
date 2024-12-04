@@ -9,6 +9,7 @@ The following lays out the input develop into tables:
   * [Network inputs](Draft-ActivitySim-Input-Instructions#Network-Inputs) (needed to build the skims)
 
 ## Household Inputs
+(Note, you can have more fields than this at the household level, but these would be the only fields used by the ABM - as proposed)
 
 |     Column Name       |     Description |
 |-|-|
