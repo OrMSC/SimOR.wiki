@@ -14,10 +14,10 @@ The following lays out the input develop into tables:
 |-|-|
 |     hhid                        |     Unique Household ID  |  
 |     MAZ                     |        MAZ that the household falls in |
-|     hinc                        |     Household income, “hhincadj” from PopSim  ($2025 dollars)      |
+|     hinc_25                        |     Household income, “hhincadj” from PopSim  ($2025 dollars)      |
 |     hworkers                    |     Number of workers in household, “nwrkrs_esr” from PopSim            |
 |     veh                         |     Number of vehicles in household, “veh” from PopSim  |
-|     persons                     |     Number of persons in household, “np” from PopSim        |
+|     np                     |     Number of persons in household, “np” from PopSim        |
 |     hht                         |     Household/family   type:<ul><li>0 = Not in universe (vacant or GQ)</li><li>1 = Family household: married-couple</li><li>2 = Family household: male householder, no wife present</li><li>3 = Family household: female householder, no husband present</li><li>4 = Nonfamily household: male householder, living alone</li><li>5 = Nonfamily household: male householder, not living alone</li><li>6 = Nonfamily household: female householder, living alone</li><li>7 = Nonfamily household: female householder, not living alone.</li></ul>     |
 |     gqflag                    |     Household   unit type:    0 = Non-GQ Household    1 = GQ Household     |
 
