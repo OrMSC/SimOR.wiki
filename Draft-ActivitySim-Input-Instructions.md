@@ -41,61 +41,38 @@ The following lays out the input develop into tables:
 
 
 ## MAZ or Zone Inputs
+(Note, you can have more fields than this at the MAZ level, but these would be the only fields used by the ABM - as proposed)
+(Also, also note - there would be many more fields that the model tabulates for the user (like total households by MAZ), but the user would not be expected to double enter those values here - those values would come from the household and person tables)
 
-|     Column Name     (SANDAG)    |     [Description (SANDAG)](https://github.com/SANDAG/ABM/wiki/input-files#master-geographic-reference-areas-inputs)     |     [Oregon Notes (BRM)](https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#mainzone-maz-attributes)   |
-|-|-|-|
-| MAZ | MAZ Number | MAZ number | 
-| taz | TAZ Number | TAZ number | 
-| hs | housing structures | This may include all structures (including vacant). All modeling inventory so far is just occupied households.  At this time ODOT has only populated with total occupied households. | 
-| hs_sf | single family structures | tabulated from household table bld == 2 | 
-| hs_mf | multi family structures | tabulated from household table bld > 2  | 
-| hs_mh | mobile homes | tabulated from household table bld == 1 | 
-| hh | total number of households | currently same as hs above | 
-| hh_sf | number of households - single family | currently same as hs_sf | 
-| hh_mf | number of households - multi family | currently same as hs_mf | 
-| hh_mh | number of mobile homes | currently same as hs_mh | 
-| gq_civ | GQ civilian | Total MAZ tabulated population minus household (non-GQ) population | 
-| gq_mil | GQ military | currently coded as zero as we haven't been populating military populations for Oregon models | 
-| i1 | Number of households with income less than $15,000 ($2010) | tabulated from the hhincadj field in households.csv | 
-| i2 | Number of households with income $15,000-$29,999 ($2010) | tabulated from the hhincadj field in households.csv | 
-| i3 | Number of households with income $30,000-$44,999 ($2010) | tabulated from the hhincadj field in households.csv | 
-| i4 | Number of households with income $45,000-$59,999 ($2010) | tabulated from the hhincadj field in households.csv | 
-| i5 | Number of households with income $60,000-$74,999 ($2010) | tabulated from the hhincadj field in households.csv | 
-| i6 | Number of households with income $75,000-$99,999 ($2010) | tabulated from the hhincadj field in households.csv | 
-| i7 | Number of households with income $100,000-$124,999 ($2010) | tabulated from the hhincadj field in households.csv | 
-| i8 | Number of households with income $125,000-$149,999 ($2010) | tabulated from the hhincadj field in households.csv | 
-| i9 | Number of households with income $150,000-$199,999 ($2010) | tabulated from the hhincadj field in households.csv | 
-| i10 | Number of households with income $200,000 or more ($2010) | tabulated from the hhincadj field in households.csv | 
-| hhs | household size | hhs=total population/ total number of households (hh) | 
-| pop | total population | tabulated from household/person inputs | 
-| hhp | total household population (exclude gq pop) | tabulated from household/person inputs | 
-| emp_gov | Government? | EMP_PUBADM - Public Administration employment (NAICS 92) & EMP_POSTAL - Postal Service employment (NAICS 49) |
-| emp_mil | Miltary? | populate with zero |
-| emp_ag_min | Agriculture and Mining | EMP_AGR - Agriculture, Forestry, Fishing and Hunting employment (NAICS 11) & EMP_MIN - Mining, Quarrying, and Oil and Gas Extraction employment (NAICS 21) |
-| emp_bus_svcs | ? | EMP_PROF - Professional, Scientific, and Technical Services employment (NAICS 54) & EMP_ADMIN - Administrative and Support and Waste Management employment (NAICS 56)|
-| emp_fin_res_mgm | Finance, Real Estate, and Management  |EMP_FINANC - Finance and Insurance employment (NAICS 52) & EMP_REALES - Real Estate and Rental and Leasing employment (NAICS 53) & EMP_MGMT - Management of Companies and Enterprises employment (NAICS 55) |
-| emp_educ | Education | EMP_EDUC - Educational Services employment (NAICS 61)  | 
-| emp_hlth | Health | EMP_HEALTH - Health Care and Social Assistance employment (NAICS 62) |
-| emp_ret | Retail | EMP_RETAIL - Retail Trade employment (NAICS 44) & EMP_SPORT - Sporting Goods, Hobby, Musical Instruments and Book stores employment (NAICS 45) |
-| emp_trn_wrh | Transport & Warehouse? | EMP_TRANS - Transportation employment (NAICS 48)  |
-| emp_con | Construction | EMP_CONSTR - Construction employment (NAICS 23) |
-| emp_utl | Utilities | EMP_UTIL - Utilities employment (NAICS 22) |
-| emp_mnf | Manufacturing |  EMP_WOOD - Wood Product Manufacturing employment (NAICS 32) & EMP_METAL - Primary Metal Manufacturing employment (NAICS 33) | 
-| emp_whl | Wholesale | EMP_WHOLE - Wholesale Trade employment (NAICS 42) |
-| emp_ent | Entertainment? | EMP_ARTS - Arts, Entertainment, and Recreation employment (NAICS 71) |
-| emp_accm | Accommodation | EMP_ACCFD - Accommodation and Food Services employment (NAICS 72) |
-| emp_food | Food Manufacturing? | EMP_FOOD - Food Manufacturing employment (NAICS 31) |
-| emp_oth | Other? | EMP_OTHER - Other Services (except Public Administration) Religious employment (NAICS 81) & EMP_INFO - Information employment (NAICS 51) |
-| emp_non_ws_wfh | guessing these are not captured within insured employment - work from home | populate with zero |
-| emp_non_ws_oth | guessing these are not captured within insured employment - other | populate with zero |
-| emp_total | Total employment | Total of all Employment | 
-| enrollgradekto8 | Grade School K-8 enrollment | “ENROLLK_8” from CT-RAMP MAZ inputs | 
-| enrollgrade9to12 | Grade School 9-12 enrollment | “ENROLL9_12” from CT-RAMP MAZ inputs | 
-| collegeenroll | Major College enrollment | “ENROLLCOLL” from CT-RAMP MAZ inputs, Major College enrollment (example SOU, attracts younger students) |
-| majorcollege_pt_Undergrad, majorcollege_ft_Undergrad, majorcollege_All_Undergrad, major_All_Graduate | not well documented, nor clear that these are needed | All undergrad and all graduate should sum to college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
-| othercollegeenroll | Other College enrollment | "ENROLLCOOT" from CT-RAMP MAZ inputs, Other College enrollment (Community College, attracts older students) | 
-| othercollege_pt_Undergrad, othercollege_ft_Undergrad, othercollege_All_Undergrad, other_All_Graduate | not well documented, nor clear that these are needed | All undergrad and all graduate should sum to other college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
-| adultschenrl | Adult School enrollment | "ENROLLADSC" from CT-RAMP MAZ inputs, Adult School enrollment (Trade School, attracts older students) | 
+|  Column Name    |    Description   |
+|-|-|
+| MAZ | MAZ number | 
+| TAZ | TAZ number | 
+| 1. EMP_NRM | Natural Resources and Mining (NRM) - NAICS 11 Agriculture, Forestry, Fishing and Hunting - NAICS 21 Mining, Quarry and Oil and Gas Extraction |
+| 2. EMP_CON | NAICS 23 Construction |
+| 3. EMP_NHTMFG | Non-High Tech Manufacturing (NHTMFG) - NAICS 31-33 Manufacturing (except NAICS 334) |
+| 4. EMP_HTMFG | High Tech Manufacturing (HTMFG) - NAICS 334 Computer and Electronic Product Manufacturing  |
+| 5. EMP_WT | NAICS 42 Wholesale Trade |
+| 6. EMP_TWU | Transportation, Warehousing, and Utilities (TWU) - NAICS 22 Utilities - NAICS 48 Transportation - NAICS 49 Warehousing and Delivery Service Providers |
+| 7. EMP_RET | NAICS 44-45 Retail Trade |
+| 8. EMP_IFRPBS | Information, Finance, Real Estate, Professional, Business Service (IFRPBS) - NAICS 51 Information - NAICS 52 Finance and Insurance - NAICS 53 Real Estate and Rental Leasing - NAICS 54 Professional, Scientific, and Technical Services - NAICS 55 Management of Companies and Enterprises - NAICS 56 Administrative and Support and Waste Management |
+| 9. EMP_HCS | Health Care and Social Assistance (HCS) - NAICS 62 Health Care and Social Assistance |
+| 10. EMP_OSV | Other Service (OSV) - NAICS 81 Other Services, except Public Administration |
+| 11. EMP_GOVNE | Government, No Education (GOVNE) - NAICS 92 Public Administration (Does not include Education Services, which is often included in GOV employment data) |
+| 12. EMP_EDU | NAICS 61 Education Services (Private + Government) |
+| 13. EMP_AER | Arts, Entertainment, Recreation (AER) - NAICS 71 Arts, Entertainment, and Recreation |
+| 14. EMP_FSD | Food Services and Drinking Places (FSD) - NAICS 722 Food Services and Drinking Places |
+| EMP_TOTAL  | Total of all Employment | 
+| enrollgradekto8 | Grade School K-8 enrollment | 
+| enrollgrade9to12 | Grade School 9-12 enrollment | 
+| collegeenroll | Major College enrollment (example SOU, attracts younger students), note if a Major University model were added, the use of this field would change. |
+| majorcollege_pt_Undergrad, majorcollege_ft_Undergrad, majorcollege_All_Undergrad, major_All_Graduate | Will SimOR need these? not well documented, nor clear that these are needed.  All undergrad and all graduate should sum to college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
+| othercollegeenroll | Other College enrollment (Community College, attracts older students) | 
+| othercollege_pt_Undergrad, othercollege_ft_Undergrad, othercollege_All_Undergrad, other_All_Graduate | Will SimOR need these? not well documented, nor clear that these are needed.  All undergrad and all graduate should sum to other college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
+| adultschenrl | Adult School enrollment (Trade School, attracts older students) | 
+
+Need to review this section
+
 | ech_dist | Elementary school district | "ECH_DIST" from CT-RAMP inputs, Elementary school district. Used to constrain school location choice for K-8 students. Must have at least 1 MAZ with K-8 enrollment in each district. Numbers do not need to be sequential. | 
 | hch_dist | High school district | "HCH_DIST" from CT-RAMP MAZ inputs, High school district. Used to constrain school location choice for 9-12 students. Must have at least 1 MAZ with 9-12 enrollment in each district. Numbers do not need to be sequential. | 
 | pseudomsa | Pseudo MSA -1: Downtown2: Central3: North City4: South Suburban5: East Suburban6: North County West7: North County East8: East County | DISTID (District ID) from CT-RAMP MAZ inputs |
