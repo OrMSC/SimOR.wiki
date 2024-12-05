@@ -62,6 +62,7 @@ The following lays out the input develop into tables:
 | 12. EMP_EDU | NAICS 61 Education Services (Private + Government) |
 | 13. EMP_AER | Arts, Entertainment, Recreation (AER) - NAICS 71 Arts, Entertainment, and Recreation |
 | 14. EMP_FSD | Food Services and Drinking Places (FSD) - NAICS 722 Food Services and Drinking Places |
+| 15. EMP_ Grocery | ***Do we have a way to break out Grocery Stores???*** | 
 | EMP_TOTAL  | Total of all Employment | 
 | enrollgradekto8 | Grade School K-8 enrollment | 
 | enrollgrade9to12 | Grade School 9-12 enrollment | 
