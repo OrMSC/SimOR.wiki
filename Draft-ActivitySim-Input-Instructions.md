@@ -111,15 +111,6 @@ Need to review this section
 | MicroAccessTime | Micro-mobility access time (mins) | typlically 5 or 10.  Recommend setting all to 10.  If fully not available, set at 1200.| 
 | remoteAVParking | Remote AV parking available at MGRA:0 = Not available1 = Available | choose a zone which is close to PARK and Ride set as 1, everything else set to zero. | 
 | refueling_stations | Number of refueling stations at MGRA | approximate some gas station zones (count of gas stations in each MAZ | 
-| totInt | Total intersections | taken from pre-processor output from CT-RAMP ABM runs | 
-| duden | Dwelling unit density | taken from pre-processor output from CT-RAMP ABM runs | 
-| empden | Employment density | taken from pre-processor output from CT-RAMP ABM runs | 
-| popden | Population density | taken from pre-processor output from CT-RAMP ABM runs | 
-| retempden | Retail employment density | taken from pre-processor output from CT-RAMP ABM runs | 
-| totintbin | Total intersection bin | Total intersection 0 = 0; 1-79 = 1; 80-129 = 2; >130 = 3 | 
-| empdenbin | Employment density bin | empden 0 = 0; 0.1-10 = 1; 10-30 = 2; >30 = 3 | 
-| dudenbin | Dwelling unit density bin | duden 0 = 0; 0.1-5 = 1; 5-10 = 2; >10 = 3| 
-| PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. (Empden+ popden)*640= PopEmpDenPerMi | 
 | poe_id | not documented | An external station flag; all internal zones left blank, all external = -1 
 | external_work; external_nonwork | not documented | Can be approximated by the number of trips entering at each external station.  User can approximate the percentage of trips that are work related or non. Suggest having the two values sum to the total daily vehicle demand at the external station.  Internal zones get a 0 value |
 | external_TAZ; external_MAZ | not documented | All internals are blank, external zones have a value of 1. |
@@ -129,8 +120,23 @@ Need to review this section
 | AVGTTS | not documented | one of the input of Temporary Static Transponder Model Input |
 | PCTDETOUR | not documented | This appears to be the percentage of travel at the external station that's coming from a detour.  Assume zero for all zones. |
 | terminal_time | not documented | Recommended to assume a value of 1 for all zones. |
-| mgra | not documented | same as the MAZ - not sure if this needs to be sequential - doesn't seem to need to be sequential. |
 | exp_hourly; exp_daily; exp_monthly | not documented | "exp" stands for "expected parking costs".  These are distance and quantity averaged-parking for each zone.  In the case of Oregon, these values should match the cost parking cost; hparkcost; dparkcost; mparkcost.  |
+
+The following are zone inputs that are likely needed for estimation but it is assumed these will be calculated by a pre-processor from other inputs and not input by the user directly:
+|  Column Name   |    Description  | Notes|
+|-|-|-|
+| hhs | household size | hhs=total population/ total number of households (hh) | 
+| pop | total population | tabulated from household/person inputs | 
+| hhp | total household population (exclude gq pop) | tabulated from household/person inputs | 
+| totInt | Total intersections | taken from pre-processor output from CT-RAMP ABM runs | 
+| duden | Dwelling unit density | taken from pre-processor output from CT-RAMP ABM runs | 
+| empden | Employment density | taken from pre-processor output from CT-RAMP ABM runs | 
+| popden | Population density | taken from pre-processor output from CT-RAMP ABM runs | 
+| retempden | Retail employment density | taken from pre-processor output from CT-RAMP ABM runs | 
+| totintbin | Total intersection bin | Total intersection 0 = 0; 1-79 = 1; 80-129 = 2; >130 = 3 | 
+| empdenbin | Employment density bin | empden 0 = 0; 0.1-10 = 1; 10-30 = 2; >30 = 3 | 
+| dudenbin | Dwelling unit density bin | duden 0 = 0; 0.1-5 = 1; 5-10 = 2; >10 = 3| 
+| PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. (Empden+ popden)*640= PopEmpDenPerMi | 
 
 ## Skims
 
