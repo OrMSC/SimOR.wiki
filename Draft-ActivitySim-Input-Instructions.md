@@ -122,4 +122,4 @@ The BAYDAG model has ~1800 skims currently which are summarized as follows.  All
 
 ## Network Inputs
 
-For this first phase, we don't really know what BAYDAG network inputs looked like to generate the skims, nor do we need to know.  On the next phase where we propose new skims for use in Oregon estimation / development, we will associate the skim instruction with specific network need inventory / coding needs.
+***These are rough notes for how the OMSC might need to start think about network development and maintenance to develop the required skims***
