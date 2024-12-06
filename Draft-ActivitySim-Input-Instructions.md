@@ -70,57 +70,21 @@ The following lays out the input develop into tables:
 | majorcollege_pt_Undergrad, majorcollege_ft_Undergrad, majorcollege_All_Undergrad, major_All_Graduate | Will SimOR need these? not well documented, nor clear that these are needed.  All undergrad and all graduate should sum to college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
 | othercollegeenroll | Other College enrollment (Community College, attracts older students) | 
 | othercollege_pt_Undergrad, othercollege_ft_Undergrad, othercollege_All_Undergrad, other_All_Graduate | Will SimOR need these? not well documented, nor clear that these are needed.  All undergrad and all graduate should sum to other college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
-| adultschenrl | Adult School enrollment (Trade School, attracts older students) | 
+| adultschenrl | Adult School enrollment (Trade School, attracts older students) |
+| ech_dist | Elementary school district - Used to constrain school location choice for K-8 students. Must have at least 1 MAZ with K-8 enrollment in each district. Numbers do not need to be sequential. | 
+| hch_dist | High school district - Used to constrain school location choice for 9-12 students. Must have at least 1 MAZ with 9-12 enrollment in each district. Numbers do not need to be sequential. | 
+| Parking_type | unknown on how detailed this would be yet, but at a minimum we might need to have a flag for whether paid/constrained parking exists or not.  Perhaps we can remove this field altogether and just use the parking price fields to identify zones that have parking constraint.  Note that I simplified these parking attributes significantly, example removing the number of spaces attribution.  We can discuss in the estimation work if we need detail/fields added back in |
+| hparkcost | Average cost of parking for one hour in hourly stalls in this zone, $2025 dollars (note BAYDAG also had an expected cost field, should consider if/how to represent expected cost vs posted cost, same for daily and monthly costs below) |  
+| dparkcost | Average cost of parking for one day in daily stalls, $2025 dollars (note if parking is free in the zone, but with a time constraint (like 2 hours free), a dollar estimate representing the pressure to move one's vehicle can be approximated, based on the risk of fine and the amount of the fine.)  | 
+| mparkcost | Average cost of parking for one day in monthly stalls, amortized over 22 workdays, $2025 dollars.| 
+| parkactive | Acres of Active Park, User needs to approximate how many acres of a given park would be in typical active use.  OMSC might want to consider a different continuous size term, like estimated daily visitors, or some similar proxy to make this more consistent across parks.  Example, a park might have 10 acres of green space for walking or 10 acres of baseball fields and the sport fields will likely get more person traffic.  Perhaps the OMSC can develop a guidance document for consistently approximating visitors and use a park visitors value instead of acres. | 
+| openspaceparkpreserve | Acres of Open Park or Preserve. OMSC should consider if two park acres fields are meaningful and should be kept (and can be maintained) | 
+| HOTELRM | Total number of hotel rooms.  Not sure if we want to retain this - might be better to handle in PopSim input, similar to SOABM.  OMSC will need to learn how BAYDAG is using this and what the model does with hotel rooms.  Note that BAYDAG also has fields; budgetroom, economyroom, luxuryroom, midpriceroom, upscaleroom | 
+| effective_acres | Effective acres in the zone - Total Acres minus any acres that can't be used for development.  Effective Acres  | 
+| MicroAccessTime | Micro-mobility access time (mins) - typically 5 or 10 for BAYDAG.  Recommend setting all to 10 in OMSC with the exception of dense areas in Metro.  If fully not available, set at 1200.| 
+| remoteAVParking | Remote AV parking available in the zone: 0 = Not available, 1 = Available - For now these can all be set to zero.  In the future consider, choosing a zone which is close to PARK and Ride set as 1, everything else set to zero. | 
+| terminal_time |  Recommended to assume a value of 1 for all non-CBD zones, and CBD at 2 or more based on parking difficulty. |
 
-Need to review this section
-
-|  temp   |    temp  | temp|
-|-|-|-|
-| ech_dist | Elementary school district | "ECH_DIST" from CT-RAMP inputs, Elementary school district. Used to constrain school location choice for K-8 students. Must have at least 1 MAZ with K-8 enrollment in each district. Numbers do not need to be sequential. | 
-| hch_dist | High school district | "HCH_DIST" from CT-RAMP MAZ inputs, High school district. Used to constrain school location choice for 9-12 students. Must have at least 1 MAZ with 9-12 enrollment in each district. Numbers do not need to be sequential. | 
-| pseudomsa | Pseudo MSA -1: Downtown2: Central3: North City4: South Suburban5: East Suburban6: North County West7: North County East8: East County | DISTID (District ID) from CT-RAMP MAZ inputs |
-| parking_type | Category determining functionality of parking models –parkarea field codes1: Trips with destinations in this MGRA may choose to park in a different MGRA, parking charges apply (downtown)2: Trips with destinations in parkarea 1 may choose to park in this MGRA, parking charges might apply (quarter mile buffer around downtown) 3: Only trips with destinations in this MGRA may park here, parking charges apply (outside downtown paid parking, only show cost no capacity issue) 4: Only trips with destinations in this MGRA may park here, parking charges do not apply (outside downtown, free parking) | PARKAREA from CT-RAMP MAZ inputs, which follows the same definition  | 
-| parking_spaces | not documented | number of parking spaces - can approximate - suggest using the sum of the stalls fields below |
-| hstallsoth | Number of stalls allowing hourly parking for trips with destinations in other MGRAs | from CT-RAMP - Number of stalls allowing hourly parking for trips with destinations in other MAZs. Note that number of stalls is used to calculate an average distance-weighted parking cost for each MAZ in mode choice, since the actual parking location is unknown when the choice of mode is made. Lots with more spaces will affect the weighted parking cost more than a lot with few spaces. | 
-| hstallssam | Number of stalls allowing hourly parking for trips with destinations in the same MGRA | from CT-RAMP - Number of stalls allowing hourly parking for trips with destinations in the same MAZ | 
-| hparkcost | Average cost of parking for one hour in hourly stalls in this MGRA, dollars | from CT-RAMP - Average cost of parking for one hour in hourly stalls in this MAZ, $2010 dollars | 
-| numfreehrs | Number of hours of free parking allowed before parking charges begin in hourly stalls | from CT-RAMP - Number of hours of free parking allowed before parking charges begin in hourly stalls. A 0 indicates that parking charges begin immediately (most common). | 
-| dstallsoth | Stalls allowing daily parking for trips with destinations in other MGRAs | from CT-RAMP - Stalls allowing daily parking for trips with destinations in other MAZs. | 
-| dstallssam | Stalls allowing daily parking for trips with destinations in the same MGRA | from CT-RAMP - Stalls allowing daily parking for trips with destinations in the same MAZ | 
-| dparkcost | Average cost of parking for one day in daily stalls, dollars | from CT-RAMP - Average cost of parking for one day in daily stalls, $2010 dollars | 
-| mstallsoth | Stalls allowing monthly parking for trips with destinations in other MGRAs | from CT-RAMP - Stalls allowing monthly parking for trips with destinations in other MAZs | 
-| mstallssam | Stalls allowing monthly parking for trips with destinations in the same MGRA | from CT-RAMP - Stalls allowing monthly parking for trips with destinations in the same MAZ | 
-| mparkcost | Average cost of parking for one day in monthly stalls, amortized over 22 workdays, dollars | from CT-RAMP - Average cost of parking for one day in monthly stalls, amortized over 22 workdays, $2010 dollars.| 
-| zip09 | 2009 Zip Code | zip code that the MAZ centroid falls in | 
-| parkactive | Acres of Active Park | PARKACRES from CT-RAMP MAZ inputs, Park acres (active acres of park). | 
-| openspaceparkpreserve | Acres of Open Park or Preserve | ideally this would be split out from PARKACRES above. Currently, Park Acres includes all rec space. But the BAYDAG example seems to break out park space, versus open space which would be good to capture if possible.  A quick way to test, might be to assume 40/60 or 30/70 or some percentage to move some of the PARKACRES into open space, or maybe known open space zones are shifted over by hand. | 
-| beachactive | Acres of Active Beach | the example dataset has zero - Oregon models should default with 0 | 
-| budgetroom | Number of budget hotel rooms | doesn't seem to be required for testing - populating with zero seems to be an option | 
-| economyroom | Number of economy hotel rooms | doesn't seem to be required for testing - populating with zero seems to be an option  | 
-| luxuryroom | Number of luxury hotel rooms | doesn't seem to be required for testing - populating with zero seems to be an option  | 
-| midpriceroom | Number of midprice rooms | doesn't seem to be required for testing - populating with zero seems to be an option  | 
-| upscaleroom | Number of upscale rooms | doesn't seem to be required for testing - populating with zero seems to be an option  | 
-| hotelroomtotal | Total number of hotel rooms  | HOTELRMTOT from CT-RAMP MAZ inputs, but note that we haven't been populating this very well in CT-RAMP models | 
-| luzid | looks to be a larger land use zone ID  | I would consider this as a census tract or similar numeric code (keep the numbers integers - not names (long)  | 
-| truckregiontype | no good documentation  | example data is either 1 or 0.  Just set as all 1. | 
-| district27 | no good documentation  | Values seem to max out at 27.  Values seem to be largely 8, 15, 27.  Maybe try and get the model running by setting all values to 27.  | 
-| milestocoast | Distance (miles) to the nearest coast | Mile to coast: how zone is close to the beach. We are uniformly far away from beach. We just put 20 mile form coast. If we put too much like 100, it may blow up the utility. | 
-| acres | Total acres in the mgra (used in CTM) | Total Acres in the zone. | 
-| effective_acres | Effective acres in the mgra (used in CTM) | Total Acres minus any acres that can't be used for development. | 
-| land_acres | Acres of land in the mgra (used in CTM) | Total Acres minus water or anything that wouldn't count as land. | 
-| MicroAccessTime | Micro-mobility access time (mins) | typlically 5 or 10.  Recommend setting all to 10.  If fully not available, set at 1200.| 
-| remoteAVParking | Remote AV parking available at MGRA:0 = Not available1 = Available | choose a zone which is close to PARK and Ride set as 1, everything else set to zero. | 
-| refueling_stations | Number of refueling stations at MGRA | approximate some gas station zones (count of gas stations in each MAZ | 
-| poe_id | not documented | An external station flag; all internal zones left blank, all external = -1 
-| external_work; external_nonwork | not documented | Can be approximated by the number of trips entering at each external station.  User can approximate the percentage of trips that are work related or non. Suggest having the two values sum to the total daily vehicle demand at the external station.  Internal zones get a 0 value |
-| external_TAZ; external_MAZ | not documented | All internals are blank, external zones have a value of 1. |
-| walk_dist_local_bus | not documented | suggest using MAZ centriods and GTFS stop points to find the distance |
-| walk_dist_premium_transit | not documented | suggest using MAZ centriods and GTFS stop points to find the distance |
-| ML_DIST | not documented | ML_DIST is the distance on managed lanes from the MAZ to the nearest of several key MAZs in San Diego. It was used in the initial transponder ownership model but it is not used in the current one and can be dropped from the Oregon implementations. For Oregon populate this zone input with zeros. |
-| AVGTTS | not documented | one of the input of Temporary Static Transponder Model Input |
-| PCTDETOUR | not documented | This appears to be the percentage of travel at the external station that's coming from a detour.  Assume zero for all zones. |
-| terminal_time | not documented | Recommended to assume a value of 1 for all zones. |
-| exp_hourly; exp_daily; exp_monthly | not documented | "exp" stands for "expected parking costs".  These are distance and quantity averaged-parking for each zone.  In the case of Oregon, these values should match the cost parking cost; hparkcost; dparkcost; mparkcost.  |
 
 The following are zone inputs that are likely needed for estimation but it is assumed these will be calculated by a pre-processor from other inputs and not input by the user directly:
 |  Column Name   |    Description  | Notes|
@@ -137,6 +101,10 @@ The following are zone inputs that are likely needed for estimation but it is as
 | empdenbin | Employment density bin | empden 0 = 0; 0.1-10 = 1; 10-30 = 2; >30 = 3 | 
 | dudenbin | Dwelling unit density bin | duden 0 = 0; 0.1-5 = 1; 5-10 = 2; >10 = 3| 
 | PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. (Empden+ popden)*640= PopEmpDenPerMi | 
+| poe_id | not documented, if something like this is needed for ABM calculation, it can be calculated by code. | An external station flag; all internal zones left blank, all external = -1 |
+| external_work; external_nonwork | if this is needed, it can be tabulated from SWIM input |  Internal zones get a 0 value |
+| walk_dist_local_bus | not documented | Can automate if needed, suggest using MAZ centriods and GTFS stop points to find the distance |
+| walk_dist_premium_transit | not documented | Can automate if needed, suggest using MAZ centriods and GTFS stop points to find the distance |
 
 ## Skims
 
