@@ -123,3 +123,7 @@ The BAYDAG model has ~1800 skims currently which are summarized as follows.  All
 ## Network Inputs
 
 ***These are rough notes for how the OMSC might need to start think about network development and maintenance to develop the required skims***
+  * Highway network - typical highway attributes; speeds, costs, capacity, functional class, number of lanes - https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#link-attributes
+  * Some newer attributes to consider; Aux lanes, medians, costs/tolls by time of day
+  * Links need a reference code to pull and push information to connected datasets (LRM, XD, maybe OSM way ids), need to consider how to link to 8 MPO network inventory effort that ODOT has contracted to complete.
+  * Highway Transport Classes/Users - probably attempt to keep to just 4 - SOV, HOV, Med Truck, Heavy Truck
