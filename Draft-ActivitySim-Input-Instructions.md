@@ -84,6 +84,7 @@ The following lays out the input develop into tables:
 | MicroAccessTime | Micro-mobility access time (mins) - typically 5 or 10 for BAYDAG.  Recommend setting all to 10 in OMSC with the exception of dense areas in Metro.  If fully not available, set at 1200.| 
 | remoteAVParking | Remote AV parking available in the zone: 0 = Not available, 1 = Available - For now these can all be set to zero.  In the future consider, choosing a zone which is close to PARK and Ride set as 1, everything else set to zero. | 
 | terminal_time |  Recommended to assume a value of 1 for all non-CBD zones, and CBD at 2 or more based on parking difficulty. |
+| ***Walkability / DevType*** | From the MMM conversation it was flagged that our customers would like the ability to test the idea of complete streets and desirable new multi-use developments (CFA scenarios) different than past MF or less ped friendly land development.  The point being that "intersections" doesn't do enough to help identify what makes an area nice and or safe and walkable.  Ideally we can come up with something like a 0-100 walkability score to use. |
 
 
 The following are zone inputs that are likely needed for estimation but it is assumed these will be calculated by a pre-processor from other inputs and not input by the user directly:
@@ -92,14 +93,11 @@ The following are zone inputs that are likely needed for estimation but it is as
 | hhs | household size | hhs=total population/ total number of households (hh) | 
 | pop | total population | tabulated from household/person inputs | 
 | hhp | total household population (exclude gq pop) | tabulated from household/person inputs | 
-| totInt | Total intersections | taken from pre-processor output from CT-RAMP ABM runs | 
-| duden | Dwelling unit density | taken from pre-processor output from CT-RAMP ABM runs | 
-| empden | Employment density | taken from pre-processor output from CT-RAMP ABM runs | 
-| popden | Population density | taken from pre-processor output from CT-RAMP ABM runs | 
-| retempden | Retail employment density | taken from pre-processor output from CT-RAMP ABM runs | 
-| totintbin | Total intersection bin | Total intersection 0 = 0; 1-79 = 1; 80-129 = 2; >130 = 3 | 
-| empdenbin | Employment density bin | empden 0 = 0; 0.1-10 = 1; 10-30 = 2; >30 = 3 | 
-| dudenbin | Dwelling unit density bin | duden 0 = 0; 0.1-5 = 1; 5-10 = 2; >10 = 3| 
+| totInt | Total intersections | In the last this has been total intersections.  For estimation we should calculate and test various versions of this, like only intersections or length of road that are safe and desirable to walking and biking.  Like filtering out high speed high functional class and only totaling miles or intersections from that safe network.  SLD definitions can give some ideas here.  ***This might be able to take the place of the walkability concept/request above.*** | 
+| duden | Dwelling unit density | note density should use input effective acres, not total acres| 
+| empden | Employment density | note density should use input effective acres, not total acres | 
+| popden | Population density | note density should use input effective acres, not total acres | 
+| retempden | Retail employment density | note density should use input effective acres, not total acres | 
 | PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. (Empden+ popden)*640= PopEmpDenPerMi | 
 | poe_id | not documented, if something like this is needed for ABM calculation, it can be calculated by code. | An external station flag; all internal zones left blank, all external = -1 |
 | external_work; external_nonwork | if this is needed, it can be tabulated from SWIM input |  Internal zones get a 0 value |
