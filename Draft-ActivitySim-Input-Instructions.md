@@ -104,6 +104,31 @@ The following are zone inputs that are likely needed for estimation but it is as
 | walk_dist_local_bus | not documented | Can automate if needed, suggest using MAZ centriods and GTFS stop points to find the distance |
 | walk_dist_premium_transit | not documented | Can automate if needed, suggest using MAZ centriods and GTFS stop points to find the distance |
 
+## Network Inputs
+
+***These are rough notes for how the OMSC might need to start think about network development and maintenance to develop the required skims***
+  * Highway network - typical highway attributes; speeds, costs, functional class, number of lanes - https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#link-attributes  ***(note for ODOT, Capacity is currently a look-up table, is the OMSC okay with a look-up table approach, or do we need to plan to have this be a user input.  ODOT pushes for look-up table to reduce user error and create consistency.  Users can still apply unique location adjustments, with an override factor that's defaulted to zero - "CAPADJ")***
+  * Some newer attributes to consider; Aux lanes, medians, costs/tolls by time of day
+  * Links need a reference code to pull and push information to connected datasets (LRM, XD, maybe OSM way ids), need to consider how to link to 8 MPO network inventory effort that ODOT has contracted to complete.
+  * Highway Transport Classes/Users - probably attempt to keep to just the "metro 4" - SOV, HOV, Med Truck, Heavy Truck (although do we need to assign VOTs as their own traveler segmentation)
+  * Walking will likely assume travel is viable on all non-access controlled FCs along with multi-use paths.  
+  * For multi-use paths, work must be done to ensure that end points of paths are properly linked to the road network (so that walkers/bikers can correctly move from the road network to formal or informal path connections. 
+  * Multi-use paths also need careful review of segment breaks.  MAZs may be connected in an automated fashion.  Whether computer or human created MAZ connectors, care needs to be taken to ensure that MAZs have proper access to multi-use paths.  This typically means reviewing node placement (link splits) and ensuring that each MAZ has a close and correct access point to near-by multi-use paths.  Special attention/review should be given to popular (heavily used) paths.
+  * For Bike accessibility we can start with Metro's fields further detailed below.  ODOT is desiring to get to a level of stress variable on the network.  The metro variables might be enough to approximate, but further discussion will likely be needed.
+
+## Metro Bike Network Attributes
+
+***These are attributes from Metro's "Bike Cookbook".  They serve as the starting point for how to attribute Oregon's ABM networks.  For more detail, see file - bike_Cookbook_2018_RTP23updates_v0pt8_clean.pdf.***
+  * BIKEFAC - Bike Facility Present; 0 = none, 1 = a conventional, striped bike lane, 2 = a protected bike lane or street-level cycle track.  Requires at least some measure of physical separation from adjacent motor vehicle travel lanes for most of its length (e.g. curbs or other vertical elements such as bollards, posts, parked cars, or planters).  3 = bicycle boulevard/neighborhood greenway. DO NOT include bike routes that have only signage and/or “sharrows”.  4 = off-network, paved, regionally significant multi-use path.  DO NOT include localized, discontinuous, or unpaved paths (e.g. park paths) in this designation.
+  * TRAFFCAT [0, 1, 2, 3] - These attributes are not intended to be updated with auto network assignment results. Despite the specificity implied by their names, they function as a more generic “local/big/bigger/biggest” categorization (where local/big/bigger/biggest roughly map to AADTs of <5k/10k/20k/30k). Value is irrespective of absence or presence of bike facility. Currently calculated based on capacity and speed profiles. [See Appendix B for derivation.]  ***ODOT note - we should revisit the look up table and see if we can ensure a good approximation to BLTS in the look up table.  Ideally we would rename, re-define this attribute to BLTS - given how close the description is.***
+  * SLOPE - calculated average slope over the link segment.  Suggest calculating automatically from local DEM data.
+  * Metro's Bike model requests Signalized / stop controlled attribution at nodes.  ODOT's current highway assignment also uses intersection control - two reasons to ensure that nodes "controltype" attribute is properly populated.  First priority is getting signals identified.  Next priority is getting stops properly represented.  Roundabouts would also be good to capture given the state's desire to better represent roundabouts, but there's no current use for this coding (just future plans).
+
+Further questions or issues to work through:
+  * FYI - cleaned up coding / attribution, by combining 0/1 flags into single attributes (like 4 separate flag fields being combined into "BIKEFAC").
+  * Under BIKEFAC - there's no coding for unpaved / informal park paths.  Are these really a 0 (the same as no bike lane), shouldn't they be coded as something different than a non-bike lane highway?  Maybe this will be captured in a different way - given that they have no traffic conflicts.
+  * Bridge spans won't be as meaningful outside of Metro - we will have to find someway to reflect regionally important segments that aren't Metro specific.
+
 ## Skims
 
 The BAYDAG model has ~1800 skims currently which are summarized as follows.  All of the skims are repeated for 5 time periods and will therefore not be repeated here.  Each time period has 352 skims (352 x 5 = 1760).  The 360 are summarized as follows:
@@ -119,11 +144,3 @@ The BAYDAG model has ~1800 skims currently which are summarized as follows.  All
 352 = 30+36+9+4+39+78+78+78
 
 1760 = 352 x 5 times of day (EA, AM, MD, PM, EV)
-
-## Network Inputs
-
-***These are rough notes for how the OMSC might need to start think about network development and maintenance to develop the required skims***
-  * Highway network - typical highway attributes; speeds, costs, capacity, functional class, number of lanes - https://github.com/RSGInc/SOABM/wiki/Networks-and-Zone-Data#link-attributes
-  * Some newer attributes to consider; Aux lanes, medians, costs/tolls by time of day
-  * Links need a reference code to pull and push information to connected datasets (LRM, XD, maybe OSM way ids), need to consider how to link to 8 MPO network inventory effort that ODOT has contracted to complete.
-  * Highway Transport Classes/Users - probably attempt to keep to just 4 - SOV, HOV, Med Truck, Heavy Truck
