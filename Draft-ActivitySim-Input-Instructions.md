@@ -131,18 +131,21 @@ Further questions or issues to work through:
   * Under BIKEFAC - there's no coding for unpaved / informal park paths.  Are these really a 0 (the same as no bike lane), shouldn't they be coded as something different than a non-bike lane highway?  Maybe this will be captured in a different way - given that they have no traffic conflicts.
   * Bridge spans won't be as meaningful outside of Metro - we will have to find someway to reflect regionally important segments that aren't Metro specific.
 
+## Transit and Park and Ride Representation
+
+OMSC's ABM implementation will want to build on Metro's approach-to-date for transit and park-and-ride network representation.  This currently is a place holder, which will be populated by Metro/OMSC to better describe how transit should be coded and stored for proper assignment and skimming.  While Metro and the OMSC is populating this section, it is important to capture that the ABM is envisioned to have 4-5 skimming periods; EA, AM, MD, PM, EV.  Trip based models likely don't have this level of transit route representation / complexity.  While we are drafting a coding representation approach, we need to ensure we are thinking through how to populate each of the 4-5 skim sets with time-of-day appropriate information.
+
 ## Skims
 
-The BAYDAG model has ~1800 skims currently which are summarized as follows.  All of the skims are repeated for 5 time periods and will therefore not be repeated here.  Each time period has 352 skims (352 x 5 = 1760).  The 360 are summarized as follows:
-  * 30 SOV matrices = 5 skim types (Distance, Reliability, Time, Toll Cost, Distance w/Tolls) x 3 Income VOT sensitivity (High, Medium, Low) x 2 Yes/No Toll Transponder
-  * 36 HOV matrices = 6 skim types (Distance, Reliability, Time, Toll Cost, Distance w/Tolls, Distance w/ HOV lanes) x 3 Income VOT sensitivity (High, Medium, Low) x 2 Yes/No Toll Transponder
-  * 9 Truck Matrices = 3 skim types (Distance, Time, Toll Cost) x 3 Income VOT sensitivity (High, Medium, Low) 
+The ABM only indirectly uses network inputs.  The ABM's direct inputs are skims.  Currently the ABM is spec'd to have the 24 hour day broken into 5 assignment/skimming time periods; EA, AM, MD, PM, EV.  The model framework that OMSC is starting from (BAYDAG) has 1760 skims (352 for each of the 5 skimming periods).  OMSC will be actively working to reduce the number of skims needed in the ABM.  The following is the anticipated list of skims for each time period:
+  * 15 SOV matrices = 5 skim types (Distance, Reliability, Time, Toll Cost, Distance w/Tolls) x 3 Income VOT sensitivity (High, Medium, Low) 
+  * 18 HOV matrices = 6 skim types (Distance, Reliability, Time, Toll Cost, Distance w/Tolls, Distance w/ HOV lanes) x 3 Income VOT sensitivity (High, Medium, Low) ***For both SOV and HOV - do we need distance with tolls? Do we really want to carry around all these HOV skims for a couple miles of OHV lanes in the Metro region?  I would suggest we fully drop the HOV skim set in estimation and it could just be a specialized assignment treatment only.***
+  * 9 Truck Matrices = 3 skim types (Distance, Time, Toll Cost) x 3 Income VOT sensitivity (High, Medium, Low) ***We might want to skim trucks differently for aspects like Metro's freight model.  But I can't think why we would be feeding truck skims back to ActivitySim, so I don't believe any of these should be in the ActivitySim skim set.***
+
+***All the skims below still need significant work and thought. Below is just what we are starting from with the BAYDAG setup.***
+
   * 4 Active Matrices = Bike Logsum, Bike Time, Bike Distance, Walk Time
   * 39 Transit Matrices = 3 vehicle types (Bus, Mix, Premium ~Light Rail) x 14 skim types (Fare, Access, Egress, First Wait Time, Dwell Time, Number of Transfers, Bus In-Vehicle Travel Time (IVTT), Total IVTT, Transfer Wait Time, Transfer Walk Time, Total Walk Time ), where (3 skim types don't apply to Bus, LR IVTT, Exp IVTT, CMR IVTT)) (( 3x14 ) - 3)
   * 78 Park and Ride Matrices = 3 vehicle types (Bus, Mix, Premium ~Light Rail) x 2 directions of travel (inbound / outbound) x 14 skim types (Fare, Access, Egress, First Wait Time, Dwell Time, Number of Transfers, Bus In-Vehicle Travel Time (IVTT), Total IVTT, Transfer Wait Time, Transfer Walk Time, Total Walk Time ), where (3 skim types don't apply to Bus, LR IVTT, Exp IVTT, CMR IVTT)) (( 3x14 ) - 3)
   * 78 Kiss and Ride Matrices = 3 vehicle types (Bus, Mix, Premium ~Light Rail) x 2 directions of travel (inbound / outbound) x 14 skim types (Fare, Access, Egress, First Wait Time, Dwell Time, Number of Transfers, Bus In-Vehicle Travel Time (IVTT), Total IVTT, Transfer Wait Time, Transfer Walk Time, Total Walk Time ), where (3 skim types don't apply to Bus, LR IVTT, Exp IVTT, CMR IVTT)) (( 3x14 ) - 3)
   * 78 Transportation Network Company (TNC) Skims = 3 vehicle types (Bus, Mix, Premium ~Light Rail) x 2 directions of travel (inbound / outbound) x 14 skim types (Fare, Access, Egress, First Wait Time, Dwell Time, Number of Transfers, Bus In-Vehicle Travel Time (IVTT), Total IVTT, Transfer Wait Time, Transfer Walk Time, Total Walk Time ), where (3 skim types don't apply to Bus, LR IVTT, Exp IVTT, CMR IVTT)) (( 3x14 ) - 3)
-
-352 = 30+36+9+4+39+78+78+78
-
-1760 = 352 x 5 times of day (EA, AM, MD, PM, EV)
