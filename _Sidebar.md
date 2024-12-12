@@ -6,5 +6,5 @@
   * [Model Outputs](Model-Outputs)
 
 ## Appendix
-  *[SimOR ActivitySim Inputs](Draft-ActivitySim-Input-Instructions)
+  * [SimOR ActivitySim Inputs](Draft-ActivitySim-Input-Instructions)
   * [BAYDAG ActivitySim Inputs](Initial-ActivitySim-Instructions)
