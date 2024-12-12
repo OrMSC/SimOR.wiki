@@ -15,7 +15,7 @@ The following lays out the input develop into tables:
 |-|-|
 |     hhid                        |     Unique Household ID  |  
 |     MAZ                     |        MAZ that the household falls in |
-|     hinc_25                        |     Household income, “hhincadj” from PopSim  ($2025 dollars)      |
+|     hinc_25                        |     Household income, “hhincadj” from PopSim  ($2024 dollars)      |
 |     hworkers                    |     Number of workers in household, “nwrkrs_esr” from PopSim            |
 |     veh                         |     Number of vehicles in household, “veh” from PopSim  |
 |     np                     |     Number of persons in household, “np” from PopSim        |
