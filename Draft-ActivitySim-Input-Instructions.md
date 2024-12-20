@@ -21,6 +21,7 @@ The following lays out the input develop into tables:
 |     np                     |     Number of persons in household, “np” from PopSim        |
 |     hht                         |     Household/family   type:<ul><li>0 = Not in universe (vacant or GQ)</li><li>1 = Family household: married-couple</li><li>2 = Family household: male householder, no wife present</li><li>3 = Family household: female householder, no husband present</li><li>4 = Nonfamily household: male householder, living alone</li><li>5 = Nonfamily household: male householder, not living alone</li><li>6 = Nonfamily household: female householder, living alone</li><li>7 = Nonfamily household: female householder, not living alone.</li></ul>     |
 |     gqflag                    |     Household   unit type:    0 = Non-GQ Household    1 = GQ Household     |
+| HH_AOC | Average Auto Operating Cost for the household's fleet of vehicles (informed by the vehicle table).  For zero auto households, could either populate with the region average or a blank - probably blank is better. |
 
 
 ## Person Inputs
