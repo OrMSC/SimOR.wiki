@@ -48,3 +48,13 @@ Phase 3 (Total Phase 3 $5,754,281):
 | CLMPO     |  $250,000.00              |                    |     |      |                   |  $250,000.00    |
 | Corvallis |  $58,635.00             |                    |  $21,535.00           |  $2,465.00          |                   |  $82,635.00  |
 | Albany    |                         |                    |  $67,298.00           |  $7,702.00          |                 |  $75,000.00  |
+
+While this amount is significant it resulted in a top quality product with invaluable information, quickly summarized here:
+| Table     | Rows                  |
+|-----------|-----------------------|
+| Household |     22,179 households |
+| Person    |     46,169 people     |
+| Vehicle   |     37,261 vehicles   |
+| Day       |    178,597 days       |
+| Trip      |    700,579 trips      |
+| Location  | 12,755,519 points     |
