@@ -17,7 +17,7 @@ All model development work pivots off of the significant survey collect effort. 
 | Task 1 | Admin & Planning                  | $27,000                                                |
 | Task 2 | Design, Sampling,   Questionnaire | $173,000                                               |
 |        | TOTAL NTE Phases 1   & 2          | $200,000                                               |
-| Task 3 | Phase 3 Survey   Implementation   | $4,527,408                                             |
+| Task 3 | Phase 3 Survey Implementation   | $4,527,408                                             |
 |        | Project Management                | $272,004                                               |
 |        | Prepilot Testing                  | $298,027                                               |
 |        | Pilot                             | $649,907                                               |
@@ -28,8 +28,8 @@ All model development work pivots off of the significant survey collect effort. 
 | Task 6 | Equity Focus Group                | $285,579                                               |
 | Task 7 | Value of Time                     | $301,083                                               |
 | Task 8 | Reporting                         | $372,669                                               |
-|        | Contingency                       | $50                                                    |
 |        | Total NTE Phase 3  (Tasks 3-8)    | $5,754,331.00  |
+|        | Contingency                       | $753,324                                                 |
 
 Survey Contributions
 Phase 1 and 2:
