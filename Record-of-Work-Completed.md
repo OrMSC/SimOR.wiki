@@ -78,7 +78,11 @@ Building on LCOG's work, in 2025 Metro consulted with RSG to build on the assign
 
 ## Estimation phases and revisions
 
+(Will capture steps and costs in estimation specific efforts)
+
 ## Calibration and validate post-Estimation
+
+(Will capture steps and costs in calibration and validation specific efforts)
 
 ## Documentation, Training and Communication efforts
 
