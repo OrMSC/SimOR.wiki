@@ -61,6 +61,8 @@ While this cost (investment) is significant it resulted in a top quality product
 
 ## Data Augmentation for Estimation
 
+Add estimation data bundles and other efforts to accumulate augmentation data (Ray - gas and transit fares)
+
 ## Related Prep Efforts for Estimation
 
 The initial phase of contracted work towards estimation was a Design Document for the Joint Estimation.  This design document was coordinated across the OMSC partners and two consultant firms; a lead - RSG and a peer review - CS/WSP.  ODOT used it's funds for the design work in 2024, which totaled:
@@ -77,3 +79,5 @@ Building on LCOG's work, in 2025 Metro consulted with RSG to build on the assign
 ## Calibration and validate post-Estimation
 
 ## Documentation, Training and Communication efforts
+
+Add some Carole pieces here for now
