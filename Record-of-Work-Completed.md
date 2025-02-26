@@ -3,7 +3,7 @@
 This page is a living summary of the dollars and FTE put towards SimOR, and/or related efforts.  The page is sub-divided into major groupings of work:
   - Survey
   - Data Augmentation for Estimation
-  - Related Prep efforts for Estimation
+  - Related Prep Efforts for Estimation
   - Estimation phases and revisions
   - Calibration and validate post-Estimation
   - Documentation, Training and Communication efforts
@@ -49,7 +49,7 @@ Phase 3 (Total Phase 3 $5,754,281):
 | Corvallis |  $58,635.00             |                    |  $21,535.00           |  $2,465.00          |                   |  $82,635.00  |
 | Albany    |                         |                    |  $67,298.00           |  $7,702.00          |                 |  $75,000.00  |
 
-While this amount is significant it resulted in a top quality product with invaluable information, quickly summarized here:
+While this cost (investment) is significant it resulted in a top quality product with invaluable information, quickly summarized here:
 | Table     | Rows                  |
 |-----------|-----------------------|
 | Household |     22,179 households |
@@ -58,3 +58,22 @@ While this amount is significant it resulted in a top quality product with inval
 | Day       |    178,597 days       |
 | Trip      |    700,579 trips      |
 | Location  | 12,755,519 points     |
+
+## Data Augmentation for Estimation
+
+## Related Prep Efforts for Estimation
+
+The initial phase of contracted work towards estimation was a Design Document for the Joint Estimation.  This design document was coordinated across the OMSC partners and two consultant firms; a lead - RSG and a peer review - CS/WSP.  ODOT used it's funds for the design work in 2024, which totaled:
+  - RSG (lead) - $197,248.79
+  - CS (reviewer) - $65,693.78
+  - Total - $262,942.57 
+
+Starting in late 2024, LCOG consulted with RSG to convert their assignment methods (which largely mirror Metro's assignment methods) to Visum.  This work is the starting point basis for the ActivitySim connection to Visum.  [Get from Kelly how much funding/costs should be represented here].
+
+Building on LCOG's work, in 2025 Metro consulted with RSG to build on the assignment procedures built for LCOG and to make them ready for ActivitySim [get the longer list of tasks and costs that should be listed here from Peter].
+
+## Estimation phases and revisions
+
+## Calibration and validate post-Estimation
+
+## Documentation, Training and Communication efforts
