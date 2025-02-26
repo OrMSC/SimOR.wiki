@@ -82,4 +82,5 @@ Building on LCOG's work, in 2025 Metro consulted with RSG to build on the assign
 
 ## Documentation, Training and Communication efforts
 
-Add some Carole pieces here for now
+To date, some minor costs have been spent for Carole Richardson to support ABM communications under her role facilitating the OMSC.  Those products have been:
+  - [ABM Overview](https://drive.google.com/file/d/17qyieLSnjrA3J0G3r4sE7sjx0vHuHyCq/view)
