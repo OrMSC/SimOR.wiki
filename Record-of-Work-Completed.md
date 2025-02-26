@@ -65,6 +65,8 @@ Add estimation data bundles and other efforts to accumulate augmentation data (R
 
 ## Related Prep Efforts for Estimation
 
+Oregon has been investing in the National [ActivitySim](https://github.com/ActivitySim/activitysim) pooled fund since July 2019.  As of 2025, Oregon has invested $210,000 (35k/yr) into the pooled ActivitySim development efforts.
+
 The initial phase of contracted work towards estimation was a Design Document for the Joint Estimation.  This design document was coordinated across the OMSC partners and two consultant firms; a lead - RSG and a peer review - CS/WSP.  ODOT used it's funds for the design work in 2024, which totaled:
   - RSG (lead) - $197,248.79
   - CS (reviewer) - $65,693.78
