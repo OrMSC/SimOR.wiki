@@ -68,7 +68,7 @@ The following lays out the input develop into tables:
 | 14. EMP_FSD | Food Services and Drinking Places (FSD) - NAICS 722 Food Services and Drinking Places |
 | 15. EMP_ Grocery | ***Do we have a way to break out Grocery Stores???*** | 
 | EMP_TOTAL  | Total of all Employment | 
-| enrollgradekto8 | Grade School K-8 enrollment | 
+| enrollgradekto8 | Grade School K-8 enrollment **To RSG - can we break out 6-8 (middle school), so we would have elementary different than middle.** | 
 | enrollgrade9to12 | Grade School 9-12 enrollment | 
 | collegeenroll | Major College enrollment (example SOU, attracts younger students), note if a Major University model were added, the use of this field would change.  **For all college fields, we would like RSG to better describe how these are all used and have a discussion if we actually want all this college detail.** |
 | majorcollege_pt_Undergrad, majorcollege_ft_Undergrad, majorcollege_All_Undergrad, major_All_Graduate | Will SimOR need these? not well documented, nor clear that these are needed.  All undergrad and all graduate should sum to college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
