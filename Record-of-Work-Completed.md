@@ -95,7 +95,8 @@ Completing these steps looks different for each MPO.  Some MPOs use all FTE, som
 | Total                  |       |       |      |   |     |   |  
 
 Beyond the EDBs, multiple data items and efforts were also completed and collected:
-  - Ray Jackson of SKATS helped assemble a snap shot of the [transit fare structure](Oregon-Transit-Fares) during the survey
+  - Ray Jackson (SKATS) helped assemble a snap shot of the [transit fare structure](Oregon-Transit-Fares) during the survey
+  - Becky Knudson (ODOT) helped assemble fuel price records during the survey
 
 ## Related Prep Efforts for Estimation
 
