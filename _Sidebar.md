@@ -9,4 +9,5 @@
   * [SimOR ActivitySim Inputs](Draft-ActivitySim-Input-Instructions)
   * [BAYDAG ActivitySim Inputs](Initial-ActivitySim-Instructions)
   * [Transit Fares for Estimation](Oregon-Transit-Fares)
+  * [Fuel Costs for Estimation](Fuel-Costs-for-Estimation)
   * [Record of Work Completed](Record-of-Work-Completed)
