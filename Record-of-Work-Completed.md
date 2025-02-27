@@ -71,7 +71,8 @@ Along side the survey, each MPO region that participates in estimation needs to 
 
 Completing these steps looks different for each MPO.  Some MPOs use all FTE, some all consultant funds, most utilize a mix.  The following attempts to summarize the level of effort expended by each model region to develop these EDBs.
 
-Beyond the EDBs, multiple data items and efforts were also completed and collected and 
+Beyond the EDBs, multiple data items and efforts were also completed and collected:
+  - Ray Jackson of SKATS helped assemble a snap shot of the [transit fare structure](Oregon-Transit-Fares) during the survey
 
 ## Related Prep Efforts for Estimation
 
@@ -82,7 +83,7 @@ The initial phase of contracted work towards estimation was a Design Document fo
   - CS (reviewer) - $65,693.78
   - Total - $262,942.57 
 
-Starting in late 2024, LCOG consulted with RSG to convert their assignment methods (which largely mirror Metro's assignment methods) to Visum.  This work is the starting point basis for the ActivitySim connection to Visum.  [Get from Kelly how much funding/costs should be represented here].
+Starting in late 2024, LCOG consulted with RSG to convert their assignment methods (which largely mirror Metro's assignment methods) to Visum.  This work is the starting point basis for the ActivitySim connection to Visum.  LCOG invested $27,944.08 towards this work.
 
 Building on LCOG's work, in 2025 Metro consulted with RSG to build on the assignment procedures built for LCOG and to make them ready for ActivitySim [get the longer list of tasks and costs that should be listed here from Peter].
 
