@@ -71,6 +71,29 @@ Along side the survey, each MPO region that participates in estimation needs to 
 
 Completing these steps looks different for each MPO.  Some MPOs use all FTE, some all consultant funds, most utilize a mix.  The following attempts to summarize the level of effort expended by each model region to develop these EDBs.
 
+#### Table by Approximate Hours per Task
+|                        | Metro | SKATS | LCOG | CALM | SOABM | BRM |
+|------------------------|-------|-------|------|------|-------|-----|
+| Zonal   Structure      |       |       |      | 80   |       | 80  |
+| Synthetic   Population |       |       |      | 40   | 40    | 40  |
+| Employment   Data      |       |       |      | 5    |       | 5   |
+| Other Zonal   Data     |       |       |      | 40   |       | 40  |
+| Multi-Modal   Networks |       |       |      | 200  |       | 100 |
+| Final ABM   Run        |       |       |      | 200  |       | 50  |
+| Total                  |       |       |      | 565  | 40    | 315  |   
+
+#### Table by Dollars of Support Contracted
+
+|                        | Metro | SKATS | LCOG | CALM | SOABM | BRM |
+|------------------------|-------|-------|------|------|-------|-----|
+| Zonal   Structure      |       |       |      |    |       |  |
+| Synthetic   Population |       |       |      |    |     |  |
+| Employment   Data      |       |       |      |    |       |   |
+| Other Zonal   Data     |       |       |      |    |       |  |
+| Multi-Modal   Networks |       |       |      |   |       | |
+| Final ABM   Run        |       |       |      |   |       |   |
+| Total                  |       |       |      |   |     |   |  
+
 Beyond the EDBs, multiple data items and efforts were also completed and collected:
   - Ray Jackson of SKATS helped assemble a snap shot of the [transit fare structure](Oregon-Transit-Fares) during the survey
 
