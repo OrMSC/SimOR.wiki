@@ -29,7 +29,7 @@ To fully support truck submodels such as the agent-based version in use by Portl
 
 ### Transit skims
 
-Each transit skim table in the transit_skims.omx file is stratified by access mode, egress mode, and period. The naming convention is ACC_TABLE_EGR__PER where ACC and EGR is one of {WLK, PNR, KNR, BIKE}, TABLE is one of the transit skim tables shown in (Model-Inputs#Transit Skim Tables), and PERIOD is one of {EA, AM, MD, PM, EV}. Note that there are two underscores (“__”) before PERIOD; this is an ActivitySim requirement used to correctly index into skims in preprocessor and utility expressions.
+Each transit skim table in the transit_skims.omx file is stratified by access mode, egress mode, and period. The naming convention is ACC_TABLE_EGR__PER where ACC and EGR is one of {WLK, PNR, KNR, BIKE}, TABLE is one of the transit skim tables shown [below](Model-Inputs#Transit-Skim-Tables), and PERIOD is one of {EA, AM, MD, PM, EV}. Note that there are two underscores (“__”) before PERIOD; this is an ActivitySim requirement used to correctly index into skims in preprocessor and utility expressions.
 
 ### Transit Skim Tables
 
@@ -73,7 +73,7 @@ There are two non-motorized skim files, one for walk mode (maz_maz_walk.csv) and
 
 ## Land-Use Data Inputs
 
-Land-use data is specified in an MAZ data file, with one record per MAZ. Fields are shown in (Model-Inputs#MAZ-Land-use-Data-File). The fields which can be calculated based on maintained MAZ or other data such as network information are identified as “(Calculated)”. Procedures to calculate these fields are described below.
+Land-use data is specified in an MAZ data file, with one record per MAZ. Fields are shown [below](Model-Inputs#MAZ-Land-use-Data-File). The fields which can be calculated based on maintained MAZ or other data such as network information are identified as “(Calculated)”. Procedures to calculate these fields are described below.
 
 Note that external MAZs should be created for external stations. Any facility crossing the area boundary (including freeways coded as two one way links) should be connected to one external TAZ and one external MAZ to represent all traffic into and out of the region at that crossing point. These MAZs are coded as EXTERNAL=1.
 
