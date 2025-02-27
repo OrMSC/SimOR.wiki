@@ -61,7 +61,17 @@ While this cost (investment) is significant it resulted in a top quality product
 
 ## Data Augmentation for Estimation
 
-Add estimation data bundles and other efforts to accumulate augmentation data (Ray - gas and transit fares)
+Along side the survey, each MPO region that participates in estimation needs to complete an "Estimation Data Bundle" (EDB).  The EDB provides all the context (within an MPO model area) of the options that existed around the recorded travel behavior / decisions in the survey records.  With the Survey and the EDBs, estimation can be completed to create the behavior relationships around how various travel decisions were reached / influenced.  Just the survey (or EDBs) on their own do not provide enough data for model estimation, both are needed.  The EDBs contain the following elements (for each MPO):
+  - Zonal structure (both the TAZ and MAZ level)
+  - Synthetic population at the smallest zonal level (MAZ) - both a person and household table
+  - Employment data for the base year at the smallest zonal level (MAZ) 
+  - All other zonal level inputs that are documented in Oregon's model design (things like school enrollment, parking conditions, recreational space...)
+  - Multi-modal networks that allow for complete (ABM level) skimming of all desired time periods (4 or 5) across all desired skims
+  - As a final step to ensure the EDB is ready for estimation, all of these inputs need to successfully run through Oregon's ActivitySim code base and results (skims mainly) need to be reviewed and found to be representative of the survey year (2023-24).
+
+Completing these steps looks different for each MPO.  Some MPOs use all FTE, some all consultant funds, most utilize a mix.  The following attempts to summarize the level of effort expended by each model region to develop these EDBs.
+
+Beyond the EDBs, multiple data items and efforts were also completed and collected and 
 
 ## Related Prep Efforts for Estimation
 
