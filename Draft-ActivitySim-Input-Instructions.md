@@ -70,7 +70,7 @@ The following lays out the input develop into tables:
 | EMP_TOTAL  | Total of all Employment | 
 | enrollgradekto8 | Grade School K-8 enrollment | 
 | enrollgrade9to12 | Grade School 9-12 enrollment | 
-| collegeenroll | Major College enrollment (example SOU, attracts younger students), note if a Major University model were added, the use of this field would change. |
+| collegeenroll | Major College enrollment (example SOU, attracts younger students), note if a Major University model were added, the use of this field would change.  **For all college fields, we would like RSG to better describe how these are all used and have a discussion if we actually want all this college detail.** |
 | majorcollege_pt_Undergrad, majorcollege_ft_Undergrad, majorcollege_All_Undergrad, major_All_Graduate | Will SimOR need these? not well documented, nor clear that these are needed.  All undergrad and all graduate should sum to college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
 | othercollegeenroll | Other College enrollment (Community College, attracts older students) | 
 | othercollege_pt_Undergrad, othercollege_ft_Undergrad, othercollege_All_Undergrad, other_All_Graduate | Will SimOR need these? not well documented, nor clear that these are needed.  All undergrad and all graduate should sum to other college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
