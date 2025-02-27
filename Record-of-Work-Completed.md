@@ -80,7 +80,7 @@ Completing these steps looks different for each MPO.  Some MPOs use all FTE, som
 | Other Zonal   Data     |       |       |      | 40   |       | 40  |
 | Multi-Modal   Networks |       |       |      | 200  |       | 100 |
 | Final ABM   Run        |       |       |      | 200  |       | 50  |
-| Total                  |       |       |      | 565  | 40    | 315  |   
+| Total                  |       |  30     |      | 565  | 40    | 315  |   
 
 #### Table by Dollars of Support Contracted
 
