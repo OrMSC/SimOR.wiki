@@ -74,7 +74,7 @@ Completing these steps looks different for each MPO.  Some MPOs use all FTE, som
 #### Table by Approximate Hours per Task
 |                        | Metro | SKATS | LCOG | CALM | SOABM | BRM |
 |------------------------|-------|-------|------|------|-------|-----|
-| Zonal   Structure      |       |       |      | 80   |       | 80  |
+| Zonal   Structure      |       |  30     |      | 80   |       | 80  |
 | Synthetic   Population |       |       |      | 40   | 40    | 40  |
 | Employment   Data      |       |       |      | 5    |       | 5   |
 | Other Zonal   Data     |       |       |      | 40   |       | 40  |
