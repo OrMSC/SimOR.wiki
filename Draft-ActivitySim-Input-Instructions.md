@@ -123,7 +123,9 @@ The following are zone inputs that are likely needed for estimation but it is as
 |-|-|-|
 | hhs | household size | hhs=total population/ total number of households (hh) | 
 | pop | total population | tabulated from household/person inputs | 
+| totngqhhs | Total non-group quarters households | tabulated from household/person inputs |
 | hhp | total household population (exclude gq pop) | tabulated from household/person inputs | 
+| gqpop  | Total group quarters households/population | tabulated from household/person inputs | 
 | totInt | Total intersections | In the last this has been total intersections.  For estimation we should calculate and test various versions of this, like only intersections or length of road that are safe and desirable to walking and biking.  Like filtering out high speed high functional class and only totaling miles or intersections from that safe network.  SLD definitions can give some ideas here.  ***This might be able to take the place of the walkability concept/request above.*** | 
 | duden | Dwelling unit density | note density should use input effective acres, not total acres| 
 | empden | Employment density | note density should use input effective acres, not total acres | 
