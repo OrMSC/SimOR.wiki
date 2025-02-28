@@ -1,3 +1,5 @@
+**This is currently straight copied from SOABM - need to update for SimOR**
+
 The primary input for a scenario is the SOABM.ver VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, and the transit network.  Note that all dollar inputs are in $2010. 
 The version file uses the following VISUM network objects:
 1. Nodes – network nodes, with the attributes required in [Node Attributes](Networks-and-Zone-Data#node-attributes).
