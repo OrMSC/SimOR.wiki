@@ -2,11 +2,11 @@
   * [Model Steps](Model-Steps)
   * [Population Synthesis](population-synthesis)
   * [Activity-based Model](activity-based-model)
-  * [Model Inputs](Model-Inputs)
   * [Model Outputs](Model-Outputs)
 
 ## Appendix
   * [SimOR ActivitySim Inputs](Draft-ActivitySim-Input-Instructions)
+  * [Inputs from Design - RSG](Model-Inputs)
   * [BAYDAG ActivitySim Inputs](Initial-ActivitySim-Instructions)
   * [Transit Fares for Estimation](Oregon-Transit-Fares)
   * [Fuel Costs for Estimation](Fuel-Costs-for-Estimation)
