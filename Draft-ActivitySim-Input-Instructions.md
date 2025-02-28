@@ -20,9 +20,16 @@ The following lays out the input develop into tables:
 |     veh                         |     Number of vehicles in household, “veh” from PopSim  |
 |     np                     |     Number of persons in household, “np” from PopSim        |
 |     hht                         |     Household/family   type:<ul><li>0 = Not in universe (vacant or GQ)</li><li>1 = Family household: married-couple</li><li>2 = Family household: male householder, no wife present</li><li>3 = Family household: female householder, no husband present</li><li>4 = Nonfamily household: male householder, living alone</li><li>5 = Nonfamily household: male householder, not living alone</li><li>6 = Nonfamily household: female householder, living alone</li><li>7 = Nonfamily household: female householder, not living alone.</li></ul>     |
-|     gqflag                    |     Household   unit type:    0 = Non-GQ Household    1 = GQ Household     |
+|     gqflag                  |     Household   unit type:    0 = Non-GQ Household    1 = GQ Household  (RSG also references this field as "TYPE" and would be defined as 1 = household, 2 = institutional GQ, 3- noninstitutional GQ)   |
 | HH_AOC | Average Auto Operating Cost for the household's fleet of vehicles (informed by the vehicle table).  For zero auto households, could either populate with the region average or a blank - probably blank is better. |
 
+The following are fields that were [identified by RSG](Model-Inputs#synthetic-households-synthetic_hhscsv-file-fields), but don't seem to be needed (under question):
+
+| Name         | Type    | Description  |
+|--------------|---------|---------------------------|
+| SERIALNO     | Integer | PUMS household number |
+| PUMA_GEOID   | Integer | Household PUMA Geographic ID   |
+| TAZ          | Integer | Household TAZ ID |
 
 ## Person Inputs
 (Note, you can have more fields than this at the person level, but these would be the only fields used by the ABM - as proposed)
