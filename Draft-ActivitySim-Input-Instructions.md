@@ -92,19 +92,15 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 | 11. EMP_GOVNE | Government, No Education (GOVNE) - NAICS 92 Public Administration (Does not include Education Services, which is often included in GOV employment data) |
 | 12. EMP_EDU | NAICS 61 Education Services (Private + Government) |
 | 13. EMP_AER | Arts, Entertainment, Recreation (AER) - NAICS 71 Arts, Entertainment, and Recreation |
-| 14. EMP_FSD | Food Services and Drinking Places (FSD) - NAICS 722 Food Services and Drinking Places |
-| 15. EMP_ Grocery | ***Do we have a way to break out Grocery Stores???*** | 
+| 14. EMP_ACC | Accommodations employment (ACC) - NAICS 721 Accommodation |
+| 15. EMP_FSD | Food Services and Drinking Places (FSD) - NAICS 722 Food Services and Drinking Places |
+| X. EMP_ Grocery | ***Do we have a way to break out Grocery Stores???*** | 
 | EMP_TOTAL  | Total of all Employment | 
 | enrollgradekto8 | Grade School K-8 enrollment **To RSG - can we break out 6-8 (middle school), so we would have elementary different than middle.** | 
 | enrollgrade9to12 | Grade School 9-12 enrollment | 
-| collegeenroll | Major College enrollment (example SOU, attracts younger students), note if a Major University model were added, the use of this field would change.  **For all college fields, we would like RSG to better describe how these are all used and have a discussion if we actually want all this college detail.** |
-| majorcollege_pt_Undergrad, majorcollege_ft_Undergrad, majorcollege_All_Undergrad, major_All_Graduate | Will SimOR need these? not well documented, nor clear that these are needed.  All undergrad and all graduate should sum to college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
-| othercollegeenroll | Other College enrollment (Community College, attracts older students) | 
-| othercollege_pt_Undergrad, othercollege_ft_Undergrad, othercollege_All_Undergrad, other_All_Graduate | Will SimOR need these? not well documented, nor clear that these are needed.  All undergrad and all graduate should sum to other college enroll.  Part-time and Full-time undergrad should sum to All Undergrad | 
-| adultschenrl | Adult School enrollment (Trade School, attracts older students) |
 | ech_dist | Elementary school district - Used to constrain school location choice for K-8 students. Must have at least 1 MAZ with K-8 enrollment in each district. Numbers do not need to be sequential. | 
 | hch_dist | High school district - Used to constrain school location choice for 9-12 students. Must have at least 1 MAZ with 9-12 enrollment in each district. Numbers do not need to be sequential. | 
-| Parking_type | unknown on how detailed this would be yet, but at a minimum we might need to have a flag for whether paid/constrained parking exists or not.  Perhaps we can remove this field altogether and just use the parking price fields to identify zones that have parking constraint.  Note that I simplified these parking attributes significantly, example removing the number of spaces attribution.  We can discuss in the estimation work if we need detail/fields added back in |
+| collegeenroll | College enrollment (Can add fields to denote classroom space, university parking supply, and major university indicator if implementing the university travel model) |
 | hparkcost | Average cost of parking for one hour in hourly stalls in this zone, $2024 dollars (note BAYDAG also had an expected cost field, should consider if/how to represent expected cost vs posted cost, same for daily and monthly costs below) |  
 | dparkcost | Average cost of parking for one day in daily stalls, $2024 dollars (note if parking is free in the zone, but with a time constraint (like 2 hours free), a dollar estimate representing the pressure to move one's vehicle can be approximated, based on the risk of fine and the amount of the fine.)  | 
 | mparkcost | Average cost of parking for one day in monthly stalls, amortized over 22 workdays, $2024 dollars.| 
@@ -112,7 +108,7 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 | openspaceparkpreserve | Acres of Open Park or Preserve. OMSC should consider if two park acres fields are meaningful and should be kept (and can be maintained) | 
 | HOTELRM | Total number of hotel rooms.  Not sure if we want to retain this - might be better to handle in PopSim input, similar to SOABM.  OMSC will need to learn how BAYDAG is using this and what the model does with hotel rooms.  Note that BAYDAG also has fields; budgetroom, economyroom, luxuryroom, midpriceroom, upscaleroom **looking to RSG to help us understand how this field is used and what OMSC options are - if we need to collect this**| 
 | effective_acres | Effective acres in the zone - Total Acres minus any acres that can't be used for development.  Effective Acres  | 
-| MicroAccessTime | Micro-mobility access time (mins) - typically 5 or 10 for BAYDAG.  Recommend setting all to 10 in OMSC with the exception of dense areas in Metro.  If fully not available, set at 1200.| 
+| MicroAccessTime | Micro-mobility access time (mins) - typically 5 or 10 for BAYDAG.  Recommend setting all to 10 in OMSC with the exception of dense areas in Metro.  If fully not available, set at 1200.  **To Consider - Design suggested e-scooter and e-bike access time as separate inputs.**  | 
 | remoteAVParking | Remote AV parking available in the zone: 0 = Not available, 1 = Available - For now these can all be set to zero.  In the future consider, choosing a zone which is close to PARK and Ride set as 1, everything else set to zero. | 
 | terminal_time |  Recommended to assume a value of 1 for all non-CBD zones, and CBD at 2 or more based on parking difficulty. |
 | ***Walkability / DevType*** | From the MMM conversation it was flagged that our customers would like the ability to test the idea of complete streets and desirable new multi-use developments (CFA scenarios) different than past MF or less ped friendly land development.  The point being that "intersections" doesn't do enough to help identify what makes an area nice and or safe and walkable.  Ideally we can come up with something like a 0-100 walkability score to use. |
@@ -126,16 +122,23 @@ The following are zone inputs that are likely needed for estimation but it is as
 | totngqhhs | Total non-group quarters households | tabulated from household/person inputs |
 | hhp | total household population (exclude gq pop) | tabulated from household/person inputs | 
 | gqpop  | Total group quarters households/population | tabulated from household/person inputs | 
-| totInt | Total intersections | In the last this has been total intersections.  For estimation we should calculate and test various versions of this, like only intersections or length of road that are safe and desirable to walking and biking.  Like filtering out high speed high functional class and only totaling miles or intersections from that safe network.  SLD definitions can give some ideas here.  ***This might be able to take the place of the walkability concept/request above.*** | 
+| totInt | Total intersections | In the past this has been total intersections.  For estimation we should calculate and test various versions of this, like only intersections or length of road that are safe and desirable to walking and biking.  Like filtering out high speed high functional class and only totaling miles or intersections from that safe network.  SLD definitions can give some ideas here.  ***This might be able to take the place of the walkability concept/request above.*** | 
 | duden | Dwelling unit density | note density should use input effective acres, not total acres| 
 | empden | Employment density | note density should use input effective acres, not total acres | 
 | popden | Population density | note density should use input effective acres, not total acres | 
 | retempden | Retail employment density | note density should use input effective acres, not total acres | 
 | PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. (Empden+ popden)*640= PopEmpDenPerMi | 
-| poe_id | not documented, if something like this is needed for ABM calculation, it can be calculated by code. | An external station flag; all internal zones left blank, all external = -1 |
+| EXTERNAL | If something like this is needed for ABM calculation, it can be calculated by code. | An external station flag; all internal zones left blank, all external = -1 |
 | external_work; external_nonwork | if this is needed, it can be tabulated from SWIM input |  Internal zones get a 0 value |
-| walk_dist_local_bus | not documented | Can automate if needed, suggest using MAZ centriods and GTFS stop points to find the distance |
-| walk_dist_premium_transit | not documented | Can automate if needed, suggest using MAZ centriods and GTFS stop points to find the distance |
+| WLKTIME_BUS | Walking time to local bus (9999 if not available) | Calculated from all-streets network |
+| WLKTIME_BRT | (Calculated from all-streets network) Walking time to bus-rapid transit (9999 if not available) | Calculated from all-streets network |
+| WLKTIME_LRT | (Calculated from all-streets network) Walking time to light-rail transit (9999 if not available) | Calculated from all-streets network |
+| WLKTIME_CR | (Calculated from all-streets network) Walking time to commuter rail (9999 if not available) | Calculated from all-streets network |
+| EXPPRK_MNTH | (Calculated) Expected average monthly parking cost from origin to all destinations ($2024 cents) | Calculated |
+| EXPPRK_DAY | (Calculated) Expected average daily parking cost from origin to all destinations ($2024 cents) | Calculated |
+| EXPPRK_HR | (Calculated) Expected average hourly parking cost from origin to all destinations ($2024 cents) | Calculated |
+| PARKAREA |  Parking constrained area code: 1: Constrained parking area (destinations in area have an expected cost and parking location choice model is applied. 2: Buffer area (free parking in area is included in expected cost for destinations in PARKAREA 1, but destinations in area do not have an expected cost and parking location choice model not applied), 3: Not parking constrained or buffer area (free unconstrained parking). | Calculated |
+
 
 ## Network Inputs
 
