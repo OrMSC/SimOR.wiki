@@ -1,5 +1,6 @@
 ## Model Description
   * [Model Steps](Model-Steps)
+  * [Roadway Network](Roadway-Network)
   * [Population Synthesis](population-synthesis)
   * [Activity-based Model](activity-based-model)
   * [Model Outputs](Model-Outputs)
