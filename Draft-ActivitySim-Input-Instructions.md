@@ -23,7 +23,7 @@ The following lays out the input develop into tables:
 |     gqflag                  |     Household   unit type:    0 = Non-GQ Household    1 = GQ Household  (RSG also references this field as "TYPE" and would be defined as 1 = household, 2 = institutional GQ, 3- noninstitutional GQ)   |
 | HH_AOC | Average Auto Operating Cost for the household's fleet of vehicles (informed by the vehicle table).  For zero auto households, could either populate with the region average or a blank - probably blank is better. |
 
-The following are fields that were [identified by RSG](Model-Inputs#synthetic-households-synthetic_hhscsv-file-fields), but don't seem to be needed (under question):
+The following are fields that were [identified by RSG](Model-Inputs#synthetic-households-synthetic_hhscsv-file-fields), but don't seem to be needed (marked for further discussion):
 
 | Name         | Type    | Description  |
 |--------------|---------|---------------------------|
@@ -36,7 +36,7 @@ The following are fields that were [identified by RSG](Model-Inputs#synthetic-ho
 |     Column Name        |     Description   |
 |-|-|
 | hhid | Household ID | 
-| perid | Person ID (do we need this id, or can we use hhid + "-" + pnum  |  
+| perid | Person ID (do we need this id, or can we use hhid + "-" + pnum, if it needs to be a sequential integer it should be calculated by the process |  
 | pnum | Person Number - “sporder” from PopSim obtained from PUMS seed | 
 | age | Age of Person ("agep") of from PopSim obtained from PUMS seed |
 | sex | Gender of person from PopSim obtained from PUMS seed; 1) Male, 2) Female  |
@@ -44,12 +44,32 @@ The following are fields that were [identified by RSG](Model-Inputs#synthetic-ho
 | pemploy | Employment status of person: <ul><li>1 = Employed Full-Time</li><li>2 = Employed Part-Time</li><li>3 = Unemployed or Not in Labor Force</li><li>4 = Less than 16 Years Old</li></ul> Calculated using fields; agep, esr, wkhp, wkw. <ul><li>Full time = 16+ or coded as a worker under esr (1,2,4,5) and 35 more hours per week.</li><li>Part-time = coded as a worker under esr (1,2,4,5) or weeks worked in a year (wkw) 26 or less (5,6).</li><li>Unemployed = coded as a not in the workforce under esr (3,6).</li><li>Under 16 = remainder</li></ul> |
 | educ | Educational attainment:<ul><li>1 = No schooling completed</li><li>9 = High school graduate</li><li>13 = Bacehlor's degree</li></ul> Built using field schl where schl 1-8 is "No schooling completed", 9-12 is "High school graduate", and higher values are "Bachelor's degree". |
 | schg | School Grade Attending - -8=under 3 years or not enrolled, 1=Nursery school or preschool, 2=Kindergarten, 3=Grade 1 to grade 4, 4=Grade 5 to grade 8, 5=Grade 9 to grade 12, 6=College undergraduate, 7=Graduate or professional school |
-| occp | Person Occupation:  1=Management, Business, Science, and Arts, 2=White Collar, 3=Blue Collar, 4=Sales and Office Support, 5=Natural Resources, Construction, and Maintenance 6=Production, Transportation, and Material Moving 999=not a worker.  Built from detailed occupation codes defined by the [Standard Occupational Classification (SOC)](https://www.bls.gov/soc/) system built on the SOCP from PUMS and PopSim <ul><li>OCCP=1, SOC in 11,13,15,17,19,27,39</li><li>OCCP=2, SOC in 21,23,25,29,31</li><li>OCCP=3, SOC in 33,35,37</li><li>OCCP=4, SOC in 41,43</li><li>OCCP=5, SOC in 45,47,49</li><li>OCCP=6, SOC in 51,53,55</li></ul> |
+| occcat | Person Occupation Category:  1=Management, Business, Science, and Arts, 2=White Collar, 3=Blue Collar, 4=Sales and Office Support, 5=Natural Resources, Construction, and Maintenance 6=Production, Transportation, and Material Moving 999=not a worker.  Built from detailed occupation codes defined by the [Standard Occupational Classification (SOC)](https://www.bls.gov/soc/) system built on the SOCP from PUMS and PopSim <ul><li>OCCP=1, SOC in 11,13,15,17,19,27,39</li><li>OCCP=2, SOC in 21,23,25,29,31</li><li>OCCP=3, SOC in 33,35,37</li><li>OCCP=4, SOC in 41,43</li><li>OCCP=5, SOC in 45,47,49</li><li>OCCP=6, SOC in 51,53,55</li></ul> |
 | majoruni | Student of major university; 1=major university student (0 = not a major university student)  This is currently just a place holder.  The ABM is not envisioned to have a Major University Model when it is first deployed.  One the university model is functioning, the user will need to flag/determine which members of the population are students of identified major university - this would also include correctly placing/tagging those students in the correct zones. |
 | ***BIKE COMFORT*** | Will likely be a score of 0-100, or potentially a categorical of something like 1-4.  Obtained from OHAS relationships, OMSC will need to develop an equation(s) for how to estimate the Bike level of comfort from other household / person attributes.  We will want to keep this as a user specified field (as opposed to internally calculated in the model), so that the user can run tests with different bike comfort levels for future scenarios. |
 | ***Driver's license status*** | License Status:  0 = No License; 1 = License. Obtained from OHAS relationships, OMSC will need to develop an equation(s) for how to estimate whether the person has a valid driver's license from other household / person attributes.  We will want to keep this as a user specified field (as opposed to internally calculated in the model), so that the user can run tests with different levels of license status for future scenarios. |
-| ***Transit / toll / everything cost modifiers*** | Will we be able to specify travel cost discounts at the person level.  As an example, see how important this will be for dialing in [transit fares](Oregon-Transit-Fares) across the state. | 
+| ***Transit / toll / everything cost modifiers*** | Will we be able to specify travel cost discounts at the person level.  As an example, see how important this will be for dialing in [transit fares](Oregon-Transit-Fares) across the state.  Design suggests names - TOLLFACTOR & FAREFACOR  | 
 
+The following are fields that were [identified by RSG](Model-Inputs#synthetic-persons-synthetic_personscsv-file-fields), but don't seem to be needed (marked for further discussion):
+
+| Name         | Type    | Description  |
+|--------------|---------|---------------------------|
+| PUMA_GEOID | Integer | Household PUMA Geographic ID
+|TAZ | Integer | Household TAZ ID |
+| MAZ | Integer | Household MAZ ID |
+| WKHP | Integer | Usual hours worked per week in past 12 months |
+| WKW | Integer | Weeks worked during past 12 months -9: under 16 years old or did not work in past 12 months 1: 50-52 weeks worked 2: 48-49 weeks worked 3: 40-47 weeks worked 4: 27-39 weeks worked 5: 14-26 weeks worked 6: 13 or fewer weeks worked |
+| ESR | Integer | Employment Status Recode -9: Under 16 years old 1: Civilian employed, at work 2: Civilian employed, employed but not at work 3: Unemployed 4: Armed forces, at work 5: Armed forces, employed but not at work 6: Not in labor force |
+| MIL | Integer | Military Service -9: under 17 years old 1: On active duty 2: Active in past, but not currently 3: Only active for training in Reserves/National Guard 4: Never served in military |
+| NAICSP | Integer | NAICS ID of work occupation (Census Code) |
+| INDP | Integer | Work industry code (Census code) |
+| OCCP | Integer | Work occupation code (Census code) |
+| DDRS | Integer | Self-care difficulty (-9: N/A (Less than 5 years old), 1: Yes, 2: No |
+DEAR | Integer | Hearing difficulty (-9: N/A (Less than 5 years old), 1: Yes, 2: No |
+DEYE | Integer | Vision difficulty (-9: N/A (Less than 5 years old), 1: Yes, 2: No |
+DOUT | Integer | Independent living difficulty (-9: N/A (Less than 5 years old), 1: Yes, 2: No |
+DPHY | Integer | Ambulatory difficulty (-9: N/A (Less than 5 years old), 1: Yes, 2: No |
+DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 2: No |
 
 ## MAZ or Zone Inputs
 (Note, you can have more fields than this at the MAZ level, but these would be the only fields used by the ABM - as proposed)
