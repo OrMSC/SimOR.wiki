@@ -139,6 +139,7 @@ The following are zone inputs that are likely needed for estimation but it is as
 | EXPPRK_HR | (Calculated) Expected average hourly parking cost from origin to all destinations ($2024 cents) | Calculated |
 | PARKAREA |  Parking constrained area code: 1: Constrained parking area (destinations in area have an expected cost and parking location choice model is applied. 2: Buffer area (free parking in area is included in expected cost for destinations in PARKAREA 1, but destinations in area do not have an expected cost and parking location choice model not applied), 3: Not parking constrained or buffer area (free unconstrained parking). | Calculated |
 
+Some additional context can be found in the [write-up performed by RSG as part of the design](Model-Inputs#calculated-fields-in-maz-data-file).
 
 ## Network Inputs
 
