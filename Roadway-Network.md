@@ -1,10 +1,10 @@
-**This is currently straight copied from SOABM - need to update for SimOR**
+**This was copied from SOABM - it was updated for SimOR, but there will be details that are more SOABM than SimOR**
 
 The primary input for a scenario is the VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, the transit network, and multimodal network attributes (and paths).  **Note that all dollar inputs are in $2025.** 
 The version file uses the following VISUM network objects:
-1. Nodes – network nodes, with the attributes required in [Node Attributes](editing-roadway-network#node-attributes).
+1. Nodes – network nodes, with the attributes required in [Node Attributes](roadway-network#node-attributes).
 2. Main Nodes - network nodes representing intersections at arterials coded as one-way streets (or more complex intersections). See **Auto Network Coding** (link coming) for details.
-3. Links – network links, with the attributes required in [Link Attributes](editing-roadway-network#link-attributes).
+3. Links – network links, with the attributes required in [Link Attributes](roadway-network#link-attributes).
 4. Turns – network turns, with no required attributes except for setting TSysSet=empty for prohibited turns.
 5. Zones – TAZS, with the attributes required in **TAZ (ZONE) Attributes** (Currently no attributes are required at the TAZ level).  TAZs in ABM are only used for auto/Transit skims and assignment and therefore do not contain land use data.  External TAZs are numbered 1-99 and internal TAZs are 100+.  Note that MAZ's are smaller than TAZs, but are stored in Main Zones instead of zones because MAZs don't require connectors, and TAZs do.
 6. Connectors – TAZ connectors, with TSySet and t0 (initial travel time) set.  Only TAZ (auto/transit) connectors are coded in the input file.  The VISUM Python procedures code the MAZ connectors.  **Make sure to code nodes along walk and bike paths so MAZ connectors can be built.**
@@ -30,9 +30,9 @@ The version file uses the following VISUM network objects:
 ### Node Attributes
 
 | Field             | Description                                                                                                                                                                                                    |
-|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| No                | Link number, managed by VISUM.                                                                                                                                                                                  |
-| Xcoord            | X coordinate of the node                                                                                                                                                                                                      |
+|-------------------|------------------------------------------------------|
+| No                | Link number, managed by VISUM. |
+| Xcoord            | X coordinate of the node  |
 | Ycoord            | Y coordinate of the node
 | ControlType       | The type of Control at the Intersection, available options:
 |                   | unknown - this is the default setting and is used for all local intersections and shaping nodes. The large majority of nodes are left as unknown.
@@ -42,7 +42,7 @@ The version file uses the following VISUM network objects:
 |                   | Signalized - all signalized intersections need to be coded properly, with the major flow reviewed and a number of other details as specified in [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/auto-network-coding). 
 |                   | All-way stop - All-way stops should be captured, no other additional detail is needed at all-way stops. Currently coded for collectors and above.
 |                   | Roundabout - currently not used, but it's hoped that roundabouts will get a unique congestion treatment with further development.  So the intersections with roundabout should be faithfully coded.  Roundabouts drawn with more than one node should be aggregated using a main node.
-|                   | Note that all controlled intersections drawn with more than one node should be aggregated using a main node (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/auto-network-coding) for more details).                                                                                                                                                                             
+|                   | Note that all controlled intersections drawn with more than one node should be aggregated using a main node (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/auto-network-coding) for more details).      
 
 ### Link Attributes
 
@@ -53,30 +53,26 @@ The version file uses the following VISUM network objects:
 | ToNodeNo          | To node |
 | TypeNo            | Link type.  VISUM uses TypeNo to index into the VDF lookup grid in the procedures settings.  During the VDF data prep step, the TypeNo is set equal to the PlanNo (facility type) since there is a separate VDF configuration by facility type.  Therefore, this field is updated by the ABM process and should not be set by the user. Each VDF configuration makes use of the one [VDF](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition) DLL developed for this ABM.   |
 | TSysSet           | Allowed transport systems (i.e. modes, transit systems descriptions are found [here](transit-network-coding#transit-transportation-systems)):    |
-|                   | SOV         = Single-occupant non-toll vehicle |                
-|                   | SOVToll     = Single-occupant toll vehicle  |                                                                                                                                                                                            
-|                   | HOV2        = High-occupant 2 person non-toll vehicle | 
-|                   | HOV2Toll    = High-occupant 2 person toll vehicle  |               
-|                   | HOV3        = High-occupant 3+ person non-toll vehicle |
-|                   | HOV3Toll    = High-occupant 3+ person toll vehicle  | 
-|                   | Truck       = All Trucks (note - the truck mode can be tolled in assignment, on the network, but the tolls will not impact destination choice or mode switching).  |                                                                                                                                                                                                                                                                                                                                                                                
+|                   | SOV         = Single-occupant non-toll vehicle |                                                                                                                                                                                                         
+|                   | HOV        = High-occupant 2 person non-toll vehicle |              
+|                   | Truck       = All Trucks **(might split this into Medium/Heavy if needed by Metro)** |                                                                                                                                                                                                                                                                                                                                                                                
 |                   | Bike*        = Bike mode allowed |
 |                   | Walk*        = Walk mode allowed  |                                                                                                                                                                                                   
-|                   | It should be noted that CT-RAMP uses TSysySet to create bike and pedestrian networks. Bike and walking is only allowed where TSysSet is coded for those modes.  See the [Non-Motorized](https://github.com/RSGInc/SOABM/wiki/non-motorized-network-coding) page for additional information. |
-| Length            | Link length in miles                                                                                                                                                                                           |
-| V0PrT             | Free flow speed                                                                                                                                                                                                |
-| CapPrT     | Link Sectional Capacity (across all lanes). There are a number of fairly complex internal steps and aspects that go into the [ABM's VDF](soabm-volume-delay-function-definition).  Therefore Capacity is not a simple user input like in most static assignment models; instead capacity is derived from a number of inputs.  To help the user assess bottlenecks the minimum capacity (the minimum value where both mid-link and intersection approach capacities are considered) is stored for the given assignment period as one of the final model steps.  This results in the user having access to an informative capacity value and resulting volume to capacity ratio in the final Visum version files.  This resulting capacity is stored in CapPrT, which allows for the internally calculated VolCapRatio fields in Visum to be populated properly.  Therefore, capacity cannot be coded by the user as it is calculated and updated during the model run.                                                                                                                                                                                             |
-| PlanNo            | Facility type                                                                                                                                                                                                  |
-|                   | 1=Interstate                                                                                                                                                                                                   |
-|                   | 3=Principal Arterial                                                                                                                                                                                           |
-|                   | 4=Minor Arterial                                                                                                                                                                                               |
-|                   | 5=Major Collector                                                                                                                                                                                              |
-|                   | 6=Minor Collector                                                                                                                                                                                              |
-|                   | 7=Local Road                                                                                                                                                                                                   |
-|                   | 30=Ramp                                                                                                                                                                                                        |
-| Toll_PrTSys(DSEG) | Toll for each demand segment in $2010 dollars. See extra [Note](Networks-and-Zone-Data#toll-coding-context) on how to code Tolls below.                                        |
-| NumLanes          | Number of lanes.                                                                                                                                                       |
-| AUX_LANES         | Number of auxiliary lanes on freeways. Auxiliary lanes are used in the link capacity calculation, see [VDF](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition).                                                                                                                                                                                   |
+|                   | It should be noted that CT-RAMP uses TSysySet to create bike and pedestrian networks. Bike and walking is only allowed where TSysSet is coded for those modes.  See the [Non-Motorized](Non‐Motorized-Network-Coding) page for additional information. |
+| Length            | Link length in miles  |
+| V0PrT             | Free flow speed |
+| CapPrT     | **Currently the SOABM Description.** Link Sectional Capacity (across all lanes). There are a number of fairly complex internal steps and aspects that go into the ABM's VDF.  Therefore Capacity is not a simple user input like in most static assignment models; instead capacity is derived from a number of inputs.  To help the user assess bottlenecks the minimum capacity (the minimum value where both mid-link and intersection approach capacities are considered) is stored for the given assignment period as one of the final model steps.  This results in the user having access to an informative capacity value and resulting volume to capacity ratio in the final Visum version files.  This resulting capacity is stored in CapPrT, which allows for the internally calculated VolCapRatio fields in Visum to be populated properly.  Therefore, capacity cannot be coded by the user as it is calculated and updated during the model run.  |
+| PlanNo            | Facility type |
+|                   | 1=Interstate |
+|                   | 3=Principal Arterial |
+|                   | 4=Minor Arterial |
+|                   | 5=Major Collector |
+|                   | 6=Minor Collector |
+|                   | 7=Local Road   |
+|                   | 30=Ramp  |
+| Toll_PrTSys(DSEG) | Toll for each demand segment in $2025 dollars. See extra [Note](Roadway-Network#toll-coding-context) on how to code Tolls below. |
+| NumLanes          | Number of lanes. |
+| AUX_LANES         | Number of auxiliary lanes on freeways. Auxiliary lanes are used in the link capacity calculation, see [VDF](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition). |
 | MEDIAN            | Type of median, to be coded by user. Median is used in the link capacity calculation, see [VDF](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition).
 |                   | 0 = No-Median/Outside the TAZ boundaries                                                                                                                                                                     |
 |                   | 1 = Raised Median                                                                                                                                                                                              |
