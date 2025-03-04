@@ -125,6 +125,8 @@ US EPA and UD4H's [Smart Location Database Technical Document](https://www.epa.g
 
 With that definition I think we would tally up new intersection counts within 1/2 mile for each MAZ, but this time it would be ped friendly links only and not all intersections.  Then we could review Metro's Dev Type areas and see if there are nice definable boundaries for the future (similar to how they use the all intersection count - but this one would be more sensitive to ped friendly changes, like reducing speed and adding trails).
 
+**Maybe the easiest way forward is to calculate Intersection density for each MAZ the tradition way, and then to also collect this ped-oriented intersection density for each MAZ, and we will then have both variables to consider in estimation.**
+
 It might also be helpful to list out the SLDs definition of walkability, but this is just being listed for knowledge sharing.  It's not being proposed to use this calculation
 
 Walkability Index score = (w/3) + (x/3) + (y/6) + (z/6)
