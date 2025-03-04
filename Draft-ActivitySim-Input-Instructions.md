@@ -118,7 +118,7 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 ### Thoughts on DevType / Walkability 
 
 US EPA and UD4H's [Smart Location Database Technical Document](https://www.epa.gov/system/files/documents/2023-10/epa_sld_3.0_technicaldocumentationuserguide_may2021_0.pdf) has some interesting ways to think about design.  I (Alex) propose that we use SLDs definition for Pedestrian-Oriented Facilities for intersection count as opposed to all intersections.  Pedestrian-Oriented Facilities are defined as:
-  - Any link having a speed of 30mph or less.
+  - Any link having a speed of 30mph or less and suitable for walking (like having sidewalks).
   - Any pathway or trail on which automobile travel is not permitted.
   - For all of the above, pedestrians must be permitted on the link
   - For all of the above, controlled access highways, tollways, highway ramps, ferries, parking lot roads, tunnels, and facilities having four or more lanes of travel in a single direction (implied eight lanes bi-directional) are excluded.
