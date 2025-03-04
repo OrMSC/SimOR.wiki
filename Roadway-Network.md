@@ -111,7 +111,9 @@ The version file uses the following VISUM network objects:
 | BLTS | Either BLTS 1-4 directly, or a proxy, described further below.  Generally; BIKEFAC 4 and 5 are BLTS 1; BIKEFAC 3 would be a BLTS 1 assuming the speed is 25mph or less.  If the speed is greater than 25mph, it likely shouldn't be BIKEFAC == 3; BIKEFAC 2 would be BLTS 1 at 30mph or below, BLTS 2 at 35mph and BLTS 3 at greater then 35mph; BIKEFAC of 1 would be dependent on lane size, but in general BLTS 1 at 30mph or below, BLTS 3 at 35mph and BLTS 4 at greater then 35mph.  IF BIKEFAC == 0, speed, volume and FC come into play.  Below 25 and residential streets would be BLTS = 1.  Very low volumes could be BLTS = 2 as high as 30 mph, but generally BLTS = 2 would be collectors at 25 mph, 30 mph would count on a collector if volumes are below 3000.  BLTS = 3 can go as high as 45 mph but only if the volumes are extremely low. In general the break between BLTS 3 and 4 is BLTS below 35 mph and less than 8000 ADT.  BLTS == 4 above 35 mph or 8000 ADT (BLTS 3 above 35mph only if the volumes are less than 1500).  |
 | SLOPE | Calculated average slope over the link segment. Suggest calculating automatically from local DEM data. Note if slope is overly complicated, note that the user can consider this input in four bins; less than 2%, which could be the default (0 slope), 2-4% (3%), 4-6% (5%), greater than 6% - could code as 8%.  Note that only upslope needs to be coded, negative slope should have a negative or kept as zero. |
 
-### BLTS 1-4 definitions
+### Bicycle Level of Traffic Stress (BLTS) 1-4 definitions
+
+The table below is from Chapter 14 of ODOT's Analysis Procedures Manual.  Please see [Chapter 14](https://www.oregon.gov/odot/Planning/Documents/APMv2_Ch14.pdf) for a full contextual discussion on BLTS.
 
 | BLTS           | Description |
 |-------------------|----------------------------------------------------------------------------------|
