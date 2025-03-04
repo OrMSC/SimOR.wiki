@@ -115,6 +115,27 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 | terminal_time |  Recommended to assume a value of 1 for all non-CBD zones, and CBD at 2 or more based on parking difficulty. |
 | ***Walkability / DevType*** | From the MMM conversation it was flagged that our customers would like the ability to test the idea of complete streets and desirable new multi-use developments (CFA scenarios) different than past MF or less ped friendly land development.  The point being that "intersections" doesn't do enough to help identify what makes an area nice and or safe and walkable.  Ideally we can come up with something like a 0-100 walkability score to use. |
 
+### Thoughts on DevType / Walkability 
+
+US EPA and UD4H's [Smart Location Database Technical Document](https://www.epa.gov/system/files/documents/2023-10/epa_sld_3.0_technicaldocumentationuserguide_may2021_0.pdf) has some interesting ways to think about design.  I (Alex) propose that we use SLDs definition for Pedestrian-Oriented Facilities for intersection count as opposed to all intersections.  Pedestrian-Oriented Facilities are defined as:
+  - Any link having a speed of 30mph or less.
+  - Any pathway or trail on which automobile travel is not permitted.
+  - For all of the above, pedestrians must be permitted on the link
+  - For all of the above, controlled access highways, tollways, highway ramps, ferries, parking lot roads, tunnels, and facilities having four or more lanes of travel in a single direction (implied eight lanes bi-directional) are excluded.
+
+With that definition I think we would tally up new intersection counts within 1/2 mile for each MAZ, but this time it would be ped friendly links only and not all intersections.  Then we could review Metro's Dev Type areas and see if there are nice definable boundaries for the future (similar to how they use the all intersection count - but this one would be more sensitive to ped friendly changes, like reducing speed and adding trails).
+
+It might also be helpful to list out the SLDs definition of walkability, but this is just being listed for knowledge sharing.  It's not being proposed to use this calculation
+
+Walkability Index score = (w/3) + (x/3) + (y/6) + (z/6)
+
+Where: 
+  * w = CBG ranked score for intersection density (note - this intersection density has auto-oriented intersections eliminated)
+  * x = CBG ranked score for proximity to transit stops 
+  * y = CBG ranked score for employment mix 
+  * z = CBG ranked score for employment and household mix
+
+### Zonal Fields Calculated Not Input 
 
 The following are zone inputs that are likely needed for estimation but it is assumed these will be calculated by a pre-processor from other inputs and not input by the user directly:
 |  Column Name   |    Description  | Notes|
