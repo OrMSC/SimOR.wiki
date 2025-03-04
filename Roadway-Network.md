@@ -1,5 +1,17 @@
 **This was copied from SOABM - it was updated for SimOR, but there will be details that are more SOABM than SimOR**
 
+## Background to the Auto Network for the ABM
+
+Editing networks requires an understanding of the model inputs. Model users should familiarize themselves with the various elements that make up the network before editing. One should also be familiar with network editing in VISUM before attempting to modify the network.
+
+Typically network editing involves adding, deleting, or modifying nodes and links. Whenever one adds, deletes, or modifies links, there is a need to make sure that all of the required values in the [Link Attributes](Roadway-Network#link-attributes) table are populated.
+
+Unlike a traditional trip-based model, which has one zone system, the ABM has three zone systems. Since VISUM’s network data model only supports one zone system for skimming and assignment, the VISUM Zones need to be changed on-the-fly from TAZs to MAZs. This means that each version file created during the model run may have a different set of zones and connectors depending on the purpose. Thus, it is important to always start with the input master version file when making editing since it contains all three zone systems. **The VISUM Zones are TAZs and the VISUM MainZones are MAZs**.
+
+The ABM model network is based off an all-streets (all-paths) network that includes local and in some locations even private roads. Therefore, given the overall scale of the model network, all manual network coding is only performed for roadways and intersections containing at least a collector classification street or greater (arterial, ramp, interstate).
+
+## Data Elements Stored in Visum
+
 The primary input for a scenario is the VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, the transit network, and multimodal network attributes (and paths).  **Note that all dollar inputs are in $2025.** 
 The version file uses the following VISUM network objects:
 1. Nodes – network nodes, with the attributes required in [Node Attributes](roadway-network#node-attributes).
@@ -72,53 +84,43 @@ The version file uses the following VISUM network objects:
 |                   | 30=Ramp  |
 | Toll_PrTSys(DSEG) | Toll for each demand segment in $2025 dollars. See extra [Note](Roadway-Network#toll-coding-context) on how to code Tolls below. |
 | NumLanes          | Number of lanes. |
-| AUX_LANES         | Number of auxiliary lanes on freeways. Auxiliary lanes are used in the link capacity calculation, see [VDF](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition). |
-| MEDIAN            | Type of median, to be coded by user. Median is used in the link capacity calculation, see [VDF](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition).
-|                   | 0 = No-Median/Outside the TAZ boundaries                                                                                                                                                                     |
-|                   | 1 = Raised Median                                                                                                                                                                                              |
-|                   | 2 = Striped Median                                                                                                                                                                                             |
-|                   | 3 = Two-way left turn lane (TWLTL)                                                                                                                                                                                                      |
-|                   | Note that all roadways with a physically coded median (i.e separate nodes and one-way vehicle links for each direction) are coded as MEDIAN = 0.                                                             |
-| PROGRESSION_FACTOR | Set between a value of 0.5 and 1.2, default is 1.  A value of 0.5 indicates a corridor where the signals are so well coordinated that the [Uncongested Signal Delay](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition) (the delay imposed by the fact that there is an at grade crossing) is cut in half. 1 represents the average condition - isolated signals with no coordination.  1.2 would be a corridor so badly timed that the signals were adding 20% more delay to the system beyond the baseline condition of an isolated signal.    |
+| AUX_LANES         | Number of auxiliary lanes on freeways. Auxiliary lanes are used in the link capacity calculation. |
+| MEDIAN            | Type of median, to be coded by user. Median is used in the link capacity calculation. |
+|                   | 0 = No-Median/Outside the TAZ boundaries |
+|                   | 1 = Raised Median |
+|                   | 2 = Striped Median |
+|                   | 3 = Two-way left turn lane (TWLTL) |
+|                   | Note that all roadways with a physically coded median (i.e separate nodes and one-way vehicle links for each direction) are coded as MEDIAN = 0.       |
+| PROGRESSION_FACTOR | Set between a value of 0.5 and 1.2, default is 1.  A value of 0.5 indicates a corridor where the signals are so well coordinated that the Uncongested Signal Delay (the delay imposed by the fact that there is an at grade crossing) is cut in half. 1 represents the average condition - isolated signals with no coordination.  1.2 would be a corridor so badly timed that the signals were adding 20% more delay to the system beyond the baseline condition of an isolated signal.    |
 |  MID_LINK_CAP_ADJ |  This value is a setting to allow the user to add local knowledge and judgement to the network.  The default value is 0.  A value of zero means no adjustment and the capacity is calculated using the input vdf_lookup_table.csv.  A value greater than zero for specific links is subtracted from the value assigned by the lookup table.  The capacity adjustment should never be over 500 for a given link.  |
-| [TOD]_Speed       | TomTom speed by time-of-day, used for initial skimming. If set to 0, the speed will be calculated by VISUM scripts based on the linkSpeeds.csv input table.  Users should consider setting to zero in all future year scenarios.                                                                                                                    |
-| Lanes_[TOD]       | Lanes by time-of-day, which is set equal to NUMLANES by the time-of-day TAZ skimming and assignment procedures.  This attribute does not need to be edited by the user.  The code does not currently allow for the number of lanes to change throughout the day, but these fields were kept so that the functionality of having a different number of lanes by period could be quickly added back in. |
-| FFSPEED           | Used to store and get V0PrT since V0PrT is overwritten by the initial TomTom speed skimming procedures. Cannot be coded by the user as it is updated during the model run.                                                                                                     |
-| Speed[Day]        | TomTom historic speed data. Does not need to be coded by user. Documentation field.                                                                                                                                                                                     |
-| AddVal1,2,3       | Used for internal calculations. Does not need to be coded by user.  |    
+| [TOD]_Speed       | **I think this is fully removed for SimOR - I don't think we keep this.**  Base year observed speeds by time-of-day, used for initial skimming. If set to 0, the speed will be calculated by VISUM scripts based on the linkSpeeds.csv input table.  Users should consider setting to zero in all future year scenarios. |
+| Lanes_[TOD]       | Lanes by time-of-day, which is set equal to NUMLANES by the time-of-day TAZ skimming and assignment procedures.  This attribute does not need to be edited by the user.  The code does not currently allow for the number of lanes to change throughout the day, but these fields were kept so that the functionality of having a different number of lanes by period could be quickly added back in. **A question for the OMSC - do we want this kept in for scenarios like shoulder running in the peak?** |
+| FFSPEED           | **I think this is fully removed for SimOR - I don't think we keep this.** Used to store and get V0PrT since V0PrT is overwritten by the initial TomTom speed skimming procedures. Cannot be coded by the user as it is updated during the model run.     |
+| Speed[Day]        | **I think this is fully removed for SimOR - I don't think we keep this.** TomTom historic speed data. Does not need to be coded by user. Documentation field.   |
+| AddVal1,2,3       | Used for internal calculations. Does not need to be coded by user. Users should be aware that these fields are dynamically updated so any data saved in these fields will be lost.  |    
 | AUTO_COST       | An internal calculation field for TAZ assignment in the ABM to hold distance and toll time penalties for the auto mode. Does not need to be coded by user.  | 
 | TRUCK_COST       | An internal calculation field for TAZ assignment in the ABM to hold distance and toll time penalties for the truck mode. Does not need to be coded by user.  |      
 
-## Background to the Auto Network for the ABM
+## Link Attributes Specific to Bike Assignment
 
-Editing networks requires an understanding of the model inputs as described on the [Networks and Zone Data](Networks-and-Zone-Data) page. You should familiarize yourself with the various elements that make up the network before editing. You should also be familiar with network editing in VISUM before attempting to modify the network.
+### Bike Specific Link Attributes
 
-Typically network editing involves adding, deleting, or modifying nodes and links. Whenever you add, delete, or modify a link, you need to make sure that all of the required values in the [Link Attributes](Networks-and-Zone-Data#link-attributes) table are populated.
+| Field             | Description |
+|-------------------|----------------------------------------------------------------------------------|
+| BIKEFAC | Bike Facility Present; 0 = none, 1 = a conventional, striped bike lane, 2 = a protected bike lane or street-level cycle track. Requires at least some measure of physical separation from adjacent motor vehicle travel lanes for most of its length (e.g. curbs or other vertical elements such as bollards, posts, parked cars, or planters). 3 = bicycle boulevard/neighborhood greenway. (Depending on local context, it might not be correct to include bike routes that have only signage and/or “sharrows”). 4 = off-roadway, paved, regionally significant multi-use path. DO NOT include localized, discontinuous, or unpaved paths (e.g. park paths) in this designation. 5 = remainder of informal connectors that are off-roadway (separated), but not an official multi-use path|
+| BLTS | Either BLTS 1-4 directly, or a proxy, described further below.  Generally; BIKEFAC 4 and 5 are BLTS 1; BIKEFAC 3 would be a BLTS 1 assuming the speed is 25mph or less.  If the speed is greater than 25mph, it likely shouldn't be BIKEFAC == 3; BIKEFAC 2 would be BLTS 1 at 30mph or below, BLTS 2 at 35mph and BLTS 3 at greater then 35mph; BIKEFAC of 1 would be dependent on lane size, but in general BLTS 1 at 30mph or below, BLTS 3 at 35mph and BLTS 4 at greater then 35mph.  IF BIKEFAC == 0, speed, volume and FC come into play.  Below 25 and residential streets would be BLTS = 1.  Very low volumes could be BLTS = 2 as high as 30 mph, but generally BLTS = 2 would be collectors at 25 mph, 30 mph would count on a collector if volumes are below 3000.  BLTS = 3 can go as high as 45 mph but only if the volumes are extremely low. In general the break between BLTS 3 and 4 is BLTS below 35 mph and less than 8000 ADT.  BLTS == 4 above 35 mph or 8000 ADT (BLTS 3 above 35mph only if the volumes are less than 1500).  |
+| SLOPE | Calculated average slope over the link segment. Suggest calculating automatically from local DEM data. Note if slope is overly complicated, note that the user can consider this input in four bins; less than 2%, which could be the default (0 slope), 2-4% (3%), 4-6% (5%), greater than 6% - could code as 8%.  Note that only upslope needs to be coded, negative slope should have a negative or kept as zero. |
 
-Unlike a traditional trip-based model, which has one zone system, the ABM has three zone systems. Since VISUM’s network data model only supports one zone system for skimming and assignment, the VISUM Zones need to be changed on-the-fly from TAZs to MAZs or TAPs. This means that each version file created during the model run may have a different set of zones and connectors depending on the purpose. Thus, it is important to always start with the input master version file when making editing since it contains all three zone systems. **The VISUM Zones are TAZs, the VISUM MainZones are MAZs, and the VISUM StopAreas are TAPs**.
+### BLTS 1-4 definitions
 
-The ABM model network is based off a NAVTEQ network that includes local and in some locations even private roads. Therefore, given the overall scale of the model network, all manual network coding is only performed for roadways and intersections containing at least a collector classification street or greater (arterial, ramp, interstate).
+| BLTS           | Description |
+|-------------------|----------------------------------------------------------------------------------|
+| LTS 1 | Represents little traffic stress and requires less attention, so is suitable for all cyclists. This includes children that are trained to safely cross intersections (around 10 yrs. old/5th grade) alone and supervising riding parents of younger children. Generally, the age of 10 is the earliest age that children can adequately understand traffic and make safe decisions which is also the reason that many youth bike safety programs target this age level. Traffic speeds are low and there is no more than one lane in each direction. Intersections are easily crossed by children and adults. Typical locations include residential local streets and separated bike paths/cycle tracks. |
+| LTS 2 | Represents little traffic stress but requires more attention than young children would be expected to deal with, so is suitable for teen and adult cyclists with adequate bike handling skills. Traffic speeds are slightly higher, but speed differentials are still low, and roadways can be up to three lanes wide for both directions. Intersections are not difficult to cross for most teenagers and adults. Typical locations include collector-level streets with bike lanes or a central business district. | 
+| LTS 3 | Represents moderate stress and is suitable for most observant adult cyclists. Traffic speeds are moderate but can be on roadways up to five lanes wide in both directions. Intersections are still perceived to be safe by most adults. Typical locations include low-speed arterials with bike lanes or moderate speed non-multilane roadways. | 
+| LTS 4 | Represents high stress and suitable for experienced and skilled cyclists. Traffic speeds are moderate to high and can be on roadways from two to over five lanes wide for both directions. Intersections can be complex, wide, and or high volume/speed that can be perceived as unsafe by adults and are difficult to cross. Typical locations include high-speed or multilane roadways with narrow or no bike lanes. |
 
-## Introduction to Coding VDF Specific Detail
-
-The following specific link attributes must be coded onto the network for the volume-delay function (VDF) works properly:
-
- - FromNodeNo: The "from" node
- - ToNodeNo: The "to" node
- - TypeNo: The VDF link type (set by the code, not the user)
- - TSysSet: Allowed transportation system modes
- - FFSPEED: Free-flow speed (internal calculation field set by the code, not the user)
- - PlanNo: Link facility type
- - Toll_PrTSys(DSEG): The toll for each demand segment in $2010 dollars (typically 0)
- - NumLanes: The number of through or mid-block lanes
- - AUX_LANES: The number of auxiliary lanes on freeways 
- - MEDIAN: Type of median
-
-In addition to link attributes, a number of intersection (node) attributes must be reviewed and properly coded in order to properly capture intersection capacities.  Please see [Intersection Coding](https://github.com/RSGInc/SOABM/wiki/Auto-Network-Coding#intersection-coding) below for specific details.  For additional information on how the VDF is calculating delay, please see the [VDF Definition](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition) page.
-
-The following section describes how to code various aspects of the auto network.
-
-## Link Attributes
+## Extra Context Related to Some Inputs
 
 ### Median Type
 
