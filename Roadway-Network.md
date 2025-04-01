@@ -200,7 +200,7 @@ All movements are allowed by default when they do not conflict with another allo
 
 ### Main Nodes
 
-In several locations throughout the ABM network, links are separated by direction at intersections. This situation typically occurs on major arterials with raised medians. In these locations, the Visum “Main Node” network elements are used to consolidate the signalized intersections to the appropriate movements required for the VDF functions. The figure below shows an example of how to apply a main node to an intersection with links separated by direction of traffic flow.
+Some networks may have situations where links are separated by direction at intersections. This situation typically occurs on major arterials with raised medians. In these locations, the Visum “Main Node” network elements are used to consolidate the signalized intersections to the appropriate movements required for the VDF functions. The figure below shows an example of how to apply a main node to an intersection with links separated by direction of traffic flow.  **Note - Main Nodes are not a required network element.  They only need to be consider if the network can not be simplified to only use one node to represent an intersection.  If an intersection is represented with more than one node and that location can not be simplified to a single node, it's likely that Main Node treatment will be needed to properly represent intersection movements.**
 
 ![](wiki_images/mainNodeEx.jpg)
 
