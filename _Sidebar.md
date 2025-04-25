@@ -10,6 +10,7 @@
   * [SimOR ActivitySim Inputs](Draft-ActivitySim-Input-Instructions)
   * [Inputs from Design - RSG](Model-Inputs)
   * [BAYDAG ActivitySim Inputs](Initial-ActivitySim-Instructions)
+  * [Zone Development Guidance](Zone-Development-Guidance)
   * [Transit Fares for Estimation](Oregon-Transit-Fares)
   * [Fuel Costs for Estimation](Fuel-Costs-for-Estimation)
   * [Record of Work Completed](Record-of-Work-Completed)
