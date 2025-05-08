@@ -175,7 +175,7 @@ The output tour file (final_tours.csv) is shown in below. The file has one recor
 | VOT                      | Value of time for tour in dollars/hour (\$2023)                                                                                                                                                                                                                        |
 | time_sensitivity         | Time sensitivity factor for trip                                                                                                                                                                                                                                       |
 
-### Context on Joint travel vs Individual
+### Context on Representing Joint vs Individual Travel
 
 [Helpful context provided from Joel Freedman, RSG on 5-8-25]
 
