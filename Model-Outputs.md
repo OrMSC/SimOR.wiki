@@ -175,6 +175,26 @@ The output tour file (final_tours.csv) is shown in below. The file has one recor
 | VOT                      | Value of time for tour in dollars/hour (\$2023)                                                                                                                                                                                                                        |
 | time_sensitivity         | Time sensitivity factor for trip                                                                                                                                                                                                                                       |
 
+### Context on Joint travel vs Individual
+
+[Helpful context provided from Joel Freedman, RSG on 5-8-25]
+
+There are three main reasons for breaking out joint travel:
+
+  1. More accurate household-level trip rates. Why? Consider how a trip-based model works. Trip rates are calculated at the household level and one of the explanatory variables is household size. Use of this variable implicitly accounts for the effects of household-level travel decisions based on the number of persons in the household. If we were to model everything at the person level in an activity-based model, the influence of one household members’ travel decisions on other household members can only be loosely considered via a household size interaction effect. We use models like CDAP and joint travel generation to get a more accurate depiction of person level travel by explicitly considering the travel decisions of other household members.
+  2. More accurate mode choice elasticities. Why? Because most joint travel occurs because of household needs and joint activity participation, rather than as a mode choice decision. For example, going out to dinner, giving a child a ride to\from school, going to the park or a social event. These are not mode decisions like the choice between driving and transit. They are activity participation decisions. So treating them as if they were mode decisions (e.g. drive alone vs. shared ride) is likely to over-state the elasticity with respect to network level of service. Worsening auto times would probably over-state the reduction in joint travel and introducing an HOV lane would likely over-state the increase in joint travel. 
+  3. Explicit representation of auto availability. Ultimately if we want to model whether a household auto is available for a given travel episode, which is a worthwhile goal in AB modeling IMO, then we need an explicit representation of joint travel. Otherwise we can’t identify how many travel episodes there are explicitly, and we cant explicitly model whether a car is available for those episodes.
+
+We account for probably around 85% of joint travel explicitly in ActivitySim, the two biggest components are:
+
+  1. fully joint travel across household members for the purpose of engaging in joint activity participation across all activities on the tour (which could include parents traveling with children to watch them participate in sports events and so on, even when they aren’t actively participating in such events)
+  2. partially joint travel for the purpose of dropping off children or picking up children from school
+
+The remaining 15% is quite complicated – it includes dropping off or picking up household members at work or other locations not including school, and joint travel with non-household members. This travel is treated as if it were a mode choice decision.
+
+
+### Trip table Overview
+
 The output trip file (final_trips.csv) is shown below. The file has one record per trip, with trips on joint tours also represented as one record which includes multiple participants. The trip_id field is unique. A number of tour fields are provided in the trip file in order to allow an analyst to summarize trip data more easily.
 
 ActivitySim can be configured to write out travel data used in model calculations such as the times and costs experienced by travelers as a result of the choices they made. The SANDAG ActivitySim model was configured to write out this data and will be a good starting point for the Oregon models.. The data can be summarized to understand total VMT by person or household, fuel consumption, energy consumption, greenhouse gas emissions, total travel time expenditures, total travel cost expenditures, and so on. The data can also be annualized if desired. Annualization factors, energy consumption parameters, and greenhouse gas generation parameters would need to be developed and applied to the results. These data items are stored as additional fields in the output trip file shown in Table 37.
