@@ -38,6 +38,22 @@ Each TAZ should consist of one non-overlapping polygon and should be uniquely id
 
 TAZ centroids should be the center of activity for automobiles, i.e. where automobiles entering the zone want to go. They should accurately represent actual roadway access connections and should not cut across barriers (tunneling). Also, sufficient number of centroid connectors needs to be coded so as to avoid concentrated loading of trips from a zone onto a particular link. It is also important not to connect a centroid to an intersection, ramps or any access restricted facility.
 
+## Centroid Connectors
+
+There are three critical elements to keep in mind when connecting zone centroids to the transportation network:
+  1. The loading location,
+  2. The number of loading locations (number of connectors per zone per mode), and
+  3. The Length (or ultimately) travel time of the connectors.
+
+For loading locations (connector placement), it's important to consider where the majority of traffic from the zone would naturally want to enter / access the transportation system.  It is typically advantageous to have a "spur" residential or major driveway link to connect to as opposed to linking directly to a more major facility.  Ensure to never connect directly to an access controlled facility (like an interstate).  Also be aware of nature/physical barriers.  Never connect over a river or ridge line where a bridge or tunnel doesn't exist.  
+
+For number of loading locations, in general fewer is better.  If you have too much traffic entering at a connection point, you might consider splitting the zone prior to adding connectors.  The issue with adding many connectors is that all users on the East of the zone won't access the East connector.  The East-siders will use whichever connector gets them the shortest trip.  So if an east-sider is headed west, they will take the West connector, even if their starting/ending point location would likely access all trips via the East side.  As possible, one connector per zone is ideal; where the zone centroid is placed at the center of activity for the zone and the connector is given access to the most common access point for the activity (with a spur connection if possible/reasonable).
+
+In cases where multiple connectors is the best course of action (splitting zones is not practical), it's important to consider the length (travel time) of each connector.  Given that the single centroid is really representing multiple centers of activity, each connector length should be consider for how much time (by mode) is needed to access the average zonal activity from the given access point.  In large zones especially, using the shape length of the connector is almost never advisable.  At the time of capturing these instructions, Portland Metro proposed the following approach for auto connector lengths:
+
+  - Intrazonal distances = 0.024 * sqrt (acres) with a maximum cap of 0.75
+  - Connector lengths = Intrazonal distance * 0.6
+
 ## Anticipating Developments
 
 Areas in the region that could potentially undergo development in the future should be identified and the analyst should consider separate TAZs even if the exact development boundaries are fully known in the current year.
