@@ -82,16 +82,16 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 | 1. EMP_NRM | Natural Resources and Mining (NRM) - NAICS 11 Agriculture, Forestry, Fishing and Hunting - NAICS 21 Mining, Quarry and Oil and Gas Extraction |
 | 2. EMP_CON | NAICS 23 Construction |
 | 3. EMP_NHTMFG | Non-High Tech Manufacturing (NHTMFG) - NAICS 31-33 Manufacturing |
-| 5. EMP_WT | NAICS 42 Wholesale Trade |
-| 6. EMP_TWU | Transportation, Warehousing, and Utilities (TWU) - NAICS 22 Utilities - NAICS 48 Transportation - NAICS 49 Warehousing and Delivery Service Providers |
-| 7. EMP_RET | NAICS 44-45 Retail Trade |
-| 8. EMP_IFRPBS | Information, Finance, Real Estate, Professional, Business Service (IFRPBS) - NAICS 51 Information - NAICS 52 Finance and Insurance - NAICS 53 Real Estate and Rental Leasing - NAICS 54 Professional, Scientific, and Technical Services - NAICS 55 Management of Companies and Enterprises - NAICS 56 Administrative and Support and Waste Management |
-| 9. EMP_HCS | Health Care and Social Assistance (HCS) - NAICS 62 Health Care and Social Assistance |
-| 10. EMP_OSV | Other Service (OSV) - NAICS 81 Other Services, except Public Administration |
-| 11. EMP_GOV | Public Administration | - NAICS 92 Public Administration (Does not include Education Services) |
-| 12. EMP_EDU | NAICS 61 Education Services (Private + Government) |
-| 13. EMP_AER | Arts, Entertainment, Recreation (AER) - NAICS 71 Arts, Entertainment, and Recreation |
-| 14. EMP_AFS | Accommodations and Food Services employment (ACC) | - NAICS 72 Accommodation and Food Services |
+| 4. EMP_WT | NAICS 42 Wholesale Trade |
+| 5. EMP_TWU | Transportation, Warehousing, and Utilities (TWU) - NAICS 22 Utilities - NAICS 48 Transportation - NAICS 49 Warehousing and Delivery Service Providers |
+| 6. EMP_RET | NAICS 44-45 Retail Trade |
+| 7. EMP_IFRPBS | Information, Finance, Real Estate, Professional, Business Service (IFRPBS) - NAICS 51 Information - NAICS 52 Finance and Insurance - NAICS 53 Real Estate and Rental Leasing - NAICS 54 Professional, Scientific, and Technical Services - NAICS 55 Management of Companies and Enterprises - NAICS 56 Administrative and Support and Waste Management |
+| 8. EMP_HCS | Health Care and Social Assistance (HCS) - NAICS 62 Health Care and Social Assistance |
+| 9. EMP_OSV | Other Service (OSV) - NAICS 81 Other Services, except Public Administration |
+| 10. EMP_GOV | Public Administration | - NAICS 92 Public Administration (Does not include Education Services) |
+| 11. EMP_EDU | NAICS 61 Education Services (Private + Government) |
+| 12. EMP_AER | Arts, Entertainment, Recreation (AER) - NAICS 71 Arts, Entertainment, and Recreation |
+| 13. EMP_AFS | Accommodations and Food Services employment (ACC) | - NAICS 72 Accommodation and Food Services |
 | EMP_TOTAL  | Total of all Employment | 
 | enrollgradekto5 | Grade School K-5 enrollment | 
 | enrollgrade6to8 | Grade School 6-8 enrollment |
