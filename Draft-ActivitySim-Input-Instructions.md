@@ -94,7 +94,6 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 | 13. EMP_AER | Arts, Entertainment, Recreation (AER) - NAICS 71 Arts, Entertainment, and Recreation |
 | 14. EMP_ACC | Accommodations employment (ACC) - NAICS 721 Accommodation |
 | 15. EMP_FSD | Food Services and Drinking Places (FSD) - NAICS 722 Food Services and Drinking Places |
-| X. EMP_ Grocery | ***Do we have a way to break out Grocery Stores???*** | 
 | EMP_TOTAL  | Total of all Employment | 
 | enrollgradekto5 | Grade School K-5 enrollment | 
 | enrollgrade6to8 | Grade School 6-8 enrollment |
