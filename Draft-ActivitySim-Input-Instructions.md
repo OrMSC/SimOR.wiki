@@ -82,7 +82,7 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 | TAZ | TAZ number | 
 | 1. EMP_NRM | Natural Resources and Mining (NRM) - NAICS 11 Agriculture, Forestry, Fishing and Hunting - NAICS 21 Mining, Quarry and Oil and Gas Extraction |
 | 2. EMP_CON | NAICS 23 Construction |
-| 3. EMP_NHTMFG | Non-High Tech Manufacturing (NHTMFG) - NAICS 31-33 Manufacturing |
+| 3. EMP_MFG | Manufacturing (MFG) - NAICS 31-33 Manufacturing |
 | 4. EMP_WT | NAICS 42 Wholesale Trade |
 | 5. EMP_TWU | Transportation, Warehousing, and Utilities (TWU) - NAICS 22 Utilities - NAICS 48 Transportation - NAICS 49 Warehousing and Delivery Service Providers |
 | 6. EMP_RET | NAICS 44-45 Retail Trade |
