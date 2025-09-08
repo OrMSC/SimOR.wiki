@@ -105,36 +105,14 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 | PRKCST_DAY | Average cost of parking for one day in daily stalls, $2024 dollars (note if parking is free in the zone, but with a time constraint (like 2 hours free), a dollar estimate representing the pressure to move one's vehicle can be approximated, based on the risk of fine and the amount of the fine.)  | 
 | PRKCST_MNTH | Average cost of parking for one day in monthly stalls, amortized over 22 workdays, $2024 dollars.| 
 | PRKSPACES | Total paid parking spaces in the MAZ |
-| REMOTEAVPARKING | Remote AV parking available in the zone: 0 = Not available, 1 = Available - For now these can all be set to zero.  In the future consider, choosing a zone which is close to PARK and Ride set as 1, everything else set to zero. | 
-| HOTELRM | **Won't be collected for estimation, not currently used in Oregon's model.**  Total number of hotel rooms.  Note that BAYDAG also has fields; budgetroom, economyroom, luxuryroom, midpriceroom, upscaleroom.  From RSG - Hotel rooms are typically not used for resident models. They are used to forecast overnight visitor travel. | 
-| TERMINALTIME |  Recommended to assume a value of 1 for all non-CBD zones, and CBD at 2 or more based on parking difficulty. |
-| PARKACTIVE | Acres of Active Park, User needs to approximate how many acres of a given park would be in typical active use.  OMSC might want to consider a different continuous size term, like estimated daily visitors, or some similar proxy to make this more consistent across parks.  Example, a park might have 10 acres of green space for walking or 10 acres of baseball fields and the sport fields will likely get more person traffic.  Perhaps the OMSC can develop a guidance document for consistently approximating visitors and use a park visitors value instead of acres. **Alex Proposal - I suggest we treat "active" as a L-M-H variable, so 1,2,3.  Where 1 is a very low use park and 3 is very high use.  For actual space, we use Open Space as the traditional acres input.  For every zone that has a postive acres value, it will have an "active" score of 1, 2, or 3 capture under "parkactive".**| 
-| **openspaceparkpreserve** | Acres of Open Park or Preserve. OMSC should consider if two park acres fields are meaningful and should be kept (and can be maintained) | 
-| **effective_acres** | Effective acres in the zone - Total Acres minus any acres that can't be used for development.  Effective Acres  | 
-| MICROACCESSTIME | Micro-mobility access time (mins) - typically 5 or 10 for BAYDAG.  Recommend setting all to 10 in OMSC with the exception of dense areas in Metro.  If fully not available, set at 1200.  **To Consider - Design suggested e-scooter and e-bike access time as separate inputs.**  | 
-| ***Walkability / DevType*** | From the MMM conversation it was flagged that our customers would like the ability to test the idea of complete streets and desirable new multi-use developments (CFA scenarios) different than past MF or less ped friendly land development.  The point being that "intersections" doesn't do enough to help identify what makes an area nice and or safe and walkable.  Ideally we can come up with something like a 0-100 walkability score to use. |
+| PARKACTIVE | Acres of Active Park, User needs to approximate how many acres of a given park would be in typical active use.  OMSC might want to consider a different continuous size term, like estimated daily visitors, or some similar proxy to make this more consistent across parks.  Example, a park might have 10 acres of green space for walking or 10 acres of baseball fields and the sport fields will likely get more person traffic.  Perhaps the OMSC can develop a guidance document for consistently approximating visitors and use a park visitors value instead of acres. **Alex Proposal - I suggest we treat "active" as a L-M-H variable, so 1,2,3.  Where 1 is a very low use park and 3 is very high use.  For actual space, we use Open Space as the traditional acres input.  For every zone that has a positive acres value, it will have an "active" score of 1, 2, or 3 capture under "parkactive".**| 
+| INTHMI | “INTHMI” (intersections within a half mile) will be pre-calculated by each MPO.  This is pre-calculated and input by the user to allow for easy use for future years.  For future years we want this input decoupled from the actual network as we plan to use regional averages for types of locations like “city centers” (70) or “town main street” (40) (as examples).  For the base year this will be a scripted process, tabulating intersections based on a current all-streets network.  For intersection density (within 1/2 mile), intersections will include all intersections that can be used for walking, and will therefore remove interstates, ramps, and dead-ends (cul-de-sac) without a pedestrian cut through at the end, and then tally these intersections within ½ mile of the MAZ centroid.  For future year use - Each MAZ will then be associated with a development (or place) type, and then averaged – and those averages will be used to help create new values for future year scenarios where enhancement/development is planned. |
+| PARKATTRACT | A three value scale of recreational space, where:  <ul><li>Zero or empty = no recreational space</li><li>L (1) = a local park that gets minimal active travel on an average weekday.  This will likely be the initial default set to all park spaces, then additional judgment / processing will be used to set higher uses</li><li>M (2) = a recreational space with multiple uses and amenities that gets noticeable activity and traffic on an average weekday</li><li>H (3) = a regionally significant attractor of recreational trips, that likely has average daily trips in the hundreds or thousands.  Likely involves pulling trips from across the region from sizeable distances.</li></ul>  |
+| TERMINALTIME | Recommended to assume a value of 1 for all non-CBD zones, and CBD at 2 or more based on parking difficulty. |
+| ESCOOACCTIME | E-scooter access time (average number of minutes to walk to a shared e-scooter, 9999 if not available). |
+| EBIKEACCTIME | E-bike access time (average number of minutes to walk to a shared e-bike, 9999 if not available). |
 
-### Thoughts on DevType / Walkability 
 
-US EPA and UD4H's [Smart Location Database Technical Document](https://www.epa.gov/system/files/documents/2023-10/epa_sld_3.0_technicaldocumentationuserguide_may2021_0.pdf) has some interesting ways to think about design.  I (Alex) propose that we use SLDs definition for Pedestrian-Oriented Facilities for intersection count as opposed to all intersections.  Pedestrian-Oriented Facilities are defined as:
-  - Any link having a speed of 30mph or less and suitable for walking (like having sidewalks).
-  - Any pathway or trail on which automobile travel is not permitted.
-  - For all of the above, pedestrians must be permitted on the link
-  - For all of the above, controlled access highways, tollways, highway ramps, ferries, parking lot roads, tunnels, and facilities having four or more lanes of travel in a single direction (implied eight lanes bi-directional) are excluded.
-
-With that definition I think we would tally up new intersection counts within 1/2 mile for each MAZ, but this time it would be ped friendly links only and not all intersections.  Then we could review Metro's Dev Type areas and see if there are nice definable boundaries for the future (similar to how they use the all intersection count - but this one would be more sensitive to ped friendly changes, like reducing speed and adding trails).
-
-**Maybe the easiest way forward is to calculate Intersection density for each MAZ the tradition way, and then to also collect this ped-oriented intersection density for each MAZ, and we will then have both variables to consider in estimation.**
-
-It might also be helpful to list out the SLDs definition of walkability, but this is just being listed for knowledge sharing.  It's not being proposed to use this calculation
-
-Walkability Index score = (w/3) + (x/3) + (y/6) + (z/6)
-
-Where: 
-  * w = CBG ranked score for intersection density (note - this intersection density has auto-oriented intersections eliminated)
-  * x = CBG ranked score for proximity to transit stops 
-  * y = CBG ranked score for employment mix 
-  * z = CBG ranked score for employment and household mix
 
 ### Zonal Fields Calculated Not Input 
 
@@ -146,7 +124,6 @@ The following are zone inputs that are likely needed for estimation but it is as
 | totngqhhs | Total non-group quarters households | tabulated from household/person inputs |
 | hhp | total household population (exclude gq pop) | tabulated from household/person inputs | 
 | gqpop  | Total group quarters households/population | tabulated from household/person inputs | 
-| totInt | Total intersections | In the past this has been total intersections.  For estimation we should calculate and test various versions of this, like only intersections or length of road that are safe and desirable to walking and biking.  Like filtering out high speed high functional class and only totaling miles or intersections from that safe network.  SLD definitions can give some ideas here.  ***This might be able to take the place of the walkability concept/request above.*** | 
 | duden | Dwelling unit density | note density should use input effective acres, not total acres| 
 | empden | Employment density | note density should use input effective acres, not total acres | 
 | popden | Population density | note density should use input effective acres, not total acres | 
@@ -164,6 +141,14 @@ The following are zone inputs that are likely needed for estimation but it is as
 | PARKAREA |  Parking constrained area code: 1: Constrained parking area (destinations in area have an expected cost and parking location choice model is applied. 2: Buffer area (free parking in area is included in expected cost for destinations in PARKAREA 1, but destinations in area do not have an expected cost and parking location choice model not applied), 3: Not parking constrained or buffer area (free unconstrained parking). | Calculated |
 
 Some additional context can be found in the [write-up performed by RSG as part of the design](Model-Inputs#calculated-fields-in-maz-data-file).
+
+### Zonal Fields Not Currently Used, but maybe added in future efforts
+
+The following are zone inputs that can be used in the future, but are not currently required for estimation and initial model development and deployment:
+|  Column Name   |    Description  | Notes|
+|-|-|-|
+| HOTELRM | Hotel Rooms | **Won't be collected for estimation, not currently used in Oregon's model.**  Total number of hotel rooms.  Note that BAYDAG also has fields; budgetroom, economyroom, luxuryroom, midpriceroom, upscaleroom.  From RSG - Hotel rooms are typically not used for resident models. They are used to forecast overnight visitor travel. | 
+| REMOTEAVPARKING | Remote AV parking available | Remote AV parking available in the zone: 0 = Not available, 1 = Available - For now these can all be set to zero.  In the future consider, choosing a zone which is close to PARK and Ride set as 1, everything else set to zero. Applied if AV allocation model is in use. | 
 
 ## Network Inputs
 
@@ -208,3 +193,23 @@ The ABM only indirectly uses network inputs.  The ABM's direct inputs are skims.
   * 78 Park and Ride Matrices = 3 vehicle types (Bus, Mix, Premium ~Light Rail) x 2 directions of travel (inbound / outbound) x 14 skim types (Fare, Access, Egress, First Wait Time, Dwell Time, Number of Transfers, Bus In-Vehicle Travel Time (IVTT), Total IVTT, Transfer Wait Time, Transfer Walk Time, Total Walk Time ), where (3 skim types don't apply to Bus, LR IVTT, Exp IVTT, CMR IVTT)) (( 3x14 ) - 3)
   * 78 Kiss and Ride Matrices = 3 vehicle types (Bus, Mix, Premium ~Light Rail) x 2 directions of travel (inbound / outbound) x 14 skim types (Fare, Access, Egress, First Wait Time, Dwell Time, Number of Transfers, Bus In-Vehicle Travel Time (IVTT), Total IVTT, Transfer Wait Time, Transfer Walk Time, Total Walk Time ), where (3 skim types don't apply to Bus, LR IVTT, Exp IVTT, CMR IVTT)) (( 3x14 ) - 3)
   * 78 Transportation Network Company (TNC) Skims = 3 vehicle types (Bus, Mix, Premium ~Light Rail) x 2 directions of travel (inbound / outbound) x 14 skim types (Fare, Access, Egress, First Wait Time, Dwell Time, Number of Transfers, Bus In-Vehicle Travel Time (IVTT), Total IVTT, Transfer Wait Time, Transfer Walk Time, Total Walk Time ), where (3 skim types don't apply to Bus, LR IVTT, Exp IVTT, CMR IVTT)) (( 3x14 ) - 3)
+
+### Thoughts on DevType / Walkability 
+
+US EPA and UD4H's [Smart Location Database Technical Document](https://www.epa.gov/system/files/documents/2023-10/epa_sld_3.0_technicaldocumentationuserguide_may2021_0.pdf) has some interesting ways to think about design.  I (Alex) propose that we use SLDs definition for Pedestrian-Oriented Facilities for intersection count as opposed to all intersections.  Pedestrian-Oriented Facilities are defined as:
+  - Any link having a speed of 30mph or less and suitable for walking (like having sidewalks).
+  - Any pathway or trail on which automobile travel is not permitted.
+  - For all of the above, pedestrians must be permitted on the link
+  - For all of the above, controlled access highways, tollways, highway ramps, ferries, parking lot roads, tunnels, and facilities having four or more lanes of travel in a single direction (implied eight lanes bi-directional) are excluded.
+
+With that definition I think we would tally up new intersection counts within 1/2 mile for each MAZ, but this time it would be ped friendly links only and not all intersections.  Then we could review Metro's Dev Type areas and see if there are nice definable boundaries for the future (similar to how they use the all intersection count - but this one would be more sensitive to ped friendly changes, like reducing speed and adding trails).
+
+It might also be helpful to list out the SLDs definition of walkability, but this is just being listed for knowledge sharing.  It's not being proposed to use this calculation
+
+Walkability Index score = (w/3) + (x/3) + (y/6) + (z/6)
+
+Where: 
+  * w = CBG ranked score for intersection density (note - this intersection density has auto-oriented intersections eliminated)
+  * x = CBG ranked score for proximity to transit stops 
+  * y = CBG ranked score for employment mix 
+  * z = CBG ranked score for employment and household mix
