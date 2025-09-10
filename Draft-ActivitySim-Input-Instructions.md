@@ -130,13 +130,11 @@ The following are zone inputs that are likely needed for estimation but it is as
 | totngqhhs | Total non-group quarters households | tabulated from household/person inputs |
 | hhp | total household population (exclude gq pop) | tabulated from household/person inputs | 
 | gqpop  | Total group quarters households/population | tabulated from household/person inputs | 
-| duden | Dwelling unit density | note density should use input effective acres, not total acres| 
-| empden | Employment density | note density should use input effective acres, not total acres | 
-| popden | Population density | note density should use input effective acres, not total acres | 
-| retempden | Retail employment density | note density should use input effective acres, not total acres | 
+| duden | Dwelling unit density | Dwelling over total acres| 
+| empden | Employment density | Employment over total acres | 
+| popden | Population density | Population over total acres | 
+| retempden | Retail employment density | retail employment over total acres | 
 | PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. (Empden+ popden)*640= PopEmpDenPerMi | 
-| EXTERNAL | If something like this is needed for ABM calculation, it can be calculated by code. | An external station flag; all internal zones left blank, all external = -1 |
-| external_work; external_nonwork | if this is needed, it can be tabulated from SWIM input |  Internal zones get a 0 value |
 | WLKTIME_BUS | Walking time to local bus (9999 if not available) | Calculated from all-streets network |
 | WLKTIME_BRT | (Calculated from all-streets network) Walking time to bus-rapid transit (9999 if not available) | Calculated from all-streets network |
 | WLKTIME_LRT | (Calculated from all-streets network) Walking time to light-rail transit (9999 if not available) | Calculated from all-streets network |
