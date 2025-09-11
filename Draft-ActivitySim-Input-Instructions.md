@@ -123,7 +123,9 @@ The modeling region can choose how they want to store and manage these fields; w
 ### MAZ Fields Needed for Calculated Fields  
 
 The fields in the table just below the following are calculated by the model code.  However, to do those calculations a couple other fields not listed above are needed.  If the fields above are pulled directly from Visum into model inputs, then these fields can be added by just listing them with the fields above (as they are pulled from the Visum version file).  If the user is hand building a csv of zone inputs for ActivitySim, then they need to add these zonal attributes to the zone table for automated processing calculation below.
+
 |  Column Name    |    Description   |
+|-|-|
 | ACRES | The geographic area of the zone in Acres|
 | XCOORD | the x coordinate of the zone centroid in feet |
 | YCOORD | the y coordinate of the zone centroid in feet |
