@@ -120,10 +120,18 @@ The modeling region can choose how they want to store and manage these fields; w
 | EXT_WORK_SIZE | Size term for work tours at external MAZ (total resident work tours from SWIM at the external station) |
 | EXT_NWRK_SIZE | Size term for non-work tours at external MAZ (total resident non-work tours from SWIM at the external station) |
 
+### MAZ Fields Needed for Calculated Fields  
+
+The fields in the table just below the following are calculated by the model code.  However, to do those calculations a couple other fields not listed above are needed.  If the fields above are pulled directly from Visum into model inputs, then these fields can be added by just listing them with the fields above (as they are pulled from the Visum version file).  If the user is hand building a csv of zone inputs for ActivitySim, then they need to add these zonal attributes to the zone table for automated processing calculation below.
+|  Column Name    |    Description   |
+| ACRES | The geographic area of the zone in Acres|
+| XCOORD | the x coordinate of the zone centroid in feet |
+| YCOORD | the y coordinate of the zone centroid in feet |
+
 ### Zonal Fields Calculated Not Input 
 
 The following are zone inputs that are likely needed for estimation but it is assumed these will be calculated by a pre-processor from other inputs and not input by the user directly:
-|  Column Name   |    Description  | Notes|
+|  Column Name   |    Description  | Notes |
 |-|-|-|
 | hhs | household size | hhs=total population/ total number of households (hh) | 
 | pop | total population | tabulated from household/person inputs | 
