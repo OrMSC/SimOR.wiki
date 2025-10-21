@@ -52,7 +52,7 @@ The following are fields that were [identified by RSG](Model-Inputs#synthetic-ho
 | TRANSIT_FF | This Factor is multiplied to the transit fare matrix to create the correct fare that the individual sees when riding transit.  | 
 | **SchoolLevel** | If the OMSC determines they want to have middle school broken out, and middle school differs around the state (some 6-8, some 7-8), we may want to code at the person level which type of school a student goes to (elem, mid, high) - instead of letting the code determine by age. |
 
-The following are fields that were [identified by RSG](Model-Inputs#synthetic-persons-synthetic_personscsv-file-fields), but don't seem to be needed (marked for further discussion):
+The following are fields that were [identified by RSG](Model-Inputs#synthetic-persons-synthetic_personscsv-file-fields); planned to be in, but marked for further discussion:
 
 | Name         | Type    | Description  |
 |--------------|---------|---------------------------|
