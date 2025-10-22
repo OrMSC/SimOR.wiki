@@ -228,3 +228,23 @@ Where:
   * x = CBG ranked score for proximity to transit stops 
   * y = CBG ranked score for employment mix 
   * z = CBG ranked score for employment and household mix
+
+### Parking Coding Context
+
+From Joel Freedman (RSG), team call on 10-21-2025 (the question asked was related to how to code parking price for MAZs that have a mix of monthly permit lots and on-street hourly parking - spots that are only one thing, not a mix):
+
+The original design that we used in OR ramp, which came from SANDAG, had different parking quantities (parking space quantities) for different payment periods (hourly, daily, monthly) and it also had some indication of number of hours you could park for free in the zone, although I don't think that was ever handled very well in the code. 
+
+SANDAG realized it was too complicated to maintain all these fields, so they strongly encouraged us [RSG] to find simpler ways to do it. So we did, and we slimmed everything down to three parking costs and one parking quantity (which is the approach seen in this implementation - 4 parking related fields).
+  
+By way of explanation, what is this data used for? We need to calculate an expected parking cost for every zone. The expected parking cost is essentially an average of the parking options within a reasonable distance of the activity location. The code goes out and finds all those zones that have parking quantities in them (PRKSPACES>0), and calculates an expected average daily, monthly and hourly cost according to the distance to that lot from the activity location. So it's weighted less the further away it is and according to the quantity of parking in that zone, and it's weighted more the more spaces there are. That represents one way the data is used to calculate that expected parking cost. 
+
+Example from the office building where Joel works Downtown Portland:
+For the block (MAZ) I work in, there's no parking garage. So you have to park in a different block and walk very short distance. The parking that people see in this building is an average of the parking in downtown Portland. It's not not the cost of parking in this building, but a weighted average cost from the nearby zones.
+
+A second use of the parking fields, specifically the number of spaces would be in the event the parking location choice model is turned on.  That model determines where somebody parks and if capacity constrained is applied, then the model would use the parking quantity to constrain the number of parkers. 
+
+**Important Note** - that this feature has not been implemented.  There is no hard constraint right now in ActivitySim for parking, but could be at some point. 
+
+In summary - 
+the idea is to keep it simple and deal with the error that is going to happen. Yes, you might have 100 spaces in a zone, and only 20% of them are monthly and 80% of them hourly. And you're weighting them all equally as if there's 100 in the expected parking cost calculation. If you didn't make any adjustments, you would overestimate the number of monthly spaces that were available. You would overweight them in the expected parking cost calculation. How much is it going to matter?  I think that there's usually a pretty clear relationship between hourly parking costs and monthly parking costs where hourly costs are higher, monthly parking costs are higher. It's probably not a constant ratio, but there's probably a relationship there. There is error in that representation of the expected parking costs, but given the overall context and use of the model I would be comfortable living with that error. 
