@@ -97,9 +97,8 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 | EMP_TOTAL  | Total of all Employment | 
 | ENROLLGRADEKto8 | Grade School K-8 enrollment | 
 | ENROLLGRADE9to12 | Grade School 9-12 enrollment | 
-| ECT_DIST | Elementary school district - Used to constrain school location choice for K-5 students. Must have at least 1 MAZ with K-5 enrollment in each district. Numbers do not need to be sequential. | 
-| MID_DIST | Middle school district - Used to constrain school location choice for 6-8 students. Must have at least 1 MAZ with 6-8 enrollment in each district. Numbers do not need to be sequential.| 
-| HCH_DIST | High school district - Used to constrain school location choice for 9-12 students. Must have at least 1 MAZ with 9-12 enrollment in each district. Numbers do not need to be sequential. | 
+| ECT_DIST | Elementary school district - Used to constrain school location choice for K-8 students. Must have at least 1 MAZ with K-8 enrollment in each district. Can be District Names or Numbers.  Numbers do not need to be sequential. | 
+| HCH_DIST | High school district - Used to constrain school location choice for 9-12 students. Must have at least 1 MAZ with 9-12 enrollment in each district. Can be District Names or Numbers.  Numbers do not need to be sequential. | 
 | COLLEGEENROLL | College enrollment (Can add fields to denote classroom space, university parking supply, and major university indicator if implementing the university travel model) |
 | PRKCST_HR | Average cost of parking for one hour in hourly stalls in this zone, $2024 dollars (note BAYDAG also had an expected cost field, should consider if/how to represent expected cost vs posted cost, same for daily and monthly costs below) |  
 | PRKCST_DAY | Average cost of parking for one day in daily stalls, $2024 dollars (note if parking is free in the zone, but with a time constraint (like 2 hours free), a dollar estimate representing the pressure to move one's vehicle can be approximated, based on the risk of fine and the amount of the fine.)  | 
