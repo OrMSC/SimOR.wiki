@@ -95,8 +95,7 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 | 12. EMP_AER | Arts, Entertainment, Recreation (AER) - NAICS 71 Arts, Entertainment, and Recreation |
 | 13. EMP_AFS | Accommodations and Food Services employment (ACC) - NAICS 72 Accommodation and Food Services |
 | EMP_TOTAL  | Total of all Employment | 
-| ENROLLGRADEKto5 | Grade School K-5 enrollment | 
-| ENROLLGRADE6to8 | Grade School 6-8 enrollment |
+| ENROLLGRADEKto8 | Grade School K-8 enrollment | 
 | ENROLLGRADE9to12 | Grade School 9-12 enrollment | 
 | ECT_DIST | Elementary school district - Used to constrain school location choice for K-5 students. Must have at least 1 MAZ with K-5 enrollment in each district. Numbers do not need to be sequential. | 
 | MID_DIST | Middle school district - Used to constrain school location choice for 6-8 students. Must have at least 1 MAZ with 6-8 enrollment in each district. Numbers do not need to be sequential.| 
