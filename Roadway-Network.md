@@ -31,13 +31,15 @@ The version file uses the following VISUM network objects:
 
 ### Time-of-Day Periods and Link Capacities
 
+Planned Values for the Metro Region
+
 | Time-of-Day    | Description    | Hourly Factor      | VISUM Network Object      |
 |----------------|----------------|--------------------|---------------------------|
-| EA             | 3:00-7:00      | 4                  | Network\TOD_FACTOR_EA     |
-| AM             | 7:00-8:30      | 1.5                | Network\TOD_FACTOR_AM     |
-| MD             | 8:30-16:30     | 8                  | Network\TOD_FACTOR_MD     |
-| PM             | 16:30-18:30    | 2                  | Network\TOD_FACTOR_PM     |
-| EV             | 18:30-27:00    | 8.5                | Network\TOD_FACTOR_EV     |
+| EA             | 0:00-4:59      | 5                  | Network\TOD_FACTOR_EA     |
+| AM             | 5:00-8:59      | 3                  | Network\TOD_FACTOR_AM     |
+| MD             | 9:00-14:59     | 8                  | Network\TOD_FACTOR_MD     |
+| PM             | 15:00-18:59    | 3                  | Network\TOD_FACTOR_PM     |
+| EV             | 19:00-23:59    | 5                  | Network\TOD_FACTOR_EV     |
 
 ### Node Attributes
 
