@@ -115,7 +115,7 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 The modeling region can choose how they want to store and manage these fields; whether in the maz file, or in a stand alone external input file (csv).  But, however they are managed by the user, prior to inputting to ActivitySim, these external fields must be combined with the maz table above.  Therefore the two likely options are that the modeling team keeps and maintains these fields in the maz input file, or a scripting process is built to merge the internal maz fields with the external maz fields.  The merging would involve adding the external station numbers/rows, where all internal fields get a value of zero for all external zones, and then all internal zones are set to a value of zero for all external fields (those below).
 |  Column Name    |    Description   |
 |-|-|
-| EXTERNAL | 1 if an external MAZ, else 0 |
+| EXTERNAL | If value NOT EQUAL to 0 , MAZ is an EXTERNAL station. Values > 0 represent DAILY COUNT OF PRIVATE VEHICLES at EXTERNAL station (both directions of travel). If value = -9999, MAZ is an EXTERNAL station without any count info. If value = 0, MAZ is not an EXTERNAL station.|
 | EXT_WORK_SIZE | Size term for work tours at external MAZ (total resident work tours from SWIM at the external station) |
 | EXT_NWRK_SIZE | Size term for non-work tours at external MAZ (total resident non-work tours from SWIM at the external station) |
 
