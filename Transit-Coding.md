@@ -26,8 +26,14 @@ The following sections describe each of the attributes that need to be defined b
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
-| istc | Identifying if the Stop Area is a Transit Center.  Can be left zero.  **Need further description.**  |
-| istm | Identifying if the Stop Area is a Transit Mall.  Can be left zero.  **Need further description.**  |
+| istc | Set as 1 if the Stop Area is a Transit Center.  All stops can be left zero in the case of smaller MPOs.  **Need further description.**  |
+| istm | Set as 1 if the Stop Area is a Transit Mall.  All stops can be left zero in the case of smaller MPOs.  **Need further description.**  |
+
+### Line Route Attributes
+
+| Field             | Description                                          |
+|-------------------|------------------------------------------------------|
+| Fill | Fill  |
 
 ## Transit Fields Calculated by Code, Not User Input 
 
