@@ -12,6 +12,22 @@ The version file uses the following VISUM network objects to define Transit Serv
 
 The following sections describe each of the attributes that need to be defined by the user for each Transit data Element.
 
+### Transit Modes
+
+| Field             | Description                                          |
+|-------------------|------------------------------------------------------|
+| a | Bus Rapid Transit  |
+| b | Bus  |
+| e | Streetcar  |
+| l | Light-rail |
+| r | Commuter Rail (WES) |
+
+### Stop Area Attributes
+
+| Field             | Description                                          |
+|-------------------|------------------------------------------------------|
+| istc | Identifying if the Stop Area is a Transit Center.  Can be left zero.  **Need further description.**  |
+| istm | Identifying if the Stop Area is a Transit Mall.  Can be left zero.  **Need further description.**  |
 
 ## Transit Fields Calculated Not Input 
 
@@ -28,6 +44,8 @@ The following are transit inputs that are calculated by a pre-processor from oth
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
-| Stop Service Type (4 binary inputs): <ul><li>sa_isbrt<li>sa_isscr</li><li>sa_islrt</li><li>sa_iscrr</li></ul> | Each of these variables are defined as: <ul><li>isbrt - Highest-order service = Bus Rapid Transit (BRT) (mode 'a') <li>isscr - Highest-order service = street car (mode 'e') </li><li>islrt - Highest-order service = light rail (mode 'l') </li><li>iscrr - Highest-order service = commercial rail (mode 'r') </li></ul> |
-
+| Stop Service Type (4 binary inputs): <ul><li>isbrt<li>isscr</li><li>islrt</li><li>iscrr</li></ul> | Each of these variables are defined as: <ul><li>isbrt - Highest-order service = Bus Rapid Transit (BRT) (mode 'a') <li>isscr - Highest-order service = street car (mode 'e') </li><li>islrt - Highest-order service = light rail (mode 'l') </li><li>iscrr - Highest-order service = commercial rail (mode 'r') </li></ul> |
+| sttyp | Stop type: <ul><li>ABC = large platform, transit center, enhanced shelter </li><li>D = Basic shelter. Identified by BRT nodes and any transit stop with an off-peak headway of 15 minutes or better.</li><li>E = All other stops   </li></ul> |
+| stcon | Stop type constant for transit stop: <ul><li>ABC = 0.1582 (peak) 0.1075 (off peak) </li><li>D = 0.1582 (peak) 0.0756 (off peak).</li><li>E = 0 (peak and off peak) </li></ul> |
+| wtpf | Wait time perception factor at stop: <ul><li>ABC = 0.88 (peak) 0.86 (off peak) </li><li>D = 0.93 (peak) 0.94 (off peak).</li><li>E = 1.0 (peak and off peak) </li></ul> |
 
