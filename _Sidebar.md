@@ -1,6 +1,7 @@
 ## Model Description
   * [Model Steps](Model-Steps)
   * [Roadway Network Coding](Roadway-Network)
+  * [Transit Service Coding](Transit-Coding)
   * [Non‐Motorized Network Coding](Non‐Motorized-Network-Coding)
   * [Population Synthesis](population-synthesis)
   * [Activity-based Model](activity-based-model)
