@@ -1,8 +1,7 @@
 
 ## Transit Data Elements Stored in Visum
 
-The primary input for a scenario is the VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, the transit network, and multimodal network attributes (and paths).  **Note that all dollar inputs are in $2025.** 
-The version file uses the following VISUM network objects:
+The version file uses the following VISUM network objects to define Transit Service:
 1. Nodes – network nodes  
 2. Stop Points – Physical transit stops, with no required attributes.  
 3. Stop Areas –  There can be multiple stop points per stop area in VISUM.  Stop Areas are the main Visum network object to hold stop attribution and detail.  
