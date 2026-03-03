@@ -37,7 +37,7 @@ The following are transit inputs that are calculated by a pre-processor from oth
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
-| brdco               | boarding penalty - **We should provide some description for how this is calculated and what the values represent** |
+| brdco               | boarding cost - Set to 231 seconds **We should provide some description for how this is calculated and what the value(s) represent** |
 
 
 ### Stop Area Attributes
