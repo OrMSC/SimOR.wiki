@@ -10,19 +10,24 @@ The version file uses the following VISUM network objects to define Transit Serv
 6. Line Routes – Transit routes within a named line (like the "Red Line" might have both an inbound and outbound route).
 7. Time Profiles – Transit line link run times and stop dwell times.  **update this description after tables below are spelled out**
 
-The following sections describe each of the attributes that need to be defined for each Transit data Element.
+The following sections describe each of the attributes that need to be defined by the user for each Transit data Element.
+
+
+### Transit Fields Calculated Not Input 
+
+The following are transit inputs that are calculated by a pre-processor from other inputs and not input by the user directly:
 
 ### Node Attributes
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
-| brdco               | boarding penalty - calculated internally - user doesn't input  **We should provide some description for how this is calculated and what the values represent** |
+| brdco               | boarding penalty - **We should provide some description for how this is calculated and what the values represent** |
 
 
 ### Stop Area Attributes
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
-| Stop Service Type (4 binary inputs): <ul><li>sa_isbrt<li>sa_isscr</li><li>sa_islrt</li><li>sa_iscrr</li></ul> | Each of these variables are defined as: <ul><li>isbrt - Highest-order service = Bus Rapid Transit (BRT) (mode 'a') <li>isscr - Highest-order service = street car (mode 'e') </li><li>islrt - Highest-order service = light rail (mode 'l') </li><li>iscrr - Highest-order service = commercial rail (mode 'r') </li></ul> These are calculated internally - user doesn't update these fields manually |
+| Stop Service Type (4 binary inputs): <ul><li>sa_isbrt<li>sa_isscr</li><li>sa_islrt</li><li>sa_iscrr</li></ul> | Each of these variables are defined as: <ul><li>isbrt - Highest-order service = Bus Rapid Transit (BRT) (mode 'a') <li>isscr - Highest-order service = street car (mode 'e') </li><li>islrt - Highest-order service = light rail (mode 'l') </li><li>iscrr - Highest-order service = commercial rail (mode 'r') </li></ul> |
 
 
