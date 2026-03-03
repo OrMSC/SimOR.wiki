@@ -23,6 +23,6 @@ The following sections describe each of the attributes that need to be defined f
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
-| Stop Service Type (4 binary inputs): <ul><li>sa_isbrt<li>sa_isscr</li><li>sa_islrt</li><li>sa_iscrr</li></ul> | Each of these variables are defined as: <ul><li>isbrt - stop serves BRT (mode 'a') <li>isscr - stop serves street car (mode 'e') </li><li>islrt - stop serves light rail (mode 'l') </li><li>iscrr - stop serves commercial rail (mode 'r') </li></ul> These are calculated internally - user doesn't update these fields manually |
+| Stop Service Type (4 binary inputs): <ul><li>sa_isbrt<li>sa_isscr</li><li>sa_islrt</li><li>sa_iscrr</li></ul> | Each of these variables are defined as: <ul><li>isbrt - Highest-order service = Bus Rapid Transit (BRT) (mode 'a') <li>isscr - Highest-order service = street car (mode 'e') </li><li>islrt - Highest-order service = light rail (mode 'l') </li><li>iscrr - Highest-order service = commercial rail (mode 'r') </li></ul> These are calculated internally - user doesn't update these fields manually |
 
 
