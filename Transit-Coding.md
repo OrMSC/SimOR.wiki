@@ -29,7 +29,7 @@ The following sections describe each of the attributes that need to be defined b
 | istc | Identifying if the Stop Area is a Transit Center.  Can be left zero.  **Need further description.**  |
 | istm | Identifying if the Stop Area is a Transit Mall.  Can be left zero.  **Need further description.**  |
 
-## Transit Fields Calculated Not Input 
+## Transit Fields Calculated by Code, Not User Input 
 
 The following are transit inputs that are calculated by a pre-processor from other inputs and not input by the user directly:
 
