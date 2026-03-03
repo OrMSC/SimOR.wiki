@@ -23,7 +23,6 @@ The following sections describe each of the attributes that need to be defined f
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
-| Stop Service Type (4 binary inputs): <ul><li>sa_isbrt<li>sa_isscr</li><li>sa_islrt</li><li>sa_iscrr</li><li>**Note, ideally we make this a single variable that has 4 potential values for the user to set**</li></ul> | boarding penalty - calculated internally - user doesn't input  **We should provide some description for how this is calculated and what the values represent** |
+| Stop Service Type (4 binary inputs): <ul><li>sa_isbrt<li>sa_isscr</li><li>sa_islrt</li><li>sa_iscrr</li></ul> | Each of these variables are defined as: <ul><li>isbrt - stop serves BRT (mode 'a') <li>isscr - stop serves street car (mode 'e') </li><li>islrt - stop serves light rail (mode 'l') </li><li>iscrr - stop serves commercial rail (mode 'r') </li></ul> These are calculated internally - user doesn't update these fields manually |
 
 
-<ul><li>1 = Employed Full-Time</li><li>2 = Employed Part-Time</li><li>3 = Unemployed or Not in Labor Force</li><li>
