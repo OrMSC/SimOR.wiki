@@ -43,7 +43,7 @@ Headways are coded in seconds
 | EV5 | Headway for the EV (evening) time period **code should remove 5 to make it universal to model implementation**  |
 
 ### Link Attributes
-Time in **what units**.  All of these are saved from a warm start assignment.
+Time in seconds.  All of these are saved from a warm start assignment.
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
