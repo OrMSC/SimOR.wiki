@@ -3,6 +3,7 @@
 
 The version file uses the following VISUM network objects to define Transit Service:
 1. Nodes – network nodes  
+2. Links - in the case of Transit, links hold auto travel time information by time of day.
 2. Stop Points – Physical transit stops, with no required attributes.  
 3. Stop Areas –  There can be multiple stop points per stop area in VISUM.  Stop Areas are the main Visum network object to hold stop attribution and detail.  
 4. Stops – Groups of stop areas.  There can be multiple stop areas per stop in VISUM  (stops and stop points allow for improved representation of the transit options available to users, but the model largely focuses on Stop Areas and therefore most coding energy should be put into properly representing stop areas and possibly any stop point detail that exists within a larger stop areas).
