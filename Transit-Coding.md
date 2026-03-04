@@ -23,7 +23,7 @@ The following sections describe each of the attributes that need to be defined b
 | r | Commuter Rail (WES) |
 
 ### Stop Area Attributes
-Identifying any stop as either a Transit Center or Mall (istc or tm) will establish the stop as higher quality (and ABC = large platform, transit center, enhanced shelter) which is seen as a better option by travelers in the model (different constants - see Stop Area Attributes under the calculated fields below).
+Identifying any stop as either a Transit Center or Mall (istc or tm) will establish the stop as higher quality (and ABC = large platform, transit center, enhanced shelter) which is seen as a better option by travelers in the model (different constants - see Stop Area Attributes under the calculated fields below).  For Smaller MPOs without these types of major transit hubs, these can be left as zero.
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
@@ -40,6 +40,17 @@ Headways are coded in seconds
 | MD6 | Headway for the MD (midday off-peak) time period **code should remove 6 to make it universal to model implementation**  |
 | PM4 | Headway for the PM (PM peak) time period **code should remove 4 to make it universal to model implementation**  |
 | EV5 | Headway for the EV (evening) time period **code should remove 5 to make it universal to model implementation**  |
+
+### Link Attributes
+Time in **what units**.  All of these are saved from a warm start assignment.
+
+| Field             | Description                                          |
+|-------------------|------------------------------------------------------|
+| EA_TTC | Link Travel time for the EA (early AM) time period  |
+| AM_TTC | Link Travel time for the AM (AM peak) time period  |
+| MD_TTC | Link Travel time for the MD (midday offpeak) time period  |
+| PM_TTC | Link Travel time for the PM (PM peak) time period  |
+| EV_TTC | Link Travel time for the EV (evening) time period  |
 
 ### Line Route Item Attributes 
 Currently all of these can be left as zero if the user doesn't want to establish these.
