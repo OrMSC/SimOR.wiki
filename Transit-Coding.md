@@ -78,3 +78,12 @@ The following are transit inputs that are calculated by a pre-processor from oth
 |-------------------|------------------------------------------------------|
 | op_bushr | Hourly buses per stop in off-peak network (60/off-peak headway) |
 
+
+### Time Profile Attributes
+
+| Field             | Description                                          |
+|-------------------|------------------------------------------------------|
+| ivpf | Establishing the in-vehicle perception factor, 0.95 for BRT routes, else 1.0 |
+| DWELL_TIME | The code processes the DWELL_TIME variable from a mix of transit mode type, pre length, and whether the user has coded values for EMME_DWT |
+| RUN_TIME | The code processes the RUN_TIME variable from a mix of EMME_TTFINDEX, EMME_DATA1, and the auto travel times along the network provided from a warm start run, which is then combined with DWELL_TIME above (DWELL_TIME is added to RUN_TIME) |
+
