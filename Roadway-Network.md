@@ -67,11 +67,13 @@ Planned Values for the Metro Region
 | ToNodeNo          | To node |
 | TypeNo            | Link type.  VISUM uses TypeNo to index into the VDF lookup grid in the procedures settings.  During the VDF data prep step, the TypeNo is set equal to the PlanNo (facility type) since there is a separate VDF configuration by facility type.  Therefore, this field is updated by the ABM process and should not be set by the user. Each VDF configuration makes use of the one [VDF](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition) DLL developed for this ABM.   |
 | TSysSet           | Allowed transport systems (i.e. modes, transit systems descriptions are found [here](transit-network-coding#transit-transportation-systems)):    |
-|                   | SOV         = Single-occupant non-toll vehicle |                                                                                                                                                                                                         
-|                   | HOV        = High-occupant 2 person non-toll vehicle |              
-|                   | Truck       = All Trucks **(might split this into Medium/Heavy if needed by Metro)** |                                                                                                                                                                                                                                                                                                                                                                                
-|                   | Bike*        = Bike mode allowed |
-|                   | Walk*        = Walk mode allowed  |                                                                                                                                                                                                   
+|                   | s         = Single-occupant non-toll vehicle |                                                                                                                                                                                                         
+|                   | sr2       = High-occupant 2 person non-toll vehicle | 
+|                   | sr3       = High-occupant 3+ person non-toll vehicle |                
+|                   | mt        = Medium Trucks  |
+|                   | ht        = Heavy Trucks  |                                                                                                                                                                                                                                                                                                                                                                                 
+|                   | k         = Bike*  |
+|                   | wlk*      = Walk* |                                                                                                                                                                                                   
 |                   | *It should be noted that TSysySet is used to create bike and pedestrian networks. Bike and walking is only allowed where TSysSet is coded for those modes.  See the [Non-Motorized](Non‐Motorized-Network-Coding) page for additional information. |
 | Length            | Link length in miles  |
 | V0PrT             | Free flow speed |
