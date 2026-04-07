@@ -136,8 +136,8 @@ Planned Values for the Metro Region
 | Length            | Link length in miles  |
 | V0PrT             | Free flow speed |
 | CapPrT  | Visum's internal capacity field (across all lanes). There are a number of fairly complex internal steps and aspects that go into the ABM's VDF.  Therefore Capacity is not a simple user input like in most static assignment models; instead capacity is derived from a number of inputs. This resulting capacity is stored in CapPrT, which allows for the internally calculated VolCapRatio fields in Visum to be populated properly.  Therefore, capacity cannot be coded by the user as it is calculated and updated during the model run.  |
-| HOURLY_ROADWAY_CAP   | 1-hour roadway capacity (Metro) |
-| Toll_PrTSys(DSEG) | Toll for each demand segment in $2025 dollars. See extra [Note](Roadway-Network#toll-coding-context) on how to code Tolls below. |
+| HOURLY_ROADWAY_CAP (Metro)   | 1-hour roadway capacity |
+| Toll_PrTSys(DSEG) | Toll for each demand segment in $2025 dollars |
 | NumLanes          | Number of lanes. |
 | AUX_LANES         | Number of auxiliary lanes on freeways. Auxiliary lanes are used in the link capacity calculation. |
 | MEDIAN            | Type of median, to be coded by user. Median is used in the link capacity calculation. |
