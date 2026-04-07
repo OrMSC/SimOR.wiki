@@ -40,6 +40,10 @@ Planned Values for the Metro Region
 | PM             | 15:00-18:59    | 3                  | Network\TOD_FACTOR_PM     |
 | EV             | 19:00-23:59    | 5                  | Network\TOD_FACTOR_EV     |
 
+
+
+## 
+
 ### Network Level Attributes
 
 | Field             | Description |
@@ -85,7 +89,11 @@ Planned Values for the Metro Region
 |                   | *It should be noted that TSysySet is used to create bike and pedestrian networks. Bike and walking is only allowed where TSysSet is coded for those modes.  See the [Non-Motorized](Non‐Motorized-Network-Coding) page for additional information. |
 | Length            | Link length in miles  |
 | V0PrT             | Free flow speed |
-| CapPrT     | **Currently the SOABM Description.** Link Sectional Capacity (across all lanes). There are a number of fairly complex internal steps and aspects that go into the ABM's VDF.  Therefore Capacity is not a simple user input like in most static assignment models; instead capacity is derived from a number of inputs.  To help the user assess bottlenecks the minimum capacity (the minimum value where both mid-link and intersection approach capacities are considered) is stored for the given assignment period as one of the final model steps.  This results in the user having access to an informative capacity value and resulting volume to capacity ratio in the final Visum version files.  This resulting capacity is stored in CapPrT, which allows for the internally calculated VolCapRatio fields in Visum to be populated properly.  Therefore, capacity cannot be coded by the user as it is calculated and updated during the model run.  |
+| Capacity Input Fields  | There are a number of fairly complex internal steps and aspects that go into the ABM's VDF.  Therefore Capacity is not a simple user input like in most static assignment models; instead capacity is derived from a number of inputs. This resulting capacity is stored in CapPrT, which allows for the internally calculated VolCapRatio fields in Visum to be populated properly.  Therefore, capacity cannot be coded by the user as it is calculated and updated during the model run.  |
+|           | CapPrT = Visum's Link Capacity field (across all lanes) |
+|           | FWY_CAP_1HR = 1-hour freeway capacity |
+|           | APP_CAP_1HR = 1-hour approach link capacity  |
+|           | MB_CAP_1HR = 1-hour midblock capacity  |
 | PlanNo (Legacy)   | Facility type (Legacy) |
 |                   | 1=Interstate |
 |                   | 3=Principal Arterial |
@@ -137,11 +145,7 @@ Planned Values for the Metro Region
 |                   | 3 = Two-way left turn lane (TWLTL) |
 |                   | Note that all roadways with a physically coded median (i.e separate nodes and one-way vehicle links for each direction) are coded as MEDIAN = 0.       |
 | PROGRESSION_FACTOR | Set between a value of 0.5 and 1.2, default is 1.  A value of 0.5 indicates a corridor where the signals are so well coordinated that the Uncongested Signal Delay (the delay imposed by the fact that there is an at grade crossing) is cut in half. 1 represents the average condition - isolated signals with no coordination.  1.2 would be a corridor so badly timed that the signals were adding 20% more delay to the system beyond the baseline condition of an isolated signal.    |
-|  MID_LINK_CAP_ADJ |  This value is a setting to allow the user to add local knowledge and judgement to the network.  The default value is 0.  A value of zero means no adjustment and the capacity is calculated using the input vdf_lookup_table.csv.  A value greater than zero for specific links is subtracted from the value assigned by the lookup table.  The capacity adjustment should never be over 500 for a given link.  |
-| [TOD]_Speed       | **I think this is fully removed for SimOR - I don't think we keep this.**  Base year observed speeds by time-of-day, used for initial skimming. If set to 0, the speed will be calculated by VISUM scripts based on the linkSpeeds.csv input table.  Users should consider setting to zero in all future year scenarios. |
 | Lanes_[TOD]       | Lanes by time-of-day, which is set equal to NUMLANES by the time-of-day TAZ skimming and assignment procedures.  This attribute does not need to be edited by the user.  The code does not currently allow for the number of lanes to change throughout the day, but these fields were kept so that the functionality of having a different number of lanes by period could be quickly added back in. **A question for the OMSC - do we want this kept in for scenarios like shoulder running in the peak?** |
-| FFSPEED           | **I think this is fully removed for SimOR - I don't think we keep this.** Used to store and get V0PrT since V0PrT is overwritten by the initial TomTom speed skimming procedures. Cannot be coded by the user as it is updated during the model run.     |
-| Speed[Day]        | **I think this is fully removed for SimOR - I don't think we keep this.** TomTom historic speed data. Does not need to be coded by user. Documentation field.   |
 | AddVal1,2,3       | Used for internal calculations. Does not need to be coded by user. Users should be aware that these fields are dynamically updated so any data saved in these fields will be lost.  |    
 | AUTO_COST       | An internal calculation field for TAZ assignment in the ABM to hold distance and toll time penalties for the auto mode. Does not need to be coded by user.  | 
 | TRUCK_COST       | An internal calculation field for TAZ assignment in the ABM to hold distance and toll time penalties for the truck mode. Does not need to be coded by user.  |      
