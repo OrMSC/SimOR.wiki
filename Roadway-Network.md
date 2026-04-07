@@ -46,7 +46,7 @@ The following attributes must be defined by the user when adding/editing network
 
 ### Network Level Attributes
 
-These attributes are given default values in the Network Attributes table, so they can be left alone and will never be updated by model code.
+These network attributes are given default values in the Network Attributes table, so they can be left alone and will never be updated by model code.
 
 | Field             | Description |
 |-------------------|----------------------------------------------------------------------------------|
@@ -56,6 +56,8 @@ These attributes are given default values in the Network Attributes table, so th
 
 
 ### Link Attributes
+
+These attributes must be considered when adding/editing links.
 
 | Field             | Description |
 |-------------------|----------------------------------------------------------------------------------|
@@ -101,13 +103,12 @@ These attributes are given default values in the Network Attributes table, so th
 |                   | 69= Rural street|
 |                   | 71= Driveway |
 |                   | 99= No Cars |
+| [TOD]_[Mode]_TOLL| Toll by period and mode, can be left at zero|
 | FWY_CAP_1HR (Metro) | 1-hour freeway capacity (required on freeway links) |
 | APP_CAP_1HR (Metro) | 1-hour approach link capacity (required on TypeNO = 51 links) |
 | MB_CAP_1HR (Metro) | 1-hour midblock capacity (required on non-freeway, non-TypeNO = 51 links) |
+| [TOD]_METER (Metro) | Period ramp meter link capacity, can be left at zero |
 | HOURLY_ROADWAY_CAP (SKATS)  | 1-hour roadway capacity |
-| [TOD]_METER | Period ramp meter link capacity (Metro) |
-| [TOD]_[Mode]_TOLL| Toll by period and mode |
-
 
 
 ## Automatically Set Attributes
