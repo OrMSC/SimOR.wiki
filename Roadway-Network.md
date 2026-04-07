@@ -6,7 +6,7 @@ Editing networks requires an understanding of the model inputs. Model users shou
 
 Typically network editing involves adding, deleting, or modifying nodes and links. Whenever one adds, deletes, or modifies links, there is a need to make sure that all of the required values in the [Link Attributes](Roadway-Network#link-attributes) table are populated.
 
-Unlike a traditional trip-based model, which has one zone system, the ABM has three zone systems. Since VISUM’s network data model only supports one zone system for skimming and assignment, the VISUM Zones need to be changed on-the-fly from TAZs to MAZs. This means that each version file created during the model run may have a different set of zones and connectors depending on the purpose. Thus, it is important to always start with the input master version file when making editing since it contains all three zone systems. **The VISUM Zones are TAZs and the VISUM MainZones are MAZs**.
+Unlike a traditional trip-based model, which has one zone system, the ABM has three zone systems. Since VISUM’s network data model only supports one zone system for skimming and assignment, the VISUM Zones need to be changed on-the-fly from TAZs to MAZs. This means that each version file created during the model run may have a different set of zones and connectors depending on the purpose. Thus, it is important to always start with the input master version file when making editing since it contains all three zone systems. **The VISUM Zones are TAZs and the VISUM PedestrianZones POI are MAZs**.
 
 The ABM model network is based off an all-streets (all-paths) network that includes local and in some locations even private roads. Therefore, given the overall scale of the model network, all manual network coding is only performed for roadways and intersections containing at least a collector classification street or greater (arterial, ramp, interstate).
 
@@ -15,19 +15,18 @@ The ABM model network is based off an all-streets (all-paths) network that inclu
 The primary input for a scenario is the VISUM master version file.  This file contains the multiple zone systems, all zonal attributes, the highway network, the transit network, and multimodal network attributes (and paths).  **Note that all dollar inputs are in $2025.** 
 The version file uses the following VISUM network objects:
 1. Nodes – network nodes, with the attributes required in [Node Attributes](roadway-network#node-attributes).
-2. Main Nodes - network nodes representing intersections at arterials coded as one-way streets (or more complex intersections). See **Auto Network Coding** (link coming) for details.
-3. Links – network links, with the attributes required in [Link Attributes](roadway-network#link-attributes).
-4. Turns – network turns, with no required attributes except for setting TSysSet=empty for prohibited turns.
-5. Zones – TAZS, with the attributes required in **TAZ (ZONE) Attributes** (Currently no attributes are required at the TAZ level).  TAZs in ABM are only used for auto/Transit skims and assignment and therefore do not contain land use data.  External TAZs are numbered 1-99 and internal TAZs are 100+.  Note that MAZ's are smaller than TAZs, but are stored in Main Zones instead of zones because MAZs don't require connectors, and TAZs do.
-6. Connectors – TAZ connectors, with TSySet and t0 (initial travel time) set.  Only TAZ (auto/transit) connectors are coded in the input file.  The VISUM Python procedures code the MAZ connectors.  **Make sure to code nodes along walk and bike paths so MAZ connectors can be built.**
-7. Main Zones – MAZs, with the attributes required to run the ABM are stored in **Mainzone (MAZ) Attributes** (still working on finalizing MAZ list).  The ABM generates all trips to and from MAZs, which requires all land use data to be coded at the MAZ level as well, additional information can be found on the [Editing Land Use](https://github.com/RSGInc/SOABM/wiki/Editing-Land-Use-Data) page. There are no external MAZs.  
-8. Stop Points – Physical transit stops, with no required attributes.  **(note all transit pieces need to be reviewed and commented on by Metro).**
-9. Stop Areas – TAPs, with the attribute required in **TAP (STOPAREA) Attributes** (to be defined).  The Stop area ID is used as the TAP ID in OR-RAMP.  There can be multiple stop points per stop area in VISUM, but this is currently not the case since the network was imported from Google transit.  
-10. Stops – Groups of stop areas.  There can be multiple stop areas per stop in VISUM, but this is currently not the case since the network was imported from Google transit.
-11. Lines – Transit lines, with no required attributes.  The line name is currently set to the Google transit operator and route number.  The available Transport Systems for transit lines are Bus, Commuter Rail, Express Bus, and Light Rail.
-12. Line Routes – Transit lines, with a headway attribute for each time period **Lineroute Attributes** (to be defined).  The headway needs to be coded in seconds.  If the line is not available in a time period, then set the headway to a very large number such as 99999.  Line routes code the sequence of links and stop points for each line.  The lines are currently coded as round trip line routes due to the Google transit import.  Line routes can be coded by direction if desired. See **Transit Network Coding** (needs to be defined) for more details on transit network coding.
-13. Time Profiles – Transit line link run times and stop dwell times.  The transit line run and dwell times are updated after highway assignment using the VISUM procedure – Set Run and Dwell Times.  Even though Google transit schedules were loaded into the version file in order to calculate headways, they are not used in the model.
-14. Network –  Each version file has a master Network object that all network objects inherit from.  The ABM network has a link capacity time-of-day factor for calculating time period specific link capacities from the input link attribute one-hour capacity.  
+2. Links – network links, with the attributes required in [Link Attributes](roadway-network#link-attributes).
+3. Turns – network turns, with no required attributes except for setting TSysSet=empty for prohibited turns.
+4. Zones – TAZS, with the attributes required in **TAZ (ZONE) Attributes** (Currently no attributes are required at the TAZ level).  TAZs in ABM are only used for auto/Transit skims and assignment and therefore do not contain land use data.  External TAZs are numbered 1-99 and internal TAZs are 100+.  Note that MAZ's are smaller than TAZs, but are stored in Main Zones instead of zones because MAZs don't require connectors, and TAZs do.
+5. Connectors – TAZ connectors, with TSySet and t0 (initial travel time) set.  Only TAZ (auto/transit) connectors are coded in the input file.  The VISUM Python procedures code the MAZ connectors.  **Make sure to code nodes along walk and bike paths so MAZ connectors can be built.**
+6. PedestrianZones POI Object – MAZs, with the attributes required to run the ABM are stored in **POI Attributes** (still working on finalizing MAZ list).  The ABM generates all trips to and from MAZs, which requires all land use data to be coded at the MAZ level as well, additional information can be found on the [Editing Land Use](https://github.com/RSGInc/SOABM/wiki/Editing-Land-Use-Data) page.
+7. Stop Points – Physical transit stops, with no required attributes.  **(note all transit pieces need to be reviewed and commented on by Metro).**
+8. Stop Areas – TAPs, with the attribute required in **TAP (STOPAREA) Attributes** (to be defined).  The Stop area ID is used as the TAP ID in OR-RAMP.  There can be multiple stop points per stop area in VISUM, but this is currently not the case since the network was imported from Google transit.  
+9. Stops – Groups of stop areas.  There can be multiple stop areas per stop in VISUM, but this is currently not the case since the network was imported from Google transit.
+10. Lines – Transit lines, with no required attributes.  The line name is currently set to the Google transit operator and route number.  The available Transport Systems for transit lines are Bus, Streetcar, Commuter Rail, Express Bus, and Light Rail.
+11. Line Routes – Transit lines, with a headway attribute for each time period **Lineroute Attributes** (to be defined).  The headway needs to be coded in seconds.  If the line is not available in a time period, then set the headway to 0.  Line routes code the sequence of links and stop points for each line. See **Transit Network Coding** (needs to be defined) for more details on transit network coding.
+12. Time Profiles – Transit line link run times and stop dwell times.  The transit line run and dwell times are updated after highway assignment using the VISUM procedure – Set Run and Dwell Times.  Even though Google transit schedules were loaded into the version file in order to calculate headways, they are not used in the model.
+13. Network –  Each version file has a master Network object that all network objects inherit from.  The ABM network has a link capacity time-of-day factor for calculating time period specific link capacities from the input link attribute one-hour capacity.  
 
 ### Time-of-Day Periods and Link Capacities
 
@@ -40,6 +39,15 @@ Planned Values for the Metro Region
 | MD             | 9:00-14:59     | 8                  | Network\TOD_FACTOR_MD     |
 | PM             | 15:00-18:59    | 3                  | Network\TOD_FACTOR_PM     |
 | EV             | 19:00-23:59    | 5                  | Network\TOD_FACTOR_EV     |
+
+### Network Level Attributes
+
+| Field             | Description |
+|-------------------|----------------------------------------------------------------------------------|
+| Walk_Speed                |  Defines the walk speed for wlk and w transport systems over network connectors - Used in transit skimming |
+| Connector_Vehicle_Speed        | Defines the vehicle speed over network connectors - Used in transit skimming  |
+| Intrazonal_Vehicle_Speed          | Defines the vehicle speed for intrazonal trips - Used to set INTRTIME on the zones and then used for matrix diagonals |
+
 
 ### Node Attributes
 
@@ -73,12 +81,12 @@ Planned Values for the Metro Region
 |                   | mt        = Medium Trucks  |
 |                   | ht        = Heavy Trucks  |                                                                                                                                                                                                                                                                                                                                                                                 
 |                   | k         = Bike*  |
-|                   | wlk*      = Walk* |                                                                                                                                                                                                   
+|                   | wlk       = Walk* |                                                                                                                                                                                                   
 |                   | *It should be noted that TSysySet is used to create bike and pedestrian networks. Bike and walking is only allowed where TSysSet is coded for those modes.  See the [Non-Motorized](Non‐Motorized-Network-Coding) page for additional information. |
 | Length            | Link length in miles  |
 | V0PrT             | Free flow speed |
 | CapPrT     | **Currently the SOABM Description.** Link Sectional Capacity (across all lanes). There are a number of fairly complex internal steps and aspects that go into the ABM's VDF.  Therefore Capacity is not a simple user input like in most static assignment models; instead capacity is derived from a number of inputs.  To help the user assess bottlenecks the minimum capacity (the minimum value where both mid-link and intersection approach capacities are considered) is stored for the given assignment period as one of the final model steps.  This results in the user having access to an informative capacity value and resulting volume to capacity ratio in the final Visum version files.  This resulting capacity is stored in CapPrT, which allows for the internally calculated VolCapRatio fields in Visum to be populated properly.  Therefore, capacity cannot be coded by the user as it is calculated and updated during the model run.  |
-| PlanNo            | Facility type |
+| PlanNo (Legacy)   | Facility type (Legacy) |
 |                   | 1=Interstate |
 |                   | 3=Principal Arterial |
 |                   | 4=Minor Arterial |
@@ -86,6 +94,39 @@ Planned Values for the Metro Region
 |                   | 6=Minor Collector |
 |                   | 7=Local Road   |
 |                   | 30=Ramp  |
+| TypeNo (Metro)    | Facility type (Metro) |
+|                   | 1=Transit |
+|                   | 2=Walk to transit (asserted length) |
+|                   | 3=Walk to transit (actual length) |
+|                   | 10=Freeway |
+|                   | 19=Freeway HOV Lane |
+|                   | 20=Highway   |
+|                   | 30=Arterial  |
+|                   | 40=Intersection expansion link |
+|                   | 51=Intersection approach (uses Metro's custom Volume-Delay Function) |
+|                   | 61=CBD Grid |
+|                   | 70=Off-Ramp |
+|                   | 71=Metered Ramp |
+|                   | 79=On-Ramp   |
+| TypeNo (SKATS)    | Facility type (SKATS) |
+|                   | 11=Ramps |
+|                   | 12= ramps (directional) |
+|                   | 20= Principal (Interstate) |
+|                   | 21= Principal (State Highway) |
+|                   | 22= Principal (Parkway) |
+|                   | 31= Major Arterial (Parkway) |
+|                   | 32= Major Arterial |
+|                   | 33= Rural Arterial|
+|                   | 41= Minor Arterial |
+|                   | 51= Collector - Urban |
+|                   | 52= Collector - Rural Major |
+|                   | 53= Collector - Rural Minor |
+|                   | 61= Local - Urban |
+|                   | 62= Local - Rural|
+|                   | 68= Urban street |
+|                   | 69= Rural street|
+|                   | 71= Driveway |
+|                   | 99= No Cars |
 | Toll_PrTSys(DSEG) | Toll for each demand segment in $2025 dollars. See extra [Note](Roadway-Network#toll-coding-context) on how to code Tolls below. |
 | NumLanes          | Number of lanes. |
 | AUX_LANES         | Number of auxiliary lanes on freeways. Auxiliary lanes are used in the link capacity calculation. |
