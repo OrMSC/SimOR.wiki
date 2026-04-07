@@ -23,16 +23,17 @@ The following sections describe each of the attributes that need to be defined b
 | l | Light-rail |
 | r | Commuter Rail (WES) |
 
-### Stop Area Attributes
-Identifying any stop as either a Transit Center or Mall (istc or tm) will establish the stop as higher quality (and ABC = large platform, transit center, enhanced shelter) which is seen as a better option by travelers in the model (different constants - see Stop Area Attributes under the calculated fields below).  For Smaller MPOs without these types of major transit hubs, these can be left as zero.
+### Transit Access Modes
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
-| istc | Set as 1 if the Stop Area is a Transit Center.  All stops can be left zero in the case of smaller MPOs.  |
-| istm | Set as 1 if the Stop Area is a Transit Mall.  All stops can be left zero in the case of smaller MPOs.   |
+| w | walk to transit  |
+| i | kiss-and-ride transit  |
+
+## Mandatory User Defined Attributes
 
 ### Line Route Attributes
-Headways are coded in seconds
+Headways are coded in seconds. Headways MUST be set by the user
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
@@ -41,6 +42,25 @@ Headways are coded in seconds
 | MD6 | Headway for the MD (midday off-peak) time period **code should remove 6 to make it universal to model implementation**  |
 | PM4 | Headway for the PM (PM peak) time period **code should remove 4 to make it universal to model implementation**  |
 | EV5 | Headway for the EV (evening) time period **code should remove 5 to make it universal to model implementation**  |
+
+### Stop Area Attributes
+Identifying any stop as either a Transit Center or Mall (istc or tm) will establish the stop as higher quality (and ABC = large platform, transit center, enhanced shelter) which is seen as a better option by travelers in the model (different constants - see Stop Area Attributes under the calculated fields below).  For Smaller MPOs without these types of major transit hubs, these can be left as zero.
+
+| Field             | Description                                          |
+|-------------------|------------------------------------------------------|
+| istc | Set as 1 if the Stop Area is a Transit Center.  All stops can be left zero in the case of smaller MPOs.  |
+| istm | Set as 1 if the Stop Area is a Transit Mall.  All stops can be left zero in the case of smaller MPOs.   |
+
+### Line Route Item Attributes 
+Currently all of these can be left as zero if the user doesn't want to establish these.
+
+| Field             | Description                                          |
+|-------------------|------------------------------------------------------|
+| EMME_DWT | dwell time, per mile for local bus and per stop for other transit types.  **Should ensure that this input is desired in the final configuration, and if so, should remove EMME from the input name.  It seems that this type of information could just be stored in Visum's dwell time attribute.** In the current configuration, this can be left at zero and default values will be used. |
+| EMME_TTFIndex | transit function code from Emme conversion for Metro's implementation.  **Should ensure that this input is desired in the final configuration, and if so, should remove EMME from the input name.** In the current configuration, this can be left at zero and default values will be used. |
+| EMME_DATA1 | Represents travel speed for transit vehicles. In Metro they are just set to 0.  Zero results in the default speed of 30mph being used. Note that most legs in the transit network use auto time * a transit factor, so this field is not used at all in those cases. **Should ensure that this input is desired in the final configuration, and if so, a better name should be developed.** In the current configuration, this can be left at zero and default values will be used. |
+
+## Automatically Set Attributes
 
 ### Link Attributes
 Time in seconds.  All of these are saved from a warm start assignment.
@@ -53,15 +73,6 @@ Time in seconds.  All of these are saved from a warm start assignment.
 | PM_TTC | Link Travel time for the PM (PM peak) time period  |
 | EV_TTC | Link Travel time for the EV (evening) time period  |
 
-### Line Route Item Attributes 
-Currently all of these can be left as zero if the user doesn't want to establish these.
-
-| Field             | Description                                          |
-|-------------------|------------------------------------------------------|
-| EMME_DWT | dwell time, per mile for local bus and per stop for other transit types.  **Should ensure that this input is desired in the final configuration, and if so, should remove EMME from the input name.  It seems that this type of information could just be stored in Visum's dwell time attribute.** In the current configuration, this can be left at zero and default values will be used. |
-| EMME_TTFIndex | transit function code from Emme conversion for Metro's implementation.  **Should ensure that this input is desired in the final configuration, and if so, should remove EMME from the input name.** In the current configuration, this can be left at zero and default values will be used. |
-| EMME_DATA1 | Represents travel speed for transit vehicles. In Metro they are just set to 0.  Zero results in the default speed of 30mph being used. Note that most legs in the transit network use auto time * a transit factor, so this field is not used at all in those cases. **Should ensure that this input is desired in the final configuration, and if so, a better name should be developed.** In the current configuration, this can be left at zero and default values will be used. |
-
 
 ## Transit Fields Calculated by Code, Not User Input 
 
@@ -71,7 +82,7 @@ The following are transit inputs that are calculated by a pre-processor from oth
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
-| brdco               | boarding cost - Set to 231 seconds **We should provide some description for how this is calculated and what the value(s) represent** |
+| brdco               | boarding cost - Boarding penalty for transit based on the highest order transit available at the stop at that node - Used in transit skimming |
 
 
 ### Stop Area Attributes
@@ -95,7 +106,14 @@ The following are transit inputs that are calculated by a pre-processor from oth
 
 | Field             | Description                                          |
 |-------------------|------------------------------------------------------|
-| ivpf | Establishing the in-vehicle perception factor, 0.95 for BRT routes, else 1.0 |
+| HEADWAY(AP) | Working headway field - NOT USER DEFINED but this is the field Visum recognizes as headway for transit skimming |
+| Headway_Halved | Period headway divided by 2 - Used for "Optimal strategies" headway-based transit skimming, which incorrectly calculates wait time as the headway value, so we divide it in half preemptively |
+| ivpf | Establishing the in-vehicle perception factor, 0.95 for BRT routes, 0.88 or 0.86 for LRT/Commuter rail for peak and off-peak respectively, else 1.0 |
+
+### Time Profile Items Attributes
+
+| Field             | Description                                          |
+|-------------------|------------------------------------------------------|
 | DWELL_TIME | The code processes the DWELL_TIME variable from a mix of transit mode type, pre length, and whether the user has coded values for EMME_DWT |
 | RUN_TIME | The code processes the RUN_TIME variable from a mix of EMME_TTFINDEX, EMME_DATA1, and the auto travel times along the network provided from a warm start run, which is then combined with DWELL_TIME above (DWELL_TIME is added to RUN_TIME) |
 
