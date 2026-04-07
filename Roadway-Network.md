@@ -46,8 +46,48 @@ Planned Values for the Metro Region
 
 | Field             | Description |
 |-------------------|----------------------------------------------------------------------------------|
-| TSysSet | Allowed transport systems  |
-| TypeNO  | Link Type  |
+| TSysSet           | Allowed transport systems (i.e. modes, transit systems descriptions are found [here](transit-network-coding#transit-transportation-systems)):    |
+|                   | s         = Single-occupant non-toll vehicle |                                                                                                                                                                                                         
+|                   | sr2       = High-occupant 2 person non-toll vehicle | 
+|                   | sr3       = High-occupant 3+ person non-toll vehicle |                
+|                   | mt        = Medium Trucks  |
+|                   | ht        = Heavy Trucks  |                                                                                                                                                                                                                                                                                                                                                                                 
+|                   | k         = Bike*  |
+|                   | wlk       = Walk* |                                                                                                                                                                                                   
+|                   | *It should be noted that TSysySet is used to create bike and pedestrian networks. Bike and walking is only allowed where TSysSet is coded for those modes.  See the [Non-Motorized](Non‐Motorized-Network-Coding) page for additional information. |
+| TypeNo (Metro)    | Facility type (Metro) |
+|                   | 1=Transit |
+|                   | 2=Walk to transit (asserted length) |
+|                   | 3=Walk to transit (actual length) |
+|                   | 10=Freeway |
+|                   | 19=Freeway HOV Lane |
+|                   | 20=Highway   |
+|                   | 30=Arterial  |
+|                   | 40=Intersection expansion link |
+|                   | 51=Intersection approach (uses Metro's custom Volume-Delay Function) |
+|                   | 61=CBD Grid |
+|                   | 70=Off-Ramp |
+|                   | 71=Metered Ramp |
+|                   | 79=On-Ramp   |
+| TypeNo (SKATS)    | Facility type (SKATS) |
+|                   | 11=Ramps |
+|                   | 12= ramps (directional) |
+|                   | 20= Principal (Interstate) |
+|                   | 21= Principal (State Highway) |
+|                   | 22= Principal (Parkway) |
+|                   | 31= Major Arterial (Parkway) |
+|                   | 32= Major Arterial |
+|                   | 33= Rural Arterial|
+|                   | 41= Minor Arterial |
+|                   | 51= Collector - Urban |
+|                   | 52= Collector - Rural Major |
+|                   | 53= Collector - Rural Minor |
+|                   | 61= Local - Urban |
+|                   | 62= Local - Rural|
+|                   | 68= Urban street |
+|                   | 69= Rural street|
+|                   | 71= Driveway |
+|                   | 99= No Cars |
 | FWY_CAP_1HR (Metro) | 1-hour freeway capacity (required on freeway links) |
 | APP_CAP_1HR (Metro) | 1-hour approach link capacity (required on TypeNO = 51 links) |
 | MB_CAP_1HR (Metro) | 1-hour midblock capacity (required on non-freeway, non-TypeNO = 51 links) |
@@ -93,52 +133,10 @@ Planned Values for the Metro Region
 | FromNodeNo        | From node  |
 | ToNodeNo          | To node |
 | TypeNo            | Link type.  VISUM uses TypeNo to index into the VDF lookup grid in the procedures settings.  During the VDF data prep step, the TypeNo is set equal to the PlanNo (facility type) since there is a separate VDF configuration by facility type.  Therefore, this field is updated by the ABM process and should not be set by the user. Each VDF configuration makes use of the one [VDF](https://github.com/RSGInc/SOABM/wiki/soabm-volume-delay-function-definition) DLL developed for this ABM.   |
-| TSysSet           | Allowed transport systems (i.e. modes, transit systems descriptions are found [here](transit-network-coding#transit-transportation-systems)):    |
-|                   | s         = Single-occupant non-toll vehicle |                                                                                                                                                                                                         
-|                   | sr2       = High-occupant 2 person non-toll vehicle | 
-|                   | sr3       = High-occupant 3+ person non-toll vehicle |                
-|                   | mt        = Medium Trucks  |
-|                   | ht        = Heavy Trucks  |                                                                                                                                                                                                                                                                                                                                                                                 
-|                   | k         = Bike*  |
-|                   | wlk       = Walk* |                                                                                                                                                                                                   
-|                   | *It should be noted that TSysySet is used to create bike and pedestrian networks. Bike and walking is only allowed where TSysSet is coded for those modes.  See the [Non-Motorized](Non‐Motorized-Network-Coding) page for additional information. |
 | Length            | Link length in miles  |
 | V0PrT             | Free flow speed |
 | CapPrT  | Visum's internal capacity field (across all lanes). There are a number of fairly complex internal steps and aspects that go into the ABM's VDF.  Therefore Capacity is not a simple user input like in most static assignment models; instead capacity is derived from a number of inputs. This resulting capacity is stored in CapPrT, which allows for the internally calculated VolCapRatio fields in Visum to be populated properly.  Therefore, capacity cannot be coded by the user as it is calculated and updated during the model run.  |
 | HOURLY_ROADWAY_CAP   | 1-hour roadway capacity (Metro) |
-| TypeNo (Metro)    | Facility type (Metro) |
-|                   | 1=Transit |
-|                   | 2=Walk to transit (asserted length) |
-|                   | 3=Walk to transit (actual length) |
-|                   | 10=Freeway |
-|                   | 19=Freeway HOV Lane |
-|                   | 20=Highway   |
-|                   | 30=Arterial  |
-|                   | 40=Intersection expansion link |
-|                   | 51=Intersection approach (uses Metro's custom Volume-Delay Function) |
-|                   | 61=CBD Grid |
-|                   | 70=Off-Ramp |
-|                   | 71=Metered Ramp |
-|                   | 79=On-Ramp   |
-| TypeNo (SKATS)    | Facility type (SKATS) |
-|                   | 11=Ramps |
-|                   | 12= ramps (directional) |
-|                   | 20= Principal (Interstate) |
-|                   | 21= Principal (State Highway) |
-|                   | 22= Principal (Parkway) |
-|                   | 31= Major Arterial (Parkway) |
-|                   | 32= Major Arterial |
-|                   | 33= Rural Arterial|
-|                   | 41= Minor Arterial |
-|                   | 51= Collector - Urban |
-|                   | 52= Collector - Rural Major |
-|                   | 53= Collector - Rural Minor |
-|                   | 61= Local - Urban |
-|                   | 62= Local - Rural|
-|                   | 68= Urban street |
-|                   | 69= Rural street|
-|                   | 71= Driveway |
-|                   | 99= No Cars |
 | Toll_PrTSys(DSEG) | Toll for each demand segment in $2025 dollars. See extra [Note](Roadway-Network#toll-coding-context) on how to code Tolls below. |
 | NumLanes          | Number of lanes. |
 | AUX_LANES         | Number of auxiliary lanes on freeways. Auxiliary lanes are used in the link capacity calculation. |
