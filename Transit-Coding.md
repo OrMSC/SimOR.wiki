@@ -62,6 +62,8 @@ Currently all of these can be left as zero if the user doesn't want to establish
 
 ## Automatically Set Attributes
 
+The following are transit inputs that are calculated by a pre-processor from other inputs and not input by the user directly:
+
 ### Link Attributes
 Time in seconds.  All of these are saved from a warm start assignment.
 
@@ -72,11 +74,6 @@ Time in seconds.  All of these are saved from a warm start assignment.
 | MD_TTC | Link Travel time for the MD (midday offpeak) time period  |
 | PM_TTC | Link Travel time for the PM (PM peak) time period  |
 | EV_TTC | Link Travel time for the EV (evening) time period  |
-
-
-## Transit Fields Calculated by Code, Not User Input 
-
-The following are transit inputs that are calculated by a pre-processor from other inputs and not input by the user directly:
 
 ### Node Attributes
 
