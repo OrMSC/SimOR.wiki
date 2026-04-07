@@ -42,6 +42,19 @@ Planned Values for the Metro Region
 
 ## Mandatory User Defined Attributes
 
+The following attributes must be defined by the user when adding/editing network objects for the roadway network.
+
+### Network Level Attributes
+
+These attributes are given default values in the Network Attributes table, so they can be left alone and will never be updated by model code.
+
+| Field             | Description |
+|-------------------|----------------------------------------------------------------------------------|
+| Walk_Speed                |  Defines the walk speed for wlk and w transport systems over network connectors - Used in transit skimming |
+| Connector_Vehicle_Speed        | Defines the vehicle speed over network connectors - Used in transit skimming  |
+| Intrazonal_Vehicle_Speed          | Defines the vehicle speed for intrazonal trips - Used to set INTRTIME on the zones and then used for matrix diagonals |
+
+
 ### Link Attributes
 
 | Field             | Description |
@@ -99,14 +112,7 @@ Planned Values for the Metro Region
 
 ## Automatically Set Attributes
 
-### Network Level Attributes
-
-| Field             | Description |
-|-------------------|----------------------------------------------------------------------------------|
-| Walk_Speed                |  Defines the walk speed for wlk and w transport systems over network connectors - Used in transit skimming |
-| Connector_Vehicle_Speed        | Defines the vehicle speed over network connectors - Used in transit skimming  |
-| Intrazonal_Vehicle_Speed          | Defines the vehicle speed for intrazonal trips - Used to set INTRTIME on the zones and then used for matrix diagonals |
-
+The following are transit inputs that are calculated by a pre-processor from other inputs and not input by the user directly:
 
 ### Node Attributes
 
