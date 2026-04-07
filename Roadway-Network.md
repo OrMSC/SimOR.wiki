@@ -28,17 +28,32 @@ The version file uses the following VISUM network objects:
 12. Time Profiles – Transit line link run times and stop dwell times.  The transit line run and dwell times are updated after highway assignment using the VISUM procedure – Set Run and Dwell Times.  Even though Google transit schedules were loaded into the version file in order to calculate headways, they are not used in the model.
 13. Network –  Each version file has a master Network object that all network objects inherit from.  The ABM network has a link capacity time-of-day factor for calculating time period specific link capacities from the input link attribute one-hour capacity.  
 
-### Time-of-Day Periods and Link Capacities
+### Time-of-Day Periods and Link Capacity Factors
 
 Planned Values for the Metro Region
 
-| Time-of-Day    | Description    | Hourly Factor      | VISUM Network Object      |
+| Time-of-Day    | Description | Hourly Capacity Factor | VISUM Network Object     |
 |----------------|----------------|--------------------|---------------------------|
 | EA             | 0:00-4:59      | 5                  | Network\TOD_FACTOR_EA     |
 | AM             | 5:00-8:59      | 3                  | Network\TOD_FACTOR_AM     |
 | MD             | 9:00-14:59     | 8                  | Network\TOD_FACTOR_MD     |
 | PM             | 15:00-18:59    | 3                  | Network\TOD_FACTOR_PM     |
 | EV             | 19:00-23:59    | 5                  | Network\TOD_FACTOR_EV     |
+
+## Mandatory User Defined Attributes
+
+### Link Attributes
+
+| Field             | Description |
+|-------------------|----------------------------------------------------------------------------------|
+| TSysSet | Allowed transport systems  |
+| TypeNO  | Link Type  |
+| FWY_CAP_1HR (Metro) | 1-hour freeway capacity (required on freeway links) |
+| APP_CAP_1HR (Metro) | 1-hour approach link capacity (required on TypeNO = 51 links) |
+| MB_CAP_1HR (Metro) | 1-hour midblock capacity (required on non-freeway, non-TypeNO = 51 links) |
+| HOURLY_ROADWAY_CAP (SKATS)  | 1-hour roadway capacity |
+| [TOD]_METER | Period ramp meter link capacity (Metro) |
+| [TOD]_[Mode]_TOLL| Toll by period and mode |
 
 
 
@@ -89,19 +104,8 @@ Planned Values for the Metro Region
 |                   | *It should be noted that TSysySet is used to create bike and pedestrian networks. Bike and walking is only allowed where TSysSet is coded for those modes.  See the [Non-Motorized](Non‐Motorized-Network-Coding) page for additional information. |
 | Length            | Link length in miles  |
 | V0PrT             | Free flow speed |
-| Capacity Input Fields  | There are a number of fairly complex internal steps and aspects that go into the ABM's VDF.  Therefore Capacity is not a simple user input like in most static assignment models; instead capacity is derived from a number of inputs. This resulting capacity is stored in CapPrT, which allows for the internally calculated VolCapRatio fields in Visum to be populated properly.  Therefore, capacity cannot be coded by the user as it is calculated and updated during the model run.  |
-|           | CapPrT = Visum's Link Capacity field (across all lanes) |
-|           | FWY_CAP_1HR = 1-hour freeway capacity |
-|           | APP_CAP_1HR = 1-hour approach link capacity  |
-|           | MB_CAP_1HR = 1-hour midblock capacity  |
-| PlanNo (Legacy)   | Facility type (Legacy) |
-|                   | 1=Interstate |
-|                   | 3=Principal Arterial |
-|                   | 4=Minor Arterial |
-|                   | 5=Major Collector |
-|                   | 6=Minor Collector |
-|                   | 7=Local Road   |
-|                   | 30=Ramp  |
+| CapPrT  | Visum's internal capacity field (across all lanes). There are a number of fairly complex internal steps and aspects that go into the ABM's VDF.  Therefore Capacity is not a simple user input like in most static assignment models; instead capacity is derived from a number of inputs. This resulting capacity is stored in CapPrT, which allows for the internally calculated VolCapRatio fields in Visum to be populated properly.  Therefore, capacity cannot be coded by the user as it is calculated and updated during the model run.  |
+| HOURLY_ROADWAY_CAP   | 1-hour roadway capacity (Metro) |
 | TypeNo (Metro)    | Facility type (Metro) |
 |                   | 1=Transit |
 |                   | 2=Walk to transit (asserted length) |
@@ -144,11 +148,9 @@ Planned Values for the Metro Region
 |                   | 2 = Striped Median |
 |                   | 3 = Two-way left turn lane (TWLTL) |
 |                   | Note that all roadways with a physically coded median (i.e separate nodes and one-way vehicle links for each direction) are coded as MEDIAN = 0.       |
-| PROGRESSION_FACTOR | Set between a value of 0.5 and 1.2, default is 1.  A value of 0.5 indicates a corridor where the signals are so well coordinated that the Uncongested Signal Delay (the delay imposed by the fact that there is an at grade crossing) is cut in half. 1 represents the average condition - isolated signals with no coordination.  1.2 would be a corridor so badly timed that the signals were adding 20% more delay to the system beyond the baseline condition of an isolated signal.    |
-| Lanes_[TOD]       | Lanes by time-of-day, which is set equal to NUMLANES by the time-of-day TAZ skimming and assignment procedures.  This attribute does not need to be edited by the user.  The code does not currently allow for the number of lanes to change throughout the day, but these fields were kept so that the functionality of having a different number of lanes by period could be quickly added back in. **A question for the OMSC - do we want this kept in for scenarios like shoulder running in the peak?** |
 | AddVal1,2,3       | Used for internal calculations. Does not need to be coded by user. Users should be aware that these fields are dynamically updated so any data saved in these fields will be lost.  |    
-| AUTO_COST       | An internal calculation field for TAZ assignment in the ABM to hold distance and toll time penalties for the auto mode. Does not need to be coded by user.  | 
-| TRUCK_COST       | An internal calculation field for TAZ assignment in the ABM to hold distance and toll time penalties for the truck mode. Does not need to be coded by user.  |      
+
+   
 
 ## Link Attributes Specific to Bike Assignment
 
