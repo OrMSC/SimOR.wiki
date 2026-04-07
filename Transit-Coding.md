@@ -32,6 +32,8 @@ The following sections describe each of the attributes that need to be defined b
 
 ## Mandatory User Defined Attributes
 
+The following attributes must be defined by the user should they desire their functionality. However, transit headways MUST be defined for the model to function properly.
+
 ### Line Route Attributes
 Headways are coded in seconds. Headways MUST be set by the user
 
