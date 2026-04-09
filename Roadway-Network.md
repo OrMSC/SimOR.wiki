@@ -111,10 +111,6 @@ These attributes must be considered when adding/editing links.
 | HOURLY_ROADWAY_CAP (SKATS)  | 1-hour roadway capacity |
 
 
-## Automatically Set Attributes
-
-The following are transit inputs that are calculated by a pre-processor from other inputs and not input by the user directly:
-
 ### Node Attributes
 
 | Field             | Description                                                                                                                                                                                                    |
