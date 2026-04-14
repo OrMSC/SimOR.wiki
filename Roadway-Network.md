@@ -137,6 +137,52 @@ These attributes must be considered when adding/editing links.
 | a       | brt  |
 | b       | bus  |
 | c       | car  |
+| e       | streetcar  |
+| h       | hov  |
+| ht      | heavy truck  |
+| i       | kiss-and-ride access  |
+| k       | bike  |
+| l       | light rail  |
+| mt      | medium truck  |
+| r       | commuter rail  |
+| s       | sov  |
+| sr2     | shared ride 2  |
+| sr3     | shared ride 3+  |
+| t       | truck  |
+| w       | walk to transit  |
+| wlk     | walk PrT (walk as transportation)  |
+
+### Modes
+
+| Code    | Name |
+|---------|------|
+| c       | car  |
+| h       | hov  |
+| ht      | heavy truck  |
+| k       | bike  |
+| KnR     | Kiss-and-ride |
+| mt      | medium truck  |
+| PnR     | Park-and-ride |
+| PuT     | Public transport |
+| s       | sov  |
+| sr2     | shared ride 2  |
+| sr3     | shared ride 3+  |
+| t       | truck |
+| wlk     | walk PrT (walk as transportation) |
+
+### Demand Segments
+
+| Code    | Name |
+|---------|------|
+| amhpe       | AM heavy truck  |
+| ammpe       | AM medium truck  |
+| amPuT       | AM public transport  |
+| amsov       | AM SOV  |
+| amsr2       | AM shared ride 2 |
+| amsr3       | AM shared ride 3+ |
+| Repeat the demand segments for all time periods (EA, MD, PM, EV) for a total of 30 | |
+
+
 
 
 ## Automatically Set User Defined Attributes
