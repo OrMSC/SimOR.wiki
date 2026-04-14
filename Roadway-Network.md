@@ -26,7 +26,10 @@ The version file uses the following VISUM network objects:
 10. Lines – Transit lines, with no required attributes.  The line name is currently set to the Google transit operator and route number.  The available Transport Systems for transit lines are Bus, Streetcar, Commuter Rail, Express Bus, and Light Rail.
 11. Line Routes – Transit lines, with a headway attribute for each time period **Lineroute Attributes** (to be defined).  The headway needs to be coded in seconds.  If the line is not available in a time period, then set the headway to 0.  Line routes code the sequence of links and stop points for each line. See **Transit Network Coding** (needs to be defined) for more details on transit network coding.
 12. Time Profiles – Transit line link run times and stop dwell times.  The transit line run and dwell times are updated after highway assignment using the VISUM procedure – Set Run and Dwell Times.  Even though Google transit schedules were loaded into the version file in order to calculate headways, they are not used in the model.
-13. Network –  Each version file has a master Network object that all network objects inherit from.  The ABM network has a link capacity time-of-day factor for calculating time period specific link capacities from the input link attribute one-hour capacity.  
+13. Network –  Each version file has a master Network object that all network objects inherit from.  The ABM network has a link capacity time-of-day factor for calculating time period specific link capacities from the input link attribute one-hour capacity. 
+14. Transport Systems - Defines the mode options for users in the model system, at the vehicle level. Different from "Modes"
+15. Modes - Defines the mode options for users in the model system, at the trip level. 
+16. Demand Segments - Defines the breakdown of trips by time of day and mode.
 
 ### Time-of-Day Periods and Link Capacity Factors
 
@@ -126,6 +129,14 @@ These attributes must be considered when adding/editing links.
 |                   | All-way stop - All-way stops should be captured, no other additional detail is needed at all-way stops. Currently coded for collectors and above.
 |                   | Roundabout - currently not used, but it's hoped that roundabouts will get a unique congestion treatment with further development.  So the intersections with roundabout should be faithfully coded.  Roundabouts drawn with more than one node should be aggregated using a main node.
 |                   | Note that all controlled intersections drawn with more than one node should be aggregated using a main node (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/auto-network-coding) for more details).      
+
+### Transport Systems
+
+| Code    | Name |
+|---------|------|
+| a       | brt  |
+| b       | bus  |
+| c       | car  |
 
 
 ## Automatically Set User Defined Attributes
