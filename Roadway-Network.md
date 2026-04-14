@@ -180,7 +180,7 @@ These attributes must be considered when adding/editing links.
 | amsov       | AM SOV  |
 | amsr2       | AM shared ride 2 |
 | amsr3       | AM shared ride 3+ |
-| Repeat the demand segments for all time periods (EA, MD, PM, EV) for a total of 30 | |
+| Repeat the demand segments for all time periods (ea, md, pm, ev) for a total of 30 | |
 
 
 
