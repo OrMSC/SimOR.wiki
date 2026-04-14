@@ -110,14 +110,13 @@ These attributes must be considered when adding/editing links.
 | [TOD]_METER (Metro) | Period ramp meter link capacity, can be left at zero |
 | HOURLY_ROADWAY_CAP (SKATS)  | 1-hour roadway capacity |
 
-
 ### Node Attributes
 
 | Field             | Description                                                                                                                                                                                                    |
 |-------------------|------------------------------------------------------|
 | No                | Link number, managed by VISUM. |
-| Xcoord            | X coordinate of the node  |
-| Ycoord            | Y coordinate of the node
+| Xcoord            | X coordinate of the node, managed by VISUM  |
+| Ycoord            | Y coordinate of the node, managed by Visum  |
 | ControlType       | The type of Control at the Intersection, available options:
 |                   | unknown - this is the default setting and is used for all local intersections and shaping nodes. The large majority of nodes are left as unknown.
 |                   | Uncontrolled - currently uncontrolled is used in a similar way as unknown, but ideally the network would be cleaned to a point where the Uncontrolled label was only used for intersection known to have no control (so the default should remain unknown, unless the intersection is specifically uncontrolled.
@@ -127,6 +126,11 @@ These attributes must be considered when adding/editing links.
 |                   | All-way stop - All-way stops should be captured, no other additional detail is needed at all-way stops. Currently coded for collectors and above.
 |                   | Roundabout - currently not used, but it's hoped that roundabouts will get a unique congestion treatment with further development.  So the intersections with roundabout should be faithfully coded.  Roundabouts drawn with more than one node should be aggregated using a main node.
 |                   | Note that all controlled intersections drawn with more than one node should be aggregated using a main node (see [VDF Network Coding](https://github.com/RSGInc/SOABM/wiki/auto-network-coding) for more details).      
+
+
+## Automatically Set User Defined Attributes
+
+The following attributes are automatically set by the model when running.
 
 ### Link Attributes
 
@@ -149,7 +153,12 @@ These attributes must be considered when adding/editing links.
 |                   | 2 = Striped Median |
 |                   | 3 = Two-way left turn lane (TWLTL) |
 |                   | Note that all roadways with a physically coded median (i.e separate nodes and one-way vehicle links for each direction) are coded as MEDIAN = 0.       |
-| AddVal1,2,3       | Used for internal calculations. Does not need to be coded by user. Users should be aware that these fields are dynamically updated so any data saved in these fields will be lost.  |    
+| AddVal1,2,3       | Used for internal calculations. Does not need to be coded by user. Users should be aware that these fields are dynamically updated so any data saved in these fields will be lost.  |
+| EA_TTC       | Early AM Congested Travel Time  |
+| AM_TTC       | AM Congested Travel Time  |
+| MD_TTC       | Midday Congested Travel Time  |
+| PM_TTC       | PM Congested Travel Time  |
+| EV_TTC       | Evening Congested Travel Time  |
 
    
 
