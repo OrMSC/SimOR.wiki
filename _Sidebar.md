@@ -1,5 +1,6 @@
 ## Model Description
   * [Model Steps](Model-Steps)
+  * [Quick Start Guide](Quick-Start-Guide)
   * [Roadway Network Coding](Roadway-Network)
   * [Transit Service Coding](Transit-Coding)
   * [Non‐Motorized Network Coding](Non‐Motorized-Network-Coding)
