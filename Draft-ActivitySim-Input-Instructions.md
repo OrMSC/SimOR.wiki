@@ -80,7 +80,8 @@ DREM | Integer | Cognitive difficulty (-9: N/A (Less than 5 years old), 1: Yes, 
 |  Column Name    |    Description   |
 |-|-|
 | MAZ | MAZ number | 
-| TAZ | TAZ number | 
+| TAZ | TAZ number |
+| ACRES | [OPTIONAL] Size of MAZ (usable acres). ActivitySim procedures will auto calculate this field if it isn't already present. Benefits of user-produced attribute include accounting for water bodies or other natural features that impact the usable area within the MAZ | 
 | 1. EMP_NRM | Natural Resources and Mining (NRM) - NAICS 11 Agriculture, Forestry, Fishing and Hunting - NAICS 21 Mining, Quarry and Oil and Gas Extraction |
 | 2. EMP_CON | NAICS 23 Construction |
 | 3. EMP_MFG | Manufacturing (MFG) - NAICS 31-33 Manufacturing |
