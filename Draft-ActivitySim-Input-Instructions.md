@@ -146,10 +146,8 @@ The following are zone inputs that are likely needed for estimation but it is as
 | popden | Population density | Population over total acres | 
 | retempden | Retail employment density | retail employment over total acres | 
 | PopEmpDenPerMi | Population and employment density per mile | PopEmpDenPerMi is a floating calculation of population plus employment divided by miles and calculated on a ‘floating’ basis for all MAZs within 0.5 miles of the MAZ. It is calculated in a script (run4d) as: (totEmp+totPop)/(totAcres/640. (Empden+ popden)*640= PopEmpDenPerMi | 
-| WLKTIME_BUS | Walking time to local bus (9999 if not available) | Calculated from all-streets network |
-| WLKTIME_BRT | (Calculated from all-streets network) Walking time to bus-rapid transit (9999 if not available) | Calculated from all-streets network |
-| WLKTIME_LRT | (Calculated from all-streets network) Walking time to light-rail transit (9999 if not available) | Calculated from all-streets network |
-| WLKTIME_CR | (Calculated from all-streets network) Walking time to commuter rail (9999 if not available) | Calculated from all-streets network |
+| walk_dist_local_bus | Walking time to local bus (9999 if not available) | Calculated from all-streets network |
+| walk_dist_premium_transit | (Calculated from all-streets network) Walking time to premium transit - BRT, LRT, and COMM. RAIL (9999 if not available) | Calculated from all-streets network |
 | EXPPRK_MNTH | (Calculated) Expected average monthly parking cost from origin to all destinations ($2024 cents) | Calculated |
 | EXPPRK_DAY | (Calculated) Expected average daily parking cost from origin to all destinations ($2024 cents) | Calculated |
 | EXPPRK_HR | (Calculated) Expected average hourly parking cost from origin to all destinations ($2024 cents) | Calculated |
