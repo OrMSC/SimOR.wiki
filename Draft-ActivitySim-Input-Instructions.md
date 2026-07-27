@@ -175,18 +175,6 @@ The following are zone inputs that can be used in the future, but are not curren
   * Multi-use paths also need careful review of segment breaks.  MAZs may be connected in an automated fashion.  Whether computer or human created MAZ connectors, care needs to be taken to ensure that MAZs have proper access to multi-use paths.  This typically means reviewing node placement (link splits) and ensuring that each MAZ has a close and correct access point to near-by multi-use paths.  Special attention/review should be given to popular (heavily used) paths.
   * For Bike accessibility we can start with Metro's fields further detailed below.  ODOT is desiring to get to a level of stress variable on the network.  The metro variables might be enough to approximate, but further discussion will likely be needed.
 
-## Metro Bike Network Attributes
-
-***These are attributes from Metro's "Bike Cookbook".  They serve as the starting point for how to attribute Oregon's ABM networks.  For more detail, see file - bike_Cookbook_2018_RTP23updates_v0pt8_clean.pdf.***
-  * BIKEFAC - Bike Facility Present; 0 = none, 1 = a conventional, striped bike lane, 2 = a protected bike lane or street-level cycle track.  Requires at least some measure of physical separation from adjacent motor vehicle travel lanes for most of its length (e.g. curbs or other vertical elements such as bollards, posts, parked cars, or planters).  3 = bicycle boulevard/neighborhood greenway. DO NOT include bike routes that have only signage and/or “sharrows”.  4 = off-network, paved, regionally significant multi-use path.  DO NOT include localized, discontinuous, or unpaved paths (e.g. park paths) in this designation.
-  * TRAFFCAT [0, 1, 2, 3] - These attributes are not intended to be updated with auto network assignment results. Despite the specificity implied by their names, they function as a more generic “local/big/bigger/biggest” categorization (where local/big/bigger/biggest roughly map to AADTs of <5k/10k/20k/30k). Value is irrespective of absence or presence of bike facility. Currently calculated based on capacity and speed profiles. [See Appendix B for derivation.]  ***ODOT note - we should revisit the look up table and see if we can ensure a good approximation to BLTS in the look up table.  Ideally we would rename, re-define this attribute to BLTS - given how close the description is.***
-  * SLOPE - calculated average slope over the link segment.  Suggest calculating automatically from local DEM data.
-  * Metro's Bike model requests Signalized / stop controlled attribution at nodes.  ODOT's current highway assignment also uses intersection control - two reasons to ensure that nodes "controltype" attribute is properly populated.  First priority is getting signals identified.  Next priority is getting stops properly represented.  Roundabouts would also be good to capture given the state's desire to better represent roundabouts, but there's no current use for this coding (just future plans).
-
-Further questions or issues to work through:
-  * FYI - cleaned up coding / attribution, by combining 0/1 flags into single attributes (like 4 separate flag fields being combined into "BIKEFAC").
-  * Under BIKEFAC - there's no coding for unpaved / informal park paths.  Are these really a 0 (the same as no bike lane), shouldn't they be coded as something different than a non-bike lane highway?  Maybe this will be captured in a different way - given that they have no traffic conflicts.
-  * Bridge spans won't be as meaningful outside of Metro - we will have to find someway to reflect regionally important segments that aren't Metro specific.
 
 ## Transit and Park and Ride Representation
 
