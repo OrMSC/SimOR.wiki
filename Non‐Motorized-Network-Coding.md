@@ -23,7 +23,7 @@ Note, in complex networks that use main nodes to represent larger intersections,
 
 | Attribute             | Type   | Values                                                                                                       | Comment                                                                                                      |
 |-----------------------|--------|--------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| BIKEFAC               | Str    | LANE  BLVD  PROT  PATH                                                                                       | Defined on or off-street bicycle-specific facility. See specific notes below.                                |
+| BIKEFAC               | Str    | LANE  BLVD  PROT  PATH  (left empty if no bike facility)                                                                                     | Defined on or off-street bicycle-specific facility. See specific notes below.                                |
 | BIKEOPEN              | Int    | 0 = no  1 = yes                                                                                              | Open to bikes. Note: even closed links will affect bike utilities via traffic impacts on turning movements.  |
 | RIVCROSS              | Int    | 0 = no  1 = yes                                                                                              | Single link in each direction defining major river crossing bridge central span                              |
 | TRAFFCAT              | Int    | 0 = low traffic impact   1 = moderate traffic impact  2 = high traffic impact  3 = very high traffic impact  | Largely automated based on other variables but may be overridden. See specific notes below.                  |
@@ -82,9 +82,56 @@ Secondary attributes are calculated via various procedures and scripts. They inf
 | SIGDELAY   | Int   | 0 = no  1 = thru or left turn at signal                                                                                                                       | Signal delay proxy                                          |
 | USCR       | Int   | 0 = no  1 = right turn, moderate or greater cross traffic  2 = thru or left turn, moderate cross traffic  3 = thru or left turn, high or very high traffic    | Unsignalized crossings (additive with USLT for left turns)  |
 
+In Visum it is suggested to calculate these fields as follows:
+
+ - ISTURN – Visum has a TypeNumber on each turn.  2 and 4 are straight and U-Turn.  Those are zero values. Mark all other types as “ISTURN” == 1
+ - USLT - Use Visum field FROMLINK\REVERSELINK\TRAFFCAT to represent conflicting movement.  Filter to links where the vianode is not signalized and the turn is a left (TypeNumber == 1).  If the reverse link TRAFFIC is a 2, then the value is 1, if TRAFFCAT is 3, then the value is a 2, all else == 0
+ - SIGDELAY - identify the via nodes with controltype = 2 (signalized), in addition to a filter for Turn TypeNumber 1 or 2 (left or straight)
+ - USCR - **further clarify with Joe**
+
 ## Steps to Export Tables for Bike Skims
 
-The bike network data is stored in Visum, however the bike skimming procedures occurs externally in python.  To supply that python skimming tool with the correct data, a series of procedural steps needs to be completed to export the data needed
+The bike network data is stored in Visum, however the bike skimming procedures occurs externally in python.  To supply that python skimming tool with the correct data, a series of procedural steps needs to be completed to export the data needed.  The steps export 5 csv tables:
+ - connector_links_taz.csv
+ - connector_links_maz.csv
+ - links.csv
+ - nodes.csv
+ - turns.csv
+
+For all of these tables, only allowed links, connectors, and nodes are exported.  Details on how to properly filter each network object are described for each table (network object).
+
+### Connectors 
+
+Both TAZ and MAZ connector export have the same table structure.  To produce these tables, load the approriate zone system (TAZ and MAZ) into Visum, followed by the connectors associated with that zone system.  Filter to connectors (for that zone system) that allow "Bike".  Then export a table of all available connectors with the following fields:
+
+| ZONENO | NODENO | DIRECTION | LENGTH                | WKTPOLYWGS84                                    |
+|--------|--------|-----------|-----------------------|-------------------------------------------------|
+| 1      | 80626  | 1         | 102.99801600000000690 | LINESTRING(-122.6771 45.5175,-122.6767 45.5171) |
+
+### Nodes
+
+To export Nodes, filter to only nodes that where an entering link OR an exiting link have "Bike as a mode.  Use the node ControlType == Signal, to create a Node Attribute Signal where 1 is equal to a node with a signal and 0 is all else (as described above).  Then export the following filtered node table:
+
+| NO    | SIGNAL | WKTLOCWGS84              |
+|-------|--------|--------------------------|
+| 49000 | 0      | POINT(-122.7077 45.4608) |
+
+### Links
+
+To export Links, filter to only links that allow the Bike mode.  Ensure all fields described above (primary and secondary) have been calculated as link attributes.  Then export the following filtered link table:
+
+| NO    | FROMNODENO | TONODENO | BIKEFAC | BIKEOPEN | RIVCROSS | TRAFFCAT | UPSLOPECAT | ELEVATED | BIKEFACTYP | TRAFFMIX | BRGTYP | LENGTH_FT | WKTPOLYWGS84                                                      |
+|-------|------------|----------|---------|----------|----------|----------|------------|----------|------------|----------|--------|-----------|-------------------------------------------------------------------|
+| 40033 | 91212      | 91220    |         | 1        | 0        | 2        | 0          | 0        | 2          | 2        | 0      | 119       | LINESTRING(-122.5847 45.3732,-122.5847 45.3732,-122.5847 45.3729) |
+
+### Turns
+
+To export Turns, filter to only turns where BOTH the entering and exiting links allow the Bike mode.  Ensure all fields described above have been calculated.  The export the following filtered turns table:
+
+| FROMNODENO | VIANODENO | TONODENO | ISTURN | USLT | SIGDELAY | USCR |
+|------------|-----------|----------|--------|------|----------|------|
+| 91212      | 91220     | 60706    | 0      | 0    | 0        | 0    |
+
 
 ## Path Finding Algorithm
 
