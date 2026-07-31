@@ -85,9 +85,9 @@ Secondary attributes are calculated via various procedures and scripts. They inf
 In Visum it is suggested to calculate these fields as follows:
 
  - ISTURN – Visum has a TypeNumber on each turn.  2 and 4 are straight and U-Turn.  Those are zero values. Mark all other types as “ISTURN” == 1
- - USLT - Use Visum field FROMLINK\REVERSELINK\TRAFFCAT to represent conflicting movement.  Filter to links where the vianode is not signalized and the turn is a left (TypeNumber == 1).  If the reverse link TRAFFIC is a 2, then the value is 1, if TRAFFCAT is 3, then the value is a 2, all else == 0
+ - USLT - Use Visum field FROMLINK\REVERSELINK\TRAFFCAT to represent conflicting movement.  Filter to links where the vianode is not signalized (SIGNAL == 0) and the turn is a left (TypeNumber == 1).  If the reverse link TRAFFIC is a 1, then the value is 1, if TRAFFCAT is >1, then the value is a 2, all else == 0
  - SIGDELAY - identify the via nodes with controltype = 2 (signalized), in addition to a filter for Turn TypeNumber 1 or 2 (left or straight)
- - USCR - **further clarify with Joe**
+ - USCR - Use Visum field TOLINK\TRAFFCAT  to represent conflict movement.  Filter to links where the vianode is not signalized (SIGNAL == 0).  If TypeNumber = 1 (right turn) and TOLINK\TRAFFCAT >= 1, then USCR = 1, else 0.  If TypeNumber = 2 or 3 (straight or left), and TOLINK\TRAFFCAT = 1, then USCR = 2.  If TOLINK\TRAFFCAT > 1 then USCR = 3, else 0.
 
 ## Steps to Export Tables for Bike Skims
 
