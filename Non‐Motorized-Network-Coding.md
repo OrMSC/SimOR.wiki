@@ -89,6 +89,34 @@ In Visum it is suggested to calculate these fields as follows:
  - SIGDELAY - identify the via nodes with controltype = 2 (signalized), in addition to a filter for Turn TypeNumber 1 or 2 (left or straight)
  - USCR - Use Visum field TOLINK\TRAFFCAT  to represent conflict movement.  Filter to links where the vianode is not signalized (SIGNAL == 0).  If TypeNumber = 1 (right turn) and TOLINK\TRAFFCAT >= 1, then USCR = 1, else 0.  If TypeNumber = 2 or 3 (straight or left), and TOLINK\TRAFFCAT = 1, then USCR = 2.  If TOLINK\TRAFFCAT > 1 then USCR = 3, else 0.
 
+Here is some python code that might help better explain USLT and USCR:
+
+```
+# Define functions
+# TYPENO definition: 
+# 1 = right turn; 2 = thru; 3 = left; 4 = u-turn
+def code_uslt(row):
+    if row["ISTURN"] == 1:
+        if row["VIANODE\SIGNAL"] == 0:  #  unsignalized
+            if row["TYPENO"] == 3:  # left turn
+                if row["FROMLINK\REVERSELINK\TRAFFCAT"] == 2 or row["FROMLINK\REVERSELINK\TRAFFCAT"] == 3:
+                    return 2
+                elif row["FROMLINK\REVERSELINK\TRAFFCAT"] == 1:
+                    return 1
+    
+def code_uscr(row):
+    if row["ISTURN"] == 1:
+        if row["VIANODE\SIGNAL"] == 0:  # unsignalized
+            if row["TYPENO"] == 1:  # right turn
+                if row["TOLINK\TRAFFCAT"] >= 1:
+                    return 1
+            if row["TYPENO"] == 2 or row["TYPENO"] ==3:   # thru, left
+                if row["TOLINK\TRAFFCAT"] == 1:
+                    return 2
+                elif row["TOLINK\TRAFFCAT"] > 1:
+                    return 3
+```
+
 ## Steps to Export Tables for Bike Skims
 
 The bike network data is stored in Visum, however the bike skimming procedures occurs externally in python.  To supply that python skimming tool with the correct data, a series of procedural steps needs to be completed to export the data needed.  The steps export 5 csv tables:
